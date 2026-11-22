@@ -1,28 +1,30 @@
 # Diagnostic V9 — CURRENT STATUS
 
 **Versión:** 1.8.0
-**Fecha:** 2026-11-17
-**Estado:** F07-L1/L2 Y F07-L3 INTEGRADOS EN MAIN · PRIVACY-GATE-01 VALIDADO LOCALMENTE, PENDIENTE PR · F07-L3 OPERACIÓN PARCIAL/FAIL-CLOSED, CLAVES PENDIENTES · NO PUBLICADO
+**Fecha:** 2026-11-19
+**Estado:** F07-L1/L2/L3 Y PRIVACY-GATE-01 INTEGRADOS EN MAIN · F05-01/F06-01 IMPLEMENTACIÓN LOCAL PARCIAL · F07-L3 OPERACIÓN FAIL-CLOSED, CLAVES PENDIENTES · NO PUBLICADO
 **Repositorio:** `hola675/Vecidya`
-**Main observado:** `origin/main@76fad3ebc4ea1540e66d348c0f45f11c6b37e32c`; incluye PR #255 y #236. El trabajo local se inició en `cbdb73e` y requiere sincronización final antes de PR.
+**Main observado:** `origin/main@3fab29da600ebe10c53f8d6dd99724332f916d38`; incluye PR #255 y #256. El commit de PRIVACY-GATE-01 es ancestro del merge. Este checkpoint está en `feat/diagnostic-f05-01`, derivado de ese SHA; no se ha empujado ni abierto PR.
 
 ## 0. Estado operativo actual
 
 - **F07-L1/L2:** integrados por PR #231 en `main@cbebe22a`; focales 10/10 y 5/5, typecheck/build locales y CI PASS. El draft anónimo es local por 7 días; replay es transitorio y no crea ledger individual D1.
 - **F07-L3-ADR:** integrado por PR #232 en `main@03d2ba4c`; JCS/RFC 8785, SHA-256, Ed25519, keyId, Worker Secret, rotación/revocación, timestamps y TTL 24 h.
-- **F07-L3 implementación:** PR #236 integra replay/finalización firmada en memoria, endpoint transitorio con rate limit, resultado local 24 h, verificación criptográfica y eliminación del draft tras persistir el resultado. No crea migraciones ni escrituras D1.
-- **Validación RAN:** `pnpm run typecheck` PASS; `pnpm run build` PASS; focales V9 9/9 PASS (attestation/final-result/replay); `git diff --check` PASS.
-- **Gates pendientes:** configurar `DIAGNOSTIC_V9_ATTESTATION_PRIVATE_KEY_PKCS8` como Worker Secret y añadir su clave pública/keyId al registry versionado antes de habilitar finalización. La clave registry está vacía en esta rama; por diseño el navegador rechaza resultados sin clave conocida. No correr deploy.
+- **F07-L3 implementación:** PR #236 integra replay/finalización firmada en memoria, endpoint transitorio con rate limit, resultado local 24 h, verificación criptográfica y eliminación del draft al completar. No crea migraciones ni escrituras D1.
+- **F05-01/F06-01 implementación local:** `anonymous-report.ts` proyecta ES/EN desde resultado canónico ya verificado; `recommendations.ts` aplica el catálogo `v1` a señales directas y sugiere validación primero si hay baja confianza/contradicción. No se persisten reportes/acciones ni se altera el scoring. RAN 10/10 focales report/result/attestation/recommendations, typecheck/build PASS.
+- **Validación heredada RAN:** focales F07 9/9 y suite privacy 40/40 + Worker/D1 E2E PASS. La suite completa 2108/2108 es evidencia REL-GATE-01 del 2026-11-17; no se repitió tras este checkpoint.
+- **Gates pendientes:** registry versionado vacío; `keyId`, clave pública y `DIAGNOSTIC_V9_ATTESTATION_PRIVATE_KEY_PKCS8` no están emparejados en el entorno objetivo. El navegador rechaza resultados con keyId desconocido. No correr deploy ni cambiar el flag público.
 - **Runtime Worker RAN:** `pnpm exec react-router dev --host 127.0.0.1` escuchó tras fallback de `Request.cf`; guardas 405/403/415/503. Smoke local con clave efímera: POST finalizable 200, digest/firma verificados, sin `answers`; el runner restauró vars y registry temporales.
-- **Siguiente gate:** provisionar `keyId`/clave pública y Worker Secret emparejados en el entorno objetivo, luego repetir smoke HTTP firmado allí. F05-01 queda después de L3 PASS; este paso requiere operar en el entorno objetivo y no se ejecutó en este checkpoint.
+- **E2E del reporte NO EJECUTADO:** el test SSR comprueba presentación, pero no reemplaza el flujo navegador→Worker. El gate depende de disponer de un key registry y Worker Secret sintéticos solo en un harness local aislado, o de un entorno de prueba autorizado; no se utilizó un secreto real ni se activó V9 públicamente.
+- **Siguiente gate funcional:** E2E browser/Worker de F05/F06, luego F06-02 adapters read-only y F05-02 identificado. F07-L3 operativo requiere provisionamiento autorizado de clave; no es condición para desarrollar local sin activar.
 - **Publicación:** ninguna; cero migraciones remotas y cero deploy.
 
-### PRIVACY-GATE-01 — candidato local (no integrado)
+### PRIVACY-GATE-01 — integrado por PR #256 (V9 no activado)
 - **Política vigente aclarada 2026-11-16, que reemplaza el texto del 2026-11-14:** ningún diagnóstico persiste respuestas, valores elegidos, transcript, identidad/run individual ni resultado en D1, completo o incompleto. Solo se permiten métricas agregadas/coarse-grained no reidentificables. Entrevista/replay/finalización transitorios; resultado firmado local 24 h, draft local siete días.
 - El candidato bloquea fail-closed las escrituras legacy de identidad/run/eventos/finalización/claim y asociaciones a organizaciones, sin depender del flag público V9. Las lecturas de ejecuciones históricas completadas son read-only, owner-only, conservan versiones originales y no mutan/recalculan D1. Se preservan rutas, migraciones y filas existentes; no se ejecutan borrados. `/diagnostico` no crea identidad D1 al entrar.
 - La persistencia terminal consentida no está implementada: falta el contrato F07-L4 y deben definirse acceso/retención/borrado/backups para F07-L5. No reusar la API legacy que guarda evento por cada respuesta.
 - Limpieza de borrador vencido: bajo LockManager compartido se confirma el valor antes de borrar; sin LockManager o si `removeItem` falla, se informa que no pudo confirmarse el borrado. Si falla el pedido de lock para una escritura, el cambio nuevo queda solo en memoria. El fallback optimista preexistente cuando Web Locks no existe no certifica exclusión entre pestañas.
-- **RAN 2026-11-17:** 40/40 unitarias focales, E2E Worker/D1 efímera con lectura histórica owner-only y no-mutación, typecheck/build/diff-check PASS. La suite completa permanece NO VERIFICADA; no se repitió el intento previo que excedió 600000 ms. Sin cambios Cloudflare, secretos, migración remota, deploy o publicación. Aplicación sigue `0.9.2`.
+- **RAN:** 40/40 unitarias focales, E2E Worker/D1 efímera owner-only/no-mutación y suite completa 2108/2108 en REL-GATE-01; PR #256 integrada en `main@3fab29da`. En el CI de #256 V9 W5/F04 quedó `skipped`. Sin cambios Cloudflare, secretos, migración remota, deploy o publicación. Aplicación sigue `0.9.2`.
 
 ## Evidencia integrada previa
 
@@ -122,7 +124,7 @@ Motivo del orden: L4/L5/L6 no deben cerrar persistencia de un informe hasta que 
 
 ## 9. Handoff
 
-F07-L1/L2, ADR L3 e implementación F07-L3 están integrados; PR #236 quedó en `main@4ead64a0`. PRIVACY-GATE-01 está validado localmente pero no integrado; sincronizar con `origin/main@76fad3eb`, abrir/revisar PR y exigir CI. F07-L3 sigue PARTIAL: faltan `keyId`/clave pública y Worker Secret emparejados y smoke autorizado. Mantener prohibición de D1 individual; los gates futuros F07-L4/L5 definirán métricas agregadas permitidas y política para registros legacy históricos, nunca storage nuevo de Q/A.
+F07-L1/L2, ADR/implementación F07-L3 y PRIVACY-GATE-01 están integrados; PR #256 quedó en `main@3fab29da`. F05-01/F06-01 tienen implementación local en `feat/diagnostic-f05-01` y 10/10 focales, typecheck/build PASS; no hay E2E browser/Worker con un resultado final firmado. F07-L3 sigue PARTIAL/fail-closed: registry público vacío, faltan `keyId`/clave pública y Worker Secret emparejados y smoke autorizado. Mantener prohibición de D1 individual; F07-L4/L5 definirán métricas agregadas/retención e historial legacy, nunca storage nuevo Q/A.
 
 ## 10. Qué significa “terminado”
 

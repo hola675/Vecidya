@@ -94,10 +94,11 @@ Esta dependencia sustituye la secuencia antigua que intentaba cerrar todo F07 an
 
 ## 9. Estado de autorización
 
-**HANDOFF_READY.** W1R está cerrado; el siguiente trabajo es F07-L1 por el agente de implementación, sin encadenar L2.
+**Estado de autorización, 2026-11-19:** W1R, F07-L1/L2/L3 y PRIVACY-GATE-01 están integrados en `main@3fab29da`. F05-01/F06-01 están implementados localmente en `feat/diagnostic-f05-01`; 10/10 focales report/result/attestation/recommendations y typecheck/build PASS. Falta E2E de navegador/Worker con envelope firmado porque el registry local está vacío. No se activa V9 ni se sustituye QA-03B. El orden de trabajo continúa con browser E2E firmado, F06-02 read-only adapters, F05-02 identified y luego L4/L5/L6/F08.
 
 ## Changelog
 
+- **1.2.0 / 2026-11-19:** F05-01/F06-01 implementados localmente como informe ES/EN y reglas de acción evidence-driven sin persistencia, con 10 focales; E2E Worker/browser, F06-02, F05-02 y fases posteriores continúan abiertas.
 - **1.1.0 / 2026-11-03:** W1R-01/02 cerrados con merge `9240bf29...`; backlog listo para F07-L1 handoff.
 - **1.0.0 / 2026-11-03:** backlog reescrito como fuente canónica; W1R, L1–L6, dependencia F05/F06, TTL 7d/24h, attestation ADR, pruebas y release gates reconciliados.
 - **0.5.0 / 2026-11-01:** último backlog histórico previo al cierre de huecos.

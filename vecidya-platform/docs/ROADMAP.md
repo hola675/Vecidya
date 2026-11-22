@@ -1,3 +1,9 @@
+## DIAG-V9-F05-01 / F06-01 — informe y acciones basados en evidencia (implementación local)
+
+En `feat/diagnostic-f05-01`, el reporte ES/EN versionado se deriva del resultado canónico ya firmado, se crea en memoria al mostrar el resultado y no añade almacenamiento individual, endpoint ni tabla. Representa el índice exacto del Worker o su abstención, clasificación resuelta, cobertura, dimensiones/confianza y señales de evidencia directa; omite respuestas/IDs/transcript. F06-01 añade reglas deterministas por ocho dimensiones para acciones prácticas, con requisito de evidencia directa/score y abstención; baja confianza/contradicción solo recomienda verificar. Impacto/urgencia/esfuerzo son etiquetas del catálogo declaradas como estimates, no scores ni predicciones. RAN 10/10 report/result/attestation/recommendations, typecheck/build y privacy Worker/D1 E2E PASS.
+
+**No certificado end-to-end:** el registry de verificación local sigue sin keyId y el Worker Secret operativo no está emparejado; no se probó el informe/acciones en navegador tras una finalización firmada de Worker. Mantener el flag público desactivado. Siguiente trabajo: F06-02 adapters read-only opcionales Aprende/Servicios/GHL, F05-02 contrato identificado, F07-L4/L5/L6 y F08 C01–C10; release conjunta continúa NO-GO.
+
 ## DIAG-V9-F07-L4/L5 — política de datos y legado histórico (pendiente)
 
 **Política vigente del responsable (2026-11-16):** D1 no almacena respuestas, valores elegidos, transcript, identidad/run individual ni resultado de diagnóstico, incompleto o finalizado. Únicamente se permiten métricas agregadas/coarse-grained no reidentificables. La entrevista y su replay/finalización permanecen locales/transitorios; el resultado firmado usa TTL local de 24 horas y el borrador TTL local de siete días. Esta regla supersede el criterio documental previo que permitía almacenamiento terminal consentido.

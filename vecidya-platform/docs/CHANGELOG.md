@@ -1,9 +1,16 @@
-# 2026-11-17 — DIAG-V9-PRIVACY-GATE-01 — candidato local validado, aún sin PR
+# 2026-11-19 — DIAG-V9-F05-01 / F06-01 — informe y acciones locales, V9 sigue desactivado
+
+- `anonymous-report.ts` proyecta el resultado canónico final validado a un contrato `diagnostic-v9-anonymous-report-v1`, en ES/EN. Conserva puntuación exacta o abstención, contexto resuelto, señales de evidencia/limitaciones, versión del scoring, digest/attestationId/keyId/expiry. La vista se deriva al render; no se persiste como informe ni escribe D1.
+- `recommendations.ts` añade reglas versionadas para ocho dimensiones: solo aplicabilidad + score + evidencia directa activan una mejora; baja confianza, incertidumbre o contradicción solo activan verificación. Impacto/urgencia/esfuerzo son etiquetas no numéricas de planificación, sin alterar resultados ni scores; no hay ofertas, GHL ni persistencia. F06-02 queda separado.
+- RAN focal combinado 10/10 (report, result, attestation, recommendation rules), SSR component PASS, typecheck/build PASS y `diagnostic-v9-privacy-gate-check.mjs` Worker/D1 local PASS. No E2E browser del informe/acciones: registry local vacío, no hubo envelope final firmado por Worker en navegador. F06-02/F05-02/F08 pendientes.
+- PR #256 ya integra PRIVACY-GATE-01 en `main@3fab29da`; el job V9 W5/F04 fue `skipped`, no PASS. Versión `0.9.2`, flag V9 sin activar, sin secretos, migración, deploy ni HTTP pública nueva.
+
+# 2026-11-17 — DIAG-V9-PRIVACY-GATE-01 — integrado por PR #256 (V9 no activado)
 
 - Política vigente aclarada el 2026-11-16: ningún diagnóstico persiste en D1 respuestas, valores elegidos, transcript, identidad/run individual ni resultado, finalizado o no. Solo se permiten métricas agregadas/coarse-grained no reidentificables; replay/finalización son transitorios, el draft local TTL es 7 días y el resultado firmado se conserva localmente hasta 24 horas. Esta política supersede el criterio documental del 2026-11-14 sobre persistencia terminal consentida.
 - Las escrituras legacy de identidad/run/eventos/finalización/claim y la asociación de historiales a organizaciones quedan fail-closed aunque el flag V9 esté activo. Las ejecuciones completadas preexistentes se preservan y se sirven read-only solo al owner autenticado o visitante con prueba de recuperación, sin recalcular, exigir versiones runtime actuales ni mutar D1; usuarios distintos obtienen 404 y anónimos sin prueba 401. No se borran rutas, tablas ni filas.
 - `/diagnostico` no crea una identidad anónima D1 al entrar; el manejo de expiración del borrador local respeta Web Locks y notifica limpieza no confirmada. 40/40 unitarias focales, E2E Worker+D1 local aislada, typecheck, build y diff-check PASS (RAN 2026-11-17). Suite unitaria completa NO VERIFICADA. El E2E usa secreto Auth efímero en configuración local y elimina su D1/config en `finally`.
-- La versión de aplicación permanece en `0.9.2`; no se modificó el paquete/versionado ni la configuración Cloudflare. Sin secretos reales, migraciones remotas, deploy, publicación ni HTTP pública. El candidato requiere sincronización/revisión CI y PR; base original `cbdb73e`, `origin/main` vigente `76fad3eb` tras PR #255.
+- La versión de aplicación permanece en `0.9.2`; no se modificó el paquete/versionado ni la configuración Cloudflare. PR #256 integra el gate en `main@3fab29da`; los checks typecheck/build/regresión pasaron y V9 W5/F04 quedó `skipped`. REL-GATE-01 ejecutó la suite completa 2108/2108, focales 40/40 y E2E privacy Worker/D1 PASS. Sin secrets operativos, migraciones remotas, deploy, activación ni HTTP pública nueva.
 
 # 2026-11-13 — auditoría de higiene documental
 

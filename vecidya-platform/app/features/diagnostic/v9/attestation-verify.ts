@@ -4,8 +4,14 @@ import {
   type DiagnosticV9AttestationClaims,
 } from "./attestation-contract";
 import { canonicalizeDiagnosticJson } from "./attestation-json";
+import type { DiagnosticV9FinalResultEnvelope } from "./final-result";
 
 const DOMAIN = "vecidya:diagnostic-attestation:v1\n";
+const verifiedEnvelopeBrand: unique symbol = Symbol("verified-diagnostic-v9-envelope");
+
+export type VerifiedDiagnosticV9FinalResultEnvelope = DiagnosticV9FinalResultEnvelope & {
+  readonly [verifiedEnvelopeBrand]: true;
+};
 
 function decodeBase64(value: string): Uint8Array<ArrayBuffer> | null {
   if (!/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return null;
@@ -77,4 +83,22 @@ export async function verifyDiagnosticV9Attestation(input: {
     const message = new TextEncoder().encode(`${DOMAIN}${canonicalizeDiagnosticJson(claims)}`);
     return crypto.subtle.verify({ name: "Ed25519" }, key, signature, message);
   } catch { return false; }
+}
+
+export async function verifyDiagnosticV9FinalResultEnvelope(input: {
+  readonly envelope: DiagnosticV9FinalResultEnvelope;
+  readonly publicKeys: Readonly<Record<string, string>>;
+  readonly revokedKeyIds?: ReadonlySet<string>;
+  readonly now?: number;
+}): Promise<{ readonly ok: true; readonly envelope: VerifiedDiagnosticV9FinalResultEnvelope } | { readonly ok: false }> {
+  const valid = await verifyDiagnosticV9Attestation({
+    result: input.envelope.result,
+    attestation: input.envelope.attestation,
+    publicKeys: input.publicKeys,
+    revokedKeyIds: input.revokedKeyIds,
+    now: input.now,
+  });
+  if (!valid) return { ok: false };
+  const envelope = Object.freeze({ ...input.envelope, [verifiedEnvelopeBrand]: true as const });
+  return { ok: true, envelope };
 }
