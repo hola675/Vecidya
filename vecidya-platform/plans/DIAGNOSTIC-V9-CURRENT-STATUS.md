@@ -4,7 +4,7 @@
 **Fecha:** 2026-11-19
 **Estado:** F07-L1/L2/L3 Y PRIVACY-GATE-01 INTEGRADOS EN MAIN · F05-01/F06-01 IMPLEMENTACIÓN LOCAL PARCIAL · F07-L3 OPERACIÓN FAIL-CLOSED, CLAVES PENDIENTES · NO PUBLICADO
 **Repositorio:** `hola675/Vecidya`
-**Main observado:** `origin/main@3fab29da600ebe10c53f8d6dd99724332f916d38`; incluye PR #255 y #256. El commit de PRIVACY-GATE-01 es ancestro del merge. Este checkpoint está en `feat/diagnostic-f05-01`, derivado de ese SHA; no se ha empujado ni abierto PR.
+**Main observado tras sincronización local:** `origin/main@ed44ede5c7c6a742de63430968cfe3e68e2bf67a`; incluye PR #255 y #256. El worktree `feat/diagnostic-f05-01` incorporó main localmente; el merge de sincronía aún está sin commit. Los cambios F05/F06-01 siguen sin push/PR.
 
 ## 0. Estado operativo actual
 

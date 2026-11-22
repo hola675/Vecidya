@@ -1,7 +1,24 @@
 ## DIAG-V9-F05-01 — implementación local, no publicada (2026-11-19)
 
-Base `origin/main@3fab29da`; versión de aplicación `0.9.2`. F05-01/F06-01 añaden proyección/report ES-EN y acciones de catálogo desde resultado final validado, sin migración D1 ni alteración de `wrangler.jsonc`. Typecheck/build y focales 10/10 PASS; privacy gate Worker/D1 local PASS. Registry/keyId/Worker Secret no están provisionados ni se verificaron en target; no se activó el flag. Sin migraciones remotas, deploy o HTTP anónimo nuevo; la ruta pública V9 y acciones siguen sin E2E browser/Worker certificado.
+Base de reconciliación `origin/main@ed44ede5`; feature branch local ha incorporado los commits de main sin publicar. Versión `0.9.2`. F05-01/F06-01 no generan migración D1 ni alteran Wrangler. Typecheck/build, focales 10/10 y privacy gate Worker/D1 local PASS; no hay E2E browser/Worker del informe firmado. Registry/keyId/Worker Secret no están provisionados ni verificados en target; flag sin activar. Sin migraciones remotas, deploy o HTTP anónimo nuevo.
 
+## UX-CRYSTAL-R4 — laboratorio local ampliado (2026-11-20, pendiente de ejecución)
+
+El fixture de `dev:local-demo` se amplió de 4 a **10 organizaciones sintéticas** con descripciones, ciudades, servicios, preguntas frecuentes, galería, dos catálogos de muestra y tres cuentas QA con permisos distintos. La información histórica sobre cuatro organizaciones describe la ejecución del 2026-11-11, no el objetivo del nuevo checkpoint. Para inicializar, ejecutar `pnpm run dev:local-demo` en una terminal y `pnpm run seed:local-demo`, `pnpm run status:local-demo` y `pnpm run review:local-demo` en otra. El script Playwright abre Chromium visible, guarda capturas en `test-results/ux-crystal-r4-manual` y permite inspección humana. Más detalles, credenciales y advertencias: [UX-CRYSTAL-R4-LOCAL-REVIEW.md](./UX-CRYSTAL-R4-LOCAL-REVIEW.md).
+
+**No hay evidencia de ejecución del seed de 10 organizaciones ni de Playwright en este checkpoint.** Sin D1 remota, licencias ficticias, publicaciones, despliegue ni acceso a organizaciones reales. Los resultados requerirán registro por SHA.
+
+---
+
+## UX-CRYSTAL-R3 — preflight HTTP y publicación separada
+
+El verificador `pnpm ux:verify-http` no tiene URL por defecto y rechaza destinos fuera de loopback, el Worker staging `vecidya-platform-staging.*.workers.dev` y `vecidya.com`/`www.vecidya.com`. Producción exige `UX_PRODUCTION_READONLY_APPROVED=1`, que autoriza **solo cuatro GET anónimos** y nunca modifica Cloudflare o D1. El resultado no confirma el SHA desplegado.
+
+La política de flags `app/lib/visual-rollout.ts` es estática e idéntica en SSR e hidratación. Cambiarla requiere PR, CI y release explícito. Ninguna variable `UX_*` activa una característica productiva: son parámetros del verificador local.
+
+**Preflight release:** confirmar destino, permisos de publicación, copia del Version ID anterior, esquema/migraciones actuales, rollback del Worker y evidencia del commit. El contrato visual no autoriza `wrangler deploy`, `d1 migrations apply --remote`, subida de medios ni edición de secretos. Staging y producción se mantienen como gates independientes.
+
+---
 ## Entorno QA local aislado (2026-11-11)
 
 `pnpm run dev:local-demo` ejecuta la aplicación en `http://127.0.0.1:4173`, con `wrangler.local-demo/wrangler.jsonc`, persistencia D1/R2 bajo `.wrangler/local-demo`, email falso y clave de autenticación aleatoria por inicio. Wrangler y Vite aíslan sus directorios de entorno en `wrangler.local-demo/`; el Worker local no carga secretos de `.dev.vars` ni `.env` desde la raíz de la plataforma. Logs, temporales y caché quedan bajo `.wrangler/local-demo`. No configura rutas públicas ni `workers.dev`; el servidor local se enlaza a loopback. Las cuatro organizaciones `qa-local-*`, sus perfiles, medios y borradores se crean con `pnpm run seed:local-demo`; consulta `docs/TESTING.md` para el recorrido y la cuenta QA.
