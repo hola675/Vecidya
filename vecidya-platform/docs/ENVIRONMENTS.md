@@ -1,6 +1,6 @@
-## DIAG-V9-F05-01 — implementación local, no publicada (2026-11-19)
+## DIAG-V9-F05-01 / F06-02 — implementación local, no publicada (2026-11-30)
 
-Base de reconciliación `origin/main@ed44ede5`; feature branch local ha incorporado los commits de main sin publicar. Versión `0.9.2`. F05-01/F06-01 no generan migración D1 ni alteran Wrangler. Typecheck/build, focales 10/10 y privacy gate Worker/D1 local PASS; no hay E2E browser/Worker del informe firmado. Registry/keyId/Worker Secret no están provisionados ni verificados en target; flag sin activar. Sin migraciones remotas, deploy o HTTP anónimo nuevo.
+La rama existente `feat/diagnostic-f05-01` integra localmente `origin/main@fac67f90` por `cbae5cc2`; los cambios F05/F06 siguen sin push/PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP anónimo fechado. F05-01/F06-01/F06-02 no generan migraciones D1 ni alteran Wrangler. Focales 15/15, suite 2130/2130, typecheck, build y diff-check PASS. Wrangler local sirvió un GET fail-closed; su manifiesto generado no reconoció `staging` y heredó variables top-level, con bindings locales. No se hizo E2E browser/Worker con resultado firmado ni privacy E2E en este checkpoint. Registry/keyId/Worker Secret no están provisionados ni verificados en target. Sin cambios de secretos, migraciones remotas o activación.
 
 ## UX-CRYSTAL-R4 — laboratorio local ampliado (2026-11-20, pendiente de ejecución)
 

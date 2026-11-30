@@ -549,7 +549,7 @@ Las migraciones V9 `0038–0043` y sus tablas/guards permanecen sin cambios; el 
 
 Validación de este candidato: Worker Wrangler y D1 exclusivamente locales/efímeros; las lecturas históricas no mutaron las filas sintéticas y las escrituras legacy quedaron bloqueadas (ver `docs/TESTING.md`). No se ejecutó Wrangler `--remote` ni se comprobó el ledger remoto.
 
-F05-01/F06-01 (2026-11-19) añaden proyección y acciones en memoria desde el envelope final validado. No crean tabla, migración, query D1 ni persistencia nueva de informe/recomendaciones; el único resultado local sigue sujeto al TTL de 24 h de F07-L3. Las respuestas/evidencias individuales se usan solo al producir el core firmado y no se copian al DTO del informe/acciones.
+F05-01/F06-01 (2026-11-19) añaden proyección y acciones en memoria desde el envelope final validado; F06-02 añade asignaciones allowlisted a resúmenes públicos de Aprende `always_free` (2026-11-30). No crean tabla, migración, query D1 ni persistencia nueva de informe/recomendaciones/recursos; el único resultado local sigue sujeto al TTL de 24 h de F07-L3. Las respuestas/evidencias individuales se usan solo al producir el core firmado y no se copian al DTO del informe/acciones/recursos.
 
 ## MiniWeb V2 IMP-07 — reserva inicial de cupos
 
