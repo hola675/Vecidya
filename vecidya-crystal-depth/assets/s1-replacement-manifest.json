@@ -1,0 +1,407 @@
+{
+  "version": "1.8.0",
+  "lastUpdated": "2026-11-23",
+  "scope": "S0-S1 primeros fondos Crystal World",
+  "status": "S1-v3-INTEGRADA-EN-MAIN-CATALOGADA-5-DE-5-DEPLOY-NO-VERIFICADO",
+  "references": "seis referencias visuales aprobadas; fondos oscuros y claros panorámicos",
+  "priority": "sustituir-viejos-antes-de-generar-nuevas-familias",
+  "items": [
+    {
+      "id": "S1-03",
+      "original": "assets/library-assets/selected/backgrounds/bg-hero-soft-map-wave.webp",
+      "intendedCandidate": "assets/candidates/crystal-world/s1/bg-crystal-world-hero-light-v1.webp",
+      "purpose": "Referencia de fondo ambiental de portada",
+      "state": "candidato-no-certificado",
+      "currentReference": "catalogado; verificar consumidores antes de sustitucion",
+      "keepOriginal": true,
+      "replaceOnlyAfter": [
+        "qa-visual",
+        "qa-responsive",
+        "qa-accessibility",
+        "qa-performance",
+        "qa-links",
+        "approval"
+      ],
+      "format": "webp",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "bytes": 66064,
+      "sha256": "e8972965af327fb258b22c1bcdf58c57c334243533b1177d6d371170fcc396a7",
+      "inRepository": false,
+      "visualQa": "REVISAR",
+      "visualQaReason": "Muy cercano al maestro claro; debe diferenciarse semántica y visualmente para no duplicar assets"
+    },
+    {
+      "id": "S1-04",
+      "original": "assets/library-assets/selected/backgrounds/bg-network-route-pins.webp",
+      "intendedCandidate": "assets/candidates/crystal-world/s1/bg-crystal-world-network-v1.webp",
+      "purpose": "Red de caminos y descubrimiento local",
+      "state": "candidato-no-certificado",
+      "currentReference": "catalogado; verificar consumidores antes de sustitucion",
+      "keepOriginal": true,
+      "replaceOnlyAfter": [
+        "qa-visual",
+        "qa-responsive",
+        "qa-accessibility",
+        "qa-performance",
+        "qa-links",
+        "approval"
+      ],
+      "format": "webp",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "bytes": 143998,
+      "sha256": "4bcdd976cd225742e0984a9aef882e9fb0a2b95279c20c37622d5b8c61354b35",
+      "inRepository": false,
+      "visualQa": "CANDIDATO",
+      "visualQaReason": "Vecindario y nodos espaciales coherentes; pendiente examen a diferentes escalas"
+    },
+    {
+      "id": "S1-01",
+      "original": "assets/library-assets/selected/backgrounds/bg-section-map-wave-dark.webp",
+      "intendedCandidate": "assets/candidates/crystal-world/s1/bg-crystal-world-master-dark-v1.webp",
+      "purpose": "Fondo panorámico oscuro, prioridad maestra",
+      "state": "candidato-no-certificado",
+      "currentReference": "catalogado; verificar consumidores antes de sustitucion",
+      "keepOriginal": true,
+      "replaceOnlyAfter": [
+        "qa-visual",
+        "qa-responsive",
+        "qa-accessibility",
+        "qa-performance",
+        "qa-links",
+        "approval"
+      ],
+      "format": "webp",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "bytes": 130334,
+      "sha256": "4818be1f7e0981236f1b99bb9fcf72659b9256bba84cad659566f87b68e264fb",
+      "inRepository": false,
+      "visualQa": "CANDIDATO",
+      "visualQaReason": "Composición nocturna 3D coherente con paleta, vidrio, rutas y profundidad; falta prueba de contraste responsive"
+    },
+    {
+      "id": "S1-02",
+      "original": "assets/library-assets/selected/backgrounds/bg-soft-map-orange-blue.webp",
+      "intendedCandidate": "assets/candidates/crystal-world/s1/bg-crystal-world-master-light-v1.webp",
+      "purpose": "Fondo panorámico claro, prioridad maestra",
+      "state": "candidato-no-certificado",
+      "currentReference": "catalogado; verificar consumidores antes de sustitucion",
+      "keepOriginal": true,
+      "replaceOnlyAfter": [
+        "qa-visual",
+        "qa-responsive",
+        "qa-accessibility",
+        "qa-performance",
+        "qa-links",
+        "approval"
+      ],
+      "format": "webp",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "bytes": 105350,
+      "sha256": "4fad34695d3dfa0018c2b4963e79ba201097dc6f892eb871d441c399bdd70380",
+      "inRepository": false,
+      "visualQa": "CANDIDATO",
+      "visualQaReason": "Composición clara 3D coherente; falta verificar contraste de texto en uso real"
+    },
+    {
+      "id": "S1-05",
+      "original": "assets/library-assets/selected/decorative/decor-reviews-location-card.png",
+      "intendedCandidate": "assets/candidates/crystal-world/s1/decor-crystal-world-reviews-v1.webp",
+      "purpose": "Decoración local de reseñas/ubicación",
+      "state": "v1-rechazado-v3-transparente-candidato-no-subido",
+      "currentReference": "catalogado; verificar consumidores antes de sustitucion",
+      "keepOriginal": true,
+      "replaceOnlyAfter": [
+        "qa-visual",
+        "qa-responsive",
+        "qa-accessibility",
+        "qa-performance",
+        "qa-links",
+        "approval"
+      ],
+      "format": "webp",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "bytes": 92862,
+      "sha256": "219af47271fda9ec64a401a784e064623aacf3474f2dece7c537cc9e4dadd327",
+      "inRepository": false,
+      "visualQa": "RECHAZADO",
+      "visualQaReason": "Tarjeta/icono plano con brillo artificial; incumple volumen 3D, vidrio y relación espacial Crystal World",
+      "v3": {
+        "file": "decor-crystal-world-reviews-v3.webp",
+        "mode": "RGBA",
+        "alphaTest": "PASS",
+        "artReview": "dirección visual aprobada; export candidato pendiente revisión contextual",
+        "inRepository": false
+      }
+    }
+  ],
+  "checks": {
+    "existing": 5,
+    "conceptPrototypesProduced": 2,
+    "candidateDesktopProduced": 5,
+    "candidateMobileProduced": 2,
+    "localIntegrityTest": "PASS",
+    "approvedReplacementMasters": 5,
+    "referencesReplaced": 5,
+    "originalsDeleted": 0,
+    "repositoryBinaryUpload": "7 WEBP V3 PRESENTES EN MAIN",
+    "visualReview": "APROBADA GALERIA S1 V3 POR USUARIO",
+    "visualApproved": 7,
+    "visualRejected": 0,
+    "visualNeedsRevision": 0,
+    "locallyActivatedByUser": 5,
+    "locallyActivatedNotApproved": 5,
+    "remoteReferencesReplaced": 0,
+    "releaseAllowed": false,
+    "refsReplacedOnMain": 5,
+    "package3TechnicalQA": "PASS 7/7 confirmado por usuario",
+    "package3RepoUpload": "CONFIRMADO",
+    "catalogEntries": 140,
+    "classificationEntries": 140,
+    "previewLinksVerified": 5,
+    "catalogWebpFormatCorrected": true
+  },
+  "prototypes": [
+    {
+      "id": "S1-01",
+      "name": "crystal-world-master-dark-CANDIDATO-v1.webp",
+      "state": "boceto-inicial-aprobado-superado-por-candidato-panoramico",
+      "size": "1672x467",
+      "acceptance": "pendiente composicion master 16:9, QA y aprobacion",
+      "inRepository": false
+    },
+    {
+      "id": "S1-02",
+      "name": "crystal-world-master-light-CANDIDATO-v1.webp",
+      "state": "boceto-inicial-aprobado-superado-por-candidato-panoramico",
+      "size": "1672x468",
+      "acceptance": "pendiente composicion master 16:9, QA y aprobacion",
+      "inRepository": false
+    }
+  ],
+  "mobileVariants": [
+    {
+      "id": "S1-01-mobile",
+      "candidate": "assets/candidates/crystal-world/s1/bg-crystal-world-master-dark-mobile-v1.webp",
+      "width": 960,
+      "height": 1280,
+      "inRepository": false
+    },
+    {
+      "id": "S1-02-mobile",
+      "candidate": "assets/candidates/crystal-world/s1/bg-crystal-world-master-light-mobile-v1.webp",
+      "width": 960,
+      "height": 1280,
+      "inRepository": false
+    }
+  ],
+  "distribution": "Paquete descargable: Vecidya-CrystalWorld-S1-Candidatos.zip, generado como artefacto de conversacion; GitHub solo contiene manifiesto y documentacion hasta integrar binarios.",
+  "visualReview": {
+    "basis": "Inspección directa de 7 archivos WebP del paquete de conversación frente a las 6 referencias aprobadas del usuario",
+    "reviewedAt": "2026-11-23",
+    "reviewedAssets": 7,
+    "decisions": [
+      {
+        "id": "S1-01",
+        "result": "CANDIDATO",
+        "reason": "Composición nocturna 3D coherente con paleta, vidrio, rutas y profundidad; falta prueba de contraste responsive"
+      },
+      {
+        "id": "S1-02",
+        "result": "CANDIDATO",
+        "reason": "Composición clara 3D coherente; falta verificar contraste de texto en uso real"
+      },
+      {
+        "id": "S1-03",
+        "result": "REVISAR",
+        "reason": "Muy cercano al maestro claro; debe diferenciarse semántica y visualmente para no duplicar assets"
+      },
+      {
+        "id": "S1-04",
+        "result": "CANDIDATO",
+        "reason": "Vecindario y nodos espaciales coherentes; pendiente examen a diferentes escalas"
+      },
+      {
+        "id": "S1-05",
+        "result": "RECHAZADO",
+        "reason": "Tarjeta/icono plano con brillo artificial; incumple volumen 3D, vidrio y relación espacial Crystal World"
+      },
+      {
+        "id": "S1-01-mobile",
+        "result": "CORREGIR",
+        "reason": "Reencuadre con desenfoque excesivo en región superior; requiere composición móvil propia"
+      },
+      {
+        "id": "S1-02-mobile",
+        "result": "CORREGIR",
+        "reason": "Desenfoque excesivo en región superior; requiere composición móvil propia"
+      }
+    ],
+    "explicitRule": "CHECK PASS del instalador es solo integridad/presencia, nunca aprobación artística. Rechazar cualquier variante sin inspección directa individual."
+  },
+  "warning": "La activación local por el usuario se produjo antes del QA artístico; revertir al menos S1-05 y verificar los demás antes de realizar commit/despliegue.",
+  "policy": {
+    "nonBackgroundAssets": "transparencia WebP RGBA con alfa real",
+    "backgroundAssets": "WebP RGB opaco permitido",
+    "layers": "L0 fondo; L1 escena; L2 geometría; L3 superficies; L4 HTML interactivo; L5 protagonistas aislados"
+  },
+  "v3ReviewPackage": {
+    "name": "Vecidya-CrystalWorld-S1-Revision-v3.zip",
+    "files": 7,
+    "QA": "PASS-tecnico-local",
+    "distribution": "archivo de conversación; no está en el repositorio",
+    "masterAssetIds": [
+      "S1-01",
+      "S1-02",
+      "S1-03",
+      "S1-04",
+      "S1-05"
+    ],
+    "mobileAssetIds": [
+      "S1-01-mobile",
+      "S1-02-mobile"
+    ],
+    "s103": "Fondo 1.png aprobado como referencia, nuevo candidato panorámico diferenciado v2",
+    "s105": "Ilustración transparente de tienda+reseñas aprobada como dirección artística por usuario; export WebP RGBA v3 necesita QA de render real",
+    "s105TransparentPercent": 45.83,
+    "releaseAllowed": false
+  },
+  "userVerification": {
+    "date": "2026-11-23",
+    "command": "python verify_s1.py",
+    "result": "PASS 7/7",
+    "details": {
+      "S1-01": "1672x941 RGB",
+      "S1-02": "1672x941 RGB",
+      "S1-03": "1672x941 RGB",
+      "S1-04": "1672x941 RGB",
+      "S1-05": "1672x941 RGBA",
+      "S1-01-mobile": "960x1280 RGB",
+      "S1-02-mobile": "960x1280 RGB"
+    },
+    "source": "salida PowerShell compartida por el usuario",
+    "scope": "archivo y color; no aprobación visual"
+  },
+  "visualInspectionV3": {
+    "method": "contact sheet de los siete WebP suministrados",
+    "observation": "S1-05 ya es objeto aislado sobre transparencia; resto mantiene lenguaje azul/cian/naranja, vidrios y vecindario 3D. S1-03 es ambiente más abstracto y puede servir como portada, pendiente probar con contenido HTML. Faltan capturas reales y comportamiento responsive.",
+    "releaseApproved": false
+  },
+  "v3VerifiedCandidates": [
+    {
+      "id": "S1-01",
+      "name": "bg-crystal-world-master-dark-v1.webp",
+      "bytes": 130986,
+      "sha256": "2fdc877a9ce160b76af35314f77736ed8046cd8b0671beaf1e309409f0e12c28",
+      "source": "paquete v3 comprobado en contenedor",
+      "releaseApproved": false,
+      "copyToLibraryAfterVisualApproval": true
+    },
+    {
+      "id": "S1-02",
+      "name": "bg-crystal-world-master-light-v1.webp",
+      "bytes": 106404,
+      "sha256": "3887211de2d50a2e95ed65fa34c6d969635b00c8e59512ac37f877bfd2e9791b",
+      "source": "paquete v3 comprobado en contenedor",
+      "releaseApproved": false,
+      "copyToLibraryAfterVisualApproval": true
+    },
+    {
+      "id": "S1-03",
+      "name": "bg-crystal-world-hero-light-v2.webp",
+      "bytes": 74266,
+      "sha256": "398b7a92b6d2d07734283f76d4ba0bd0f0f49b4df35282cdef40eafff22b47d6",
+      "source": "paquete v3 comprobado en contenedor",
+      "releaseApproved": false,
+      "copyToLibraryAfterVisualApproval": true
+    },
+    {
+      "id": "S1-04",
+      "name": "bg-crystal-world-network-v1.webp",
+      "bytes": 143862,
+      "sha256": "87f2686bbd3ab09bc4bf13f0573725f162e657eb680da497a2ae12c7adaf0474",
+      "source": "paquete v3 comprobado en contenedor",
+      "releaseApproved": false,
+      "copyToLibraryAfterVisualApproval": true
+    },
+    {
+      "id": "S1-05",
+      "name": "decor-crystal-world-reviews-v3.webp",
+      "bytes": 264272,
+      "sha256": "e79312348c722090556627c2b38635030b8e21df661337451d838b7a619e13d7",
+      "source": "paquete v3 comprobado en contenedor",
+      "releaseApproved": false,
+      "copyToLibraryAfterVisualApproval": true
+    },
+    {
+      "id": "S1-01-mobile",
+      "name": "bg-crystal-world-master-dark-mobile-v2.webp",
+      "bytes": 124050,
+      "sha256": "cb05a3d7854e83230d6d7e9ec369b82b604a944bab9f95afbd5692e159a44dea",
+      "source": "paquete v3 comprobado en contenedor",
+      "releaseApproved": false,
+      "copyToLibraryAfterVisualApproval": true
+    },
+    {
+      "id": "S1-02-mobile",
+      "name": "bg-crystal-world-master-light-mobile-v2.webp",
+      "bytes": 95104,
+      "sha256": "555ed68a1b272d4541561a157f143c5a935ee726aba613cee23cdbc8a3aa832f",
+      "source": "paquete v3 comprobado en contenedor",
+      "releaseApproved": false,
+      "copyToLibraryAfterVisualApproval": true
+    }
+  ],
+  "v3Preflight": {
+    "script": "scripts/revisar_s1_v3.mjs",
+    "stage": "qa/s1-v3/index.html",
+    "mode": "solo-lectura-catalogo",
+    "published": false
+  },
+  "approvals": {
+    "s1v3": {
+      "status": "APROBADO-POR-USUARIO",
+      "date": "2026-11-23",
+      "evidence": "Captura aportada por el usuario de qa/s1-v3/index.html con las siete piezas visibles; mensaje explícito: 'aprobado'",
+      "assets": [
+        "S1-01",
+        "S1-02",
+        "S1-03",
+        "S1-04",
+        "S1-05",
+        "S1-01-mobile",
+        "S1-02-mobile"
+      ],
+      "scope": "Aprobación artística de galería; no implica despliegue ni certificación real de frontend"
+    }
+  },
+  "activation": {
+    "script": "scripts/activar_s1_v3.mjs",
+    "safeCheck": "node scripts/activar_s1_v3.mjs",
+    "explicitApply": "node scripts/activar_s1_v3.mjs --apply",
+    "requires": "7 archivos v3 instalados, SHA256 exactos, previews y catálogo original; aprobación S1 v3",
+    "backup": "qa/s1-v3/backup-before-activation",
+    "state": "INTEGRADA-EN-MAIN",
+    "automaticDeploy": false
+  },
+  "gitVerification": {
+    "date": "2026-11-23",
+    "sourceCommit": "0539a46e9f8766e08290b363a0ad688b87e9ac78",
+    "validated": "5 fuentes catalogadas, 5 thumbnails existentes, 7 archivos v3 en library-assets y candidates, clasificación 140/140, originales preservados",
+    "knownLimitations": "No se ejecutó build en CI ni se inspeccionó web de producción en esta verificación. Scripts existentes y catálogo consistentes."
+  }
+}
