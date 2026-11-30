@@ -6,6 +6,7 @@ import {
   getDiagnosticV9ReportCopy,
   type DiagnosticV9ReportLocale,
 } from "../../features/diagnostic/v9/anonymous-report";
+import type { DiagnosticV9RecommendationResources } from "../../features/diagnostic/v9/recommendation-resources.server";
 
 function formatDate(value: string, locale: DiagnosticV9ReportLocale) {
   const date = new Date(value);
@@ -15,8 +16,10 @@ function formatDate(value: string, locale: DiagnosticV9ReportLocale) {
 
 export function DiagnosticV9AnonymousReport({
   envelope,
+  recommendationResources = {},
 }: {
   envelope: VerifiedDiagnosticV9FinalResultEnvelope;
+  recommendationResources?: DiagnosticV9RecommendationResources;
 }) {
   const [locale, setLocale] = useState<DiagnosticV9ReportLocale>("es");
   const copy = getDiagnosticV9ReportCopy(locale);
@@ -88,6 +91,13 @@ export function DiagnosticV9AnonymousReport({
                 <p>{recommendation.why}</p>
                 <p>{recommendation.action}</p>
                 <p><strong>{locale === "es" ? "Objetivo" : "Goal"}:</strong> {recommendation.goal}</p>
+                {(recommendationResources[recommendation.id] ?? []).length ? (
+                  <div><p>{locale === "es" ? "Recursos públicos opcionales (no cambian el resultado):" : "Optional public resources (do not change the result):"}</p>
+                    <ul>{recommendationResources[recommendation.id]!.map((resource) => <li key={`${resource.kind}:${resource.id}`}>
+                      <a href={resource.href}>{resource.title}</a>{resource.kind === "learn" && locale === "en" ? " (contenido solo disponible en español)" : ""}{" — "}{resource.excerpt}
+                    </li>)}</ul>
+                  </div>
+                ) : null}
                 <p>
                   <strong>{locale === "es" ? "Estimación de planificación" : "Planning estimates"}:</strong>{" "}
                   {locale === "es" ? "impacto" : "impact"} {recommendation.planningLabels.impact}, {locale === "es" ? "urgencia" : "urgency"} {recommendation.planningLabels.urgency}, {locale === "es" ? "esfuerzo" : "effort"} {recommendation.planningLabels.effort}.

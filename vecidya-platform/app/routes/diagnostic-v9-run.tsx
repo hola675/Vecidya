@@ -33,6 +33,9 @@ import { DIAGNOSTIC_V9_ATTESTATION_PUBLIC_KEYS, DIAGNOSTIC_V9_REVOKED_ATTESTATIO
 import { V9_ABSOLUTE_INTERACTION_LIMIT } from "../features/diagnostic/v9/route-budget";
 import { isV9PublicRuntimeAvailable, type V9PublicRuntimeConfig } from "../features/diagnostic/qa03b/v9-public-availability.server";
 import { cloudflareContext } from "../../server/cloudflare-context";
+import { getDiagnosticV9RecommendationResources } from "../features/diagnostic/v9/recommendation-resources.server";
+import { DIAGNOSTIC_V9_RECOMMENDATION_RULESET } from "../features/diagnostic/v9/recommendations";
+import { V9_DIGITAL_DIMENSIONS } from "../features/diagnostic/v9/scoring-contract";
 
 import type { Route } from "./+types/diagnostic-v9-run";
 
@@ -45,8 +48,15 @@ export function meta() {
 
 export function loader({ context, params }: Route.LoaderArgs) {
   const { env } = context.get(cloudflareContext);
+  const enabled = isV9PublicRuntimeAvailable(env as unknown as V9PublicRuntimeConfig);
+  const recommendations = V9_DIGITAL_DIMENSIONS.flatMap(({ id }) => (["address", "improve"] as const).map((priority) => ({
+    id: `${DIAGNOSTIC_V9_RECOMMENDATION_RULESET}:${id}:${priority}`,
+    sourceDimensionId: id,
+    priority,
+  })));
   return {
-    enabled: isV9PublicRuntimeAvailable(env as unknown as V9PublicRuntimeConfig),
+    enabled,
+    recommendationResources: enabled ? getDiagnosticV9RecommendationResources(recommendations, "es") : {},
     runId: params.runId,
   };
 }
@@ -269,7 +279,7 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
           ) : finalResult ? (
             <div className="df-screen__note" aria-live="polite">
               {/* finalResult is populated only after the Ed25519/digest/TTL verifier accepts the envelope. */}
-              <DiagnosticV9AnonymousReport envelope={finalResult} />
+              <DiagnosticV9AnonymousReport envelope={finalResult} recommendationResources={loaderData.recommendationResources} />
               {error ? <p role="status">{error}</p> : null}
               <button className="button" type="button" onClick={() => {
                 void resultStore?.clear();
