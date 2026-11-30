@@ -1,22 +1,23 @@
 # Diagnostic V9 — CURRENT STATUS
 
-**Versión:** 1.8.0
-**Fecha:** 2026-11-19
-**Estado:** F07-L1/L2/L3 Y PRIVACY-GATE-01 INTEGRADOS EN MAIN · F05-01/F06-01 IMPLEMENTACIÓN LOCAL PARCIAL · F07-L3 OPERACIÓN FAIL-CLOSED, CLAVES PENDIENTES · NO PUBLICADO
+**Versión:** 1.9.0
+**Fecha:** 2026-11-30
+**Estado:** F07-L1/L2/L3 Y PRIVACY-GATE-01 EN MAIN · F05-01/F06-01 IMPLEMENTACIÓN LOCAL · F06-02 PARCIAL · F07-L3 FAIL-CLOSED, CLAVES PENDIENTES · NO PUBLICADO
 **Repositorio:** `hola675/Vecidya`
-**Main observado tras sincronización local:** `origin/main@ed44ede5c7c6a742de63430968cfe3e68e2bf67a`; incluye PR #255 y #256. El worktree `feat/diagnostic-f05-01` incorporó main localmente; el merge de sincronía aún está sin commit. Los cambios F05/F06-01 siguen sin push/PR.
+**Main observado tras sincronización local:** `origin/main@fac67f90bd40d617079bb94b443cf997caf836fa`. La rama existente `feat/diagnostic-f05-01` lo integra localmente mediante `cbae5cc2`; sin push/PR. El checkpoint F05-01 preserva el commit `451f3254` y amplía el adapter F06-02 con enlaces a tres guías gratuitas. No se creó rama/worktree.
 
 ## 0. Estado operativo actual
 
 - **F07-L1/L2:** integrados por PR #231 en `main@cbebe22a`; focales 10/10 y 5/5, typecheck/build locales y CI PASS. El draft anónimo es local por 7 días; replay es transitorio y no crea ledger individual D1.
 - **F07-L3-ADR:** integrado por PR #232 en `main@03d2ba4c`; JCS/RFC 8785, SHA-256, Ed25519, keyId, Worker Secret, rotación/revocación, timestamps y TTL 24 h.
 - **F07-L3 implementación:** PR #236 integra replay/finalización firmada en memoria, endpoint transitorio con rate limit, resultado local 24 h, verificación criptográfica y eliminación del draft al completar. No crea migraciones ni escrituras D1.
-- **F05-01/F06-01 implementación local:** `anonymous-report.ts` proyecta ES/EN desde resultado canónico ya verificado; `recommendations.ts` aplica el catálogo `v1` a señales directas y sugiere validación primero si hay baja confianza/contradicción. No se persisten reportes/acciones ni se altera el scoring. RAN 10/10 focales report/result/attestation/recommendations, typecheck/build PASS.
+- **F05-01/F06-01 implementación local:** `anonymous-report.ts` proyecta ES/EN desde resultado canónico ya verificado; `recommendations.ts` aplica el catálogo `v1` a señales directas y sugiere validación primero si hay baja confianza/contradicción. No se persisten reportes/acciones ni se altera el scoring.
+- **F06-02 parcial:** tres mapeos a guías Aprende `always_free`, acceso confirmado con manifiesto; excluye `licensed`, borradores, dimensiones sin recurso libre pertinente y todas las ofertas/GHL. RAN focales 15/15, suite 2130/2130, typecheck/build PASS. Revisión independiente genérica encontró y corrigió el mapa inicial a contenido licenciado; no equivale a auditoría especialista.
 - **Validación heredada RAN:** focales F07 9/9 y suite privacy 40/40 + Worker/D1 E2E PASS. La suite completa 2108/2108 es evidencia REL-GATE-01 del 2026-11-17; no se repitió tras este checkpoint.
 - **Gates pendientes:** registry versionado vacío; `keyId`, clave pública y `DIAGNOSTIC_V9_ATTESTATION_PRIVATE_KEY_PKCS8` no están emparejados en el entorno objetivo. El navegador rechaza resultados con keyId desconocido. No correr deploy ni cambiar el flag público.
 - **Runtime Worker RAN:** `pnpm exec react-router dev --host 127.0.0.1` escuchó tras fallback de `Request.cf`; guardas 405/403/415/503. Smoke local con clave efímera: POST finalizable 200, digest/firma verificados, sin `answers`; el runner restauró vars y registry temporales.
-- **E2E del reporte NO EJECUTADO:** el test SSR comprueba presentación, pero no reemplaza el flujo navegador→Worker. El gate depende de disponer de un key registry y Worker Secret sintéticos solo en un harness local aislado, o de un entorno de prueba autorizado; no se utilizó un secreto real ni se activó V9 públicamente.
-- **Siguiente gate funcional:** E2E browser/Worker de F05/F06, luego F06-02 adapters read-only y F05-02 identificado. F07-L3 operativo requiere provisionamiento autorizado de clave; no es condición para desarrollar local sin activar.
+- **E2E del reporte NO EJECUTADO:** el test SSR comprueba presentación, pero no reemplaza el flujo navegador→Worker. El registry sigue vacío; el E2E local existente cambia configuración temporal e introduce una clave efímera, por lo que no se ejecutó bajo la restricción explícita de no modificar secretos/configuración. No se utilizó un secreto real ni se activó V9 públicamente.
+- **Siguiente gate funcional:** E2E browser/Worker de F05/F06 en fixture aislado autorizado, completar F06-02 solo con recursos públicamente aprobados y F05-02 identificado. F07-L3 operativo requiere provisionamiento autorizado de clave; no es condición para desarrollar local sin activar.
 - **Publicación:** ninguna; cero migraciones remotas y cero deploy.
 
 ### PRIVACY-GATE-01 — integrado por PR #256 (V9 no activado)
@@ -124,13 +125,15 @@ Motivo del orden: L4/L5/L6 no deben cerrar persistencia de un informe hasta que 
 
 ## 9. Handoff
 
-F07-L1/L2, ADR/implementación F07-L3 y PRIVACY-GATE-01 están integrados; PR #256 quedó en `main@3fab29da`. F05-01/F06-01 tienen implementación local en `feat/diagnostic-f05-01` y 10/10 focales, typecheck/build PASS; no hay E2E browser/Worker con un resultado final firmado. F07-L3 sigue PARTIAL/fail-closed: registry público vacío, faltan `keyId`/clave pública y Worker Secret emparejados y smoke autorizado. Mantener prohibición de D1 individual; F07-L4/L5 definirán métricas agregadas/retención e historial legacy, nunca storage nuevo Q/A.
+F07-L1/L2, ADR/implementación F07-L3 y PRIVACY-GATE-01 están integrados. F05-01/F06-01 tienen implementación local y F06-02 está parcial en `feat/diagnostic-f05-01`; 15/15 focales, suite 2130/2130, typecheck/build PASS. No hay E2E browser/Worker con resultado final firmado. F07-L3 sigue PARTIAL/fail-closed: registry público vacío, faltan `keyId`/clave pública y Worker Secret emparejados y smoke autorizado. Mantener prohibición de D1 individual; F07-L4/L5 definirán métricas agregadas/retención e historial legacy, nunca storage nuevo Q/A.
 
 ## 10. Qué significa “terminado”
 
 V9 solo queda terminado después de: L1-L6 + F05/F06 + F08 PASS + cutover F09 + staging/piloto/aceptación/producción F10 + postdeploy verificable.
 
 ## Changelog
+
+- **1.9.0 / 2026-11-30:** se concilió la rama con `origin/main@fac67f90`; F06-02 añade tres enlaces públicos `always_free`, con 15 focales y 2130 unitarias PASS. E2E firmado Worker/browser sigue sin ejecutar; V9 no se activa ni publica.
 
 - **1.5.0 / 2026-11-04:** PR #232 integrado en `main@03d2ba4c`; implementación candidata F07-L3 en rama, typecheck/build PASS, focal 9/9; secret/key registry y validación Worker local pendientes.
 

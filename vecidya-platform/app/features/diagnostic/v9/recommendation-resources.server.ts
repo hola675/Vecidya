@@ -18,11 +18,9 @@ export type DiagnosticV9RecommendationResources = Readonly<Record<string, readon
 type RecommendationResourceSource = Pick<DiagnosticV9RecommendationV1, "id" | "sourceDimensionId" | "priority">;
 
 const LEARN_BY_DIMENSION = {
-  digital_foundation: "como-mantener-actualizada-y-confiable-tu-presencia-digital",
-  conversion_access: "organizar-consultas-mensajes-llamadas-formularios",
-  relationship_recurrence: "organizar-consultas-mensajes-llamadas-formularios",
-  measurement_optimization: "analitica-web-que-medir-en-tu-negocio",
-  digital_readiness: "como-probar-y-supervisar-automatizaciones-sin-perder-datos",
+  digital_foundation: "como-empezar-a-digitalizar-un-negocio-desde-cero",
+  conversion_access: "que-es-un-crm-y-por-que-un-negocio-pequeno-puede-necesitarlo",
+  digital_readiness: "automatizaciones-ahorrar-tiempo-sin-complicar-tu-negocio",
 } as const;
 
 // Services are intentionally not mapped: the static catalog describes broad commercial
@@ -36,12 +34,12 @@ type ResourceCatalogs = {
 
 export function getDiagnosticV9RecommendationResources(
   recommendations: readonly RecommendationResourceSource[],
-  locale: "es" | "en",
-  catalogs?: ResourceCatalogs,
+  catalogs?: ResourceCatalogs | null,
 ): DiagnosticV9RecommendationResources {
   try {
     if (!Array.isArray(recommendations)) return {};
-    const source = catalogs ?? { guides: getPublicLearnGuideSummaries(learnArticles), services: SERVICE_OFFERS };
+    const source = catalogs === undefined ? { guides: getPublicLearnGuideSummaries(learnArticles), services: SERVICE_OFFERS } : catalogs;
+    if (!source) return {};
     const guides = new Map(source.guides
       .filter((guide) => guide.editorialDraft === false && guide.access === "always_free")
       .map((guide) => [guide.slug, guide]));
@@ -58,8 +56,6 @@ export function getDiagnosticV9RecommendationResources(
       if (service) resources.push({ kind: "service", id: service.id, title: service.title, excerpt: service.summary, href: service.detailPath, language: "es" });
       if (resources.length) result[recommendation.id] = resources;
     }
-    // Locale is deliberately not used to translate catalog content: all summaries are Spanish.
-    void locale;
     return result;
   } catch {
     return {};

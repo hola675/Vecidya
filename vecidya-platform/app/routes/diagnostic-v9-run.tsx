@@ -56,7 +56,7 @@ export function loader({ context, params }: Route.LoaderArgs) {
   })));
   return {
     enabled,
-    recommendationResources: enabled ? getDiagnosticV9RecommendationResources(recommendations, "es") : {},
+    recommendationResources: enabled ? getDiagnosticV9RecommendationResources(recommendations) : {},
     runId: params.runId,
   };
 }

@@ -51,7 +51,7 @@ Estos PASS pertenecen a sus SHA/run registrados; no certifican el HEAD actual ni
 | F07-L3 | ADR + autorización L3 | finalización canónica + resultado local 24h + attestation | finalization adapter/result local store | FIN/TOKEN/PRIV; draft se elimina al finalizar | no informe persistido/claim; revert L3 |
 | F05-01 | L3 DONE | resumen anónimo útil desde resultado canónico | report/summary V9 | snapshots ES/EN; no login obligatorio | no persistir informe |
 | F06-01 | F05-01 | prioridades/acciones explicables | recommendations V9 | impacto/urgencia/esfuerzo/objetivo, fallbacks | no pesos inventados |
-| F06-02 | F06-01 | Aprende/Servicios opcionales; GHL separado | adapters read-only | publicado/despublicado, catálogo vacío, GHL offline | diagnóstico funciona sin integraciones |
+| F06-02 | F06-01 | Aprende/Servicios opcionales; GHL separado | parcial: adapter read-only enlaza tres guías Aprende always_free; sin servicios/GHL | publicado/despublicado, catálogo vacío, GHL offline | diagnóstico funciona sin integraciones; no exponer guías licensed |
 | F05-02 | F05-01 + F06 | contrato definitivo del informe contextual identificado | proyección local/contract versioning | snapshots UI ES/EN, evidencia agregada, límites/versiones; nunca respuestas ni informe personal D1 | login es opcional; el resultado permanece local por TTL de 24 h |
 | F07-L4 | F05-02 + autorización L4 | acceso histórico legacy de solo lectura con autorización | session/membership y lector owner-only | OWNER/AUTH; read-only; cross-user deny; sin claims ni asociaciones nuevas a runs | no recalcular scoring; no guardar informe/resultado nuevo |
 | F07-L5 | L4 DONE + policy/backup decision | retención y tratamiento del legado existente | política privacy/erasure + semántica de backup | RET/PRIV; preservar historial hasta política aprobada; sin purga automática ni hard-delete en este checkpoint | cualquier borrado exige autorización/dataset/gate separados |
@@ -95,9 +95,11 @@ Esta dependencia sustituye la secuencia antigua que intentaba cerrar todo F07 an
 
 ## 9. Estado de autorización
 
-**Estado de autorización, 2026-11-19:** W1R, F07-L1/L2/L3 y PRIVACY-GATE-01 están integrados en `main@3fab29da`. F05-01/F06-01 están implementados localmente en `feat/diagnostic-f05-01`; 10/10 focales report/result/attestation/recommendations y typecheck/build PASS. Falta E2E de navegador/Worker con envelope firmado porque el registry local está vacío. No se activa V9 ni se sustituye QA-03B. El orden de trabajo continúa con browser E2E firmado, F06-02 read-only adapters, F05-02 identified y luego L4/L5/L6/F08.
+**Estado de autorización, 2026-11-30:** W1R, F07-L1/L2/L3 y PRIVACY-GATE-01 están en main; `origin/main@fac67f90` es ancestro local de `feat/diagnostic-f05-01`. F05-01/F06-01 están implementados localmente y F06-02 parcial: tres guías Aprende `always_free`, sin servicios/GHL. Suite 2130/2130, focal 15/15, typecheck/build PASS. No hay E2E browser/Worker con envelope firmado porque el registry está vacío; no se activa V9 ni se sustituye QA-03B. Sigue browser E2E firmado, completar F06-02 aprobado, F05-02 identified y luego L4/L5/L6/F08.
 
 ## Changelog
+
+- **1.3.0 / 2026-11-30:** conciliación local con `origin/main@fac67f90`; F06-02 parcial con tres recursos Aprende `always_free`; 15 focales y 2130 unitarias PASS, E2E firmado pendiente.
 
 - **1.2.0 / 2026-11-19:** F05-01/F06-01 implementados localmente como informe ES/EN y reglas de acción evidence-driven sin persistencia, con 10 focales; E2E Worker/browser, F06-02, F05-02 y fases posteriores continúan abiertas.
 - **1.1.0 / 2026-11-03:** W1R-01/02 cerrados con merge `9240bf29...`; backlog listo para F07-L1 handoff.

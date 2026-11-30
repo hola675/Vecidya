@@ -94,7 +94,7 @@ export function DiagnosticV9AnonymousReport({
                 {(recommendationResources[recommendation.id] ?? []).length ? (
                   <div><p>{locale === "es" ? "Recursos públicos opcionales (no cambian el resultado):" : "Optional public resources (do not change the result):"}</p>
                     <ul>{recommendationResources[recommendation.id]!.map((resource) => <li key={`${resource.kind}:${resource.id}`}>
-                      <a href={resource.href}>{resource.title}</a>{resource.kind === "learn" && locale === "en" ? " (contenido solo disponible en español)" : ""}{" — "}{resource.excerpt}
+                      <a href={resource.href}>{resource.title}</a>{resource.kind === "learn" && locale === "en" ? " (content is only available in Spanish)" : ""}{" — "}{resource.excerpt}
                     </li>)}</ul>
                   </div>
                 ) : null}

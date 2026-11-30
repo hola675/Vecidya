@@ -14,7 +14,7 @@ const summary = (overrides: Record<string, unknown> = {}) => ({
   guideId: "guide-1",
   contentRevision: 1,
   access: "always_free" as const,
-  slug: "como-mantener-actualizada-y-confiable-tu-presencia-digital",
+  slug: "como-empezar-a-digitalizar-un-negocio-desde-cero",
   title: "Presencia digital vigente",
   category: "Negocios digitales",
   excerpt: "Revisa información pública y contacto.",
@@ -26,40 +26,52 @@ const summary = (overrides: Record<string, unknown> = {}) => ({
 
 describe("diagnostic V9 optional read-only recommendation resources", () => {
   it("attaches only explicitly mapped, published and always-free summaries", () => {
-    const output = getDiagnosticV9RecommendationResources([recommendation("digital_foundation")], "en", {
+    const output = getDiagnosticV9RecommendationResources([recommendation("digital_foundation")], {
       guides: [summary(), summary({ slug: "draft-guide", editorialDraft: true }), summary({ slug: "licensed-guide", access: "licensed" })],
       services: [],
     });
     assert.deepEqual(Object.keys(output), ["diagnostic-v9-recommendations-v1:digital_foundation:address"]);
     assert.deepEqual(output["diagnostic-v9-recommendations-v1:digital_foundation:address"], [{
-      kind: "learn", id: "como-mantener-actualizada-y-confiable-tu-presencia-digital",
+      kind: "learn", id: "como-empezar-a-digitalizar-un-negocio-desde-cero",
       title: "Presencia digital vigente", excerpt: "Revisa información pública y contacto.",
-      href: "/aprende/como-mantener-actualizada-y-confiable-tu-presencia-digital", language: "es",
+      href: "/aprende/como-empezar-a-digitalizar-un-negocio-desde-cero", language: "es",
     }]);
+  });
+
+  it("uses only guides that are free in the current editorial catalog", () => {
+    const output = getDiagnosticV9RecommendationResources([
+      recommendation("digital_foundation"), recommendation("conversion_access"), recommendation("digital_readiness"),
+    ]);
+    const slugs = Object.values(output).flat().map((resource) => resource.id).sort();
+    assert.deepEqual(slugs, [
+      "automatizaciones-ahorrar-tiempo-sin-complicar-tu-negocio",
+      "como-empezar-a-digitalizar-un-negocio-desde-cero",
+      "que-es-un-crm-y-por-que-un-negocio-pequeno-puede-necesitarlo",
+    ]);
   });
 
   it("omits verify-first, unmapped dimensions, unpublished, licensed, and absent resources", () => {
     const output = getDiagnosticV9RecommendationResources([
       recommendation("digital_foundation", "verify_first"), recommendation("clarity_positioning"),
       recommendation("digital_foundation"),
-    ], "es", { guides: [], services: [] });
+    ], { guides: [], services: [] });
     assert.deepEqual(output, {});
   });
 
   it("fails to an empty map when catalogs are unavailable", () => {
-    assert.deepEqual(getDiagnosticV9RecommendationResources([recommendation("digital_foundation")], "es", null as never), {});
+    assert.deepEqual(getDiagnosticV9RecommendationResources([recommendation("digital_foundation")], null), {});
   });
 
   it("returns only public summary fields and does not mutate recommendation or score data", () => {
     const action = recommendation("digital_foundation");
     const before = structuredClone(action);
-    const resources = getDiagnosticV9RecommendationResources([action], "es", { guides: [summary()], services: [] });
+    const resources = getDiagnosticV9RecommendationResources([action], { guides: [summary()], services: [] });
     assert.deepEqual(action, before);
     const serialized = JSON.stringify(resources);
     for (const forbidden of ["price", "body", "answers", "score", "guideId", "contentRevision", "image"]) {
       assert.equal(serialized.includes(`"${forbidden}"`), false);
     }
     assert.equal(resources[action.id]?.[0]?.title, "Presencia digital vigente");
-    assert.equal(resources[action.id]?.[0]?.href, "/aprende/como-mantener-actualizada-y-confiable-tu-presencia-digital");
+    assert.equal(resources[action.id]?.[0]?.href, "/aprende/como-empezar-a-digitalizar-un-negocio-desde-cero");
   });
 });

@@ -211,7 +211,17 @@ test("F06-01 versioned rules cover all eight dimensions without changing diagnos
 });
 
 test("F05-01 report component renders the useful summary and locale control from the verified envelope", async () => {
-  const markup = renderToStaticMarkup(createElement(DiagnosticV9AnonymousReport, { envelope: await envelope(73) }));
+  const markup = renderToStaticMarkup(createElement(DiagnosticV9AnonymousReport, {
+    envelope: await envelope(73),
+    recommendationResources: {
+      "diagnostic-v9-recommendations-v1:digital_foundation:improve": [{
+        kind: "learn", id: "como-empezar-a-digitalizar-un-negocio-desde-cero",
+        title: "Quiero llevar mi negocio a internet: ¿por dónde empiezo?",
+        excerpt: "Una ruta práctica para dar tus primeros pasos digitales sin gastar por impulso.",
+        href: "/aprende/como-empezar-a-digitalizar-un-negocio-desde-cero", language: "es",
+      }],
+    },
+  }));
   assert.match(markup, /Informe de diagnóstico digital/);
   assert.match(markup, /Salud y bienestar/);
   assert.match(markup, /<strong>73<\/strong> \/ 100/);
@@ -221,5 +231,7 @@ test("F05-01 report component renders the useful summary and locale control from
   assert.match(markup, /Español/);
   assert.match(markup, /English/);
   assert.match(markup, /autodeclarada/);
+  assert.match(markup, /Recursos públicos opcionales/);
+  assert.match(markup, /href="\/aprende\/como-empezar-a-digitalizar-un-negocio-desde-cero"/);
   assert.ok(!markup.includes("RAW_ANSWER_SHOULD_NOT_ESCAPE"));
 });

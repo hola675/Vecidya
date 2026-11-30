@@ -1,3 +1,10 @@
+# 2026-11-30 — DIAG-V9-F05-01 / F06-02 — conciliación y recursos Aprende seguros, V9 sigue desactivado
+
+- Se concilió la rama local con `origin/main@fac67f90` mediante el merge `cbae5cc2`; el conflicto documental Crystal se resolvió preservando la nueva regla de assets locales de main.
+- Se revisó el informe anónimo, las acciones, la evidencia y los límites de acceso. La revisión independiente genérica detectó que las guías inicialmente asignadas eran `licensed`; el adaptador ahora enlaza solo tres guías `always_free` verificadas desde el manifiesto real y omite dimensiones sin recurso gratuito pertinente. No enlaza servicios/GHL, no publica cuerpos ni altera permisos, puntuaciones o persistencia.
+- El test cubre catálogo real, licencia/draft, respuesta sin catálogo y SSR con enlace; se corrigió además el aviso de idioma inglés. RAN focal 15/15, suite unitaria 2130/2130, typecheck, build y diff-check PASS. Wrangler local: GET de la ruta V9 HTTP 200, fail-closed y sin informe; el config generado no reconoció `staging` y heredó variables top-level, pero los bindings permanecieron locales y no hubo mutaciones. E2E firmado Worker/browser y privacy Worker/D1 no repetidos; sin leer/modificar secretos, migraciones, deploy ni activación del flag.
+- Solo estaba disponible revisión genérica de agente: no es auditoría formal ni dictamen especialista. El registry operativo sigue vacío y V9 no está publicado.
+
 # 2026-11-19 — DIAG-V9-F05-01 / F06-01 — informe y acciones locales, V9 sigue desactivado
 
 - `anonymous-report.ts` proyecta el resultado canónico final validado a un contrato `diagnostic-v9-anonymous-report-v1`, en ES/EN. Conserva puntuación exacta o abstención, contexto resuelto, señales de evidencia/limitaciones, versión del scoring, digest/attestationId/keyId/expiry. La vista se deriva al render; no se persiste como informe ni escribe D1.
