@@ -11,6 +11,41 @@
 
 > **Actualización aprobada (2026-11-09):** [Barrio CRM Standard V1 — alcance, configuración, permisos, capacitación y pruebas](./VECIDYA_BARRIO_CRM_STANDARD_V1.md) y [matriz CRM / addons / consumos / servicios](./VECIDYA_CRM_ADDONS_SERVICIOS_MATRIZ_V1.md). **Barrio está aprobado como producto comercial**, no certificado como instalación operativa GHL. Incluye CRM del proceso comercial principal (contactos, pipeline, oportunidades, formulario, agenda cuando aplica, tareas, workflows internos, indicadores y capacitación básica), **sin cobros adicionales por estas funciones estándar**. **Ciudad** y sus seis módulos estándar incluidos están aprobados; se activan según corresponda. **Los nueve precios de addons del catálogo operativo V1 están aprobados**; servicios profesionales se cotizan según alcance. GHL Starter de referencia: máximo 3 subcuentas de agencia en total, independientes de los 3 espacios de organizaciones Vecidya.
 
+
+## Estándar corporativo de documentación inicial de contratación — V1.0.0 (2026-12-01)
+
+**Estado:** estándar documental aprobado por el responsable; referencia visual: paquete de tres PDF aprobado para una ferretería en Ayapel. No representa contratación, cobro, activación, entrega técnica o publicación de un cliente. El catálogo y las decisiones comerciales vigentes prevalecen sobre cualquier ejemplo histórico.
+
+### Paquete obligatorio
+| Documento | Extensión objetivo | Contenido |
+|---|---|---|
+| Cotización comercial | 1 página A4 | Identidad de Vecidya y del negocio, fecha, licencia, moneda, mensualidad, alta separada, alcance resumido y activación tras confirmación de pago. |
+| Cobertura y comparativa | 2 páginas A4 | Beneficios concretos, capacidades y límites, complementos, consumos y servicios separados; comparación Barrio/Ciudad (Cuadra cuando corresponda). |
+| Factura inicial / proforma | 1 página A4 | Concepto, cantidad, mensualidad, alta, ajustes/impuestos confirmados, total y moneda, estado de pago real y condiciones. Proforma si faltan requisitos fiscales; nunca equivale a factura fiscal o recibo. |
+
+**Modelos imprimibles reutilizables:** [cotización](./contratacion-inicial/01-cotizacion.html), [cobertura y comparación](./contratacion-inicial/02-cobertura-comparativa.html), [proforma](./contratacion-inicial/03-proforma.html). Abrir los HTML desde el árbol local conservando los assets del repositorio; imprimir a PDF en A4, escala 100 %, fondos activados, encabezados/pies del navegador desactivados. Son modelos sin datos reales y no documentos emitidos. Adaptar al cliente antes de exportar. Los PDF comerciales personalizados se conservan en expediente privado, no en Git público.
+
+### Identidad visual y editorial
+- Usar símbolo 3D, wordmark o lockup oficial y arte de la licencia de `public/assets/selected/brand/` y `public/assets/catalog/plans/`, sin duplicar imágenes. Azul marino, azul eléctrico/cian y naranja; profundidad Crystal Depth controlada, superficies claras, jerarquía, márgenes y contraste legibles en pantalla e impresión.
+- Cabecera de marca, fecha y tipo de documento; nombre comercial/logo autorizado del cliente, sin deformar; precio principal visible, pie vecidya.com y paginación del anexo. Usar ilustración de licencia y fotos reales solo si aportan valor. No inventar marcas, datos o métricas.
+- Lenguaje español claro, orientado a resultados del sector. Cotización y proforma sin exceso de texto ni tecnicismos; anexo explica alcance y opciones, sin presión para subir de plan. Evitar garantías de ventas, SLA o disponibilidades no verificadas.
+
+### Control comercial previo a cada emisión
+1. Confirmar datos del cliente, organización CRM asignada, licencia, moneda, fecha, periodo, alta, descuento autorizado, impuestos aplicables, datos de pago y fiscalidad. Nunca inventar ni reutilizar datos de otro cliente.
+2. Contrastar [Licencias V2](./VECIDYA_LICENCIAS_ORGANIZACIONES_CRM_V2.md), [Barrio V1](./VECIDYA_BARRIO_CRM_STANDARD_V1.md), [Ciudad V1](./VECIDYA_CIUDAD_CRM_STANDARD_V1.md) y [addons](./VECIDYA_ADDONS_CATALOGO_OPERATIVO_V1.md). Cuadra 39/0, Barrio 59/10, Ciudad 89/15 USD (mensualidad/alta estándar única). No sumar las mensualidades de niveles heredados. Si se factura solo el primer mes, declarar y confirmar el tratamiento del alta (separada, diferida o exención expresa); no inferir exención del ejemplo histórico de USD 59.
+3. Tres organizaciones iniciales, una MiniWeb por organización; Barrio/Ciudad CRM para una organización asignada; ampliación Cuadra +3 espacios sin CRM extra. Barrio cubre un proceso comercial principal; Ciudad añade seis módulos estándar activables según necesidad, sin recargo por módulo estándar. No fijar topes comerciales ficticios por cantidad; disponibilidad real y configuración condicionan la entrega. Canales externos y consumos según contratación.
+4. No convertir en condiciones generales las cifras históricas de dos flujos, un calendario, usuarios/contactos ilimitados, capacitación 60/120 min, soporte 24/4 h, descuento anual 10 %, permanencia, prorrateo o cambios de plan sin aprobación comercial vigente y comprobable; las definiciones V1/V2 mantienen políticas pendientes. Marketing/reputación automatizada, IA, telefonía, WhatsApp y otros addons no se presumen incluidos en Ciudad. No duplicar cobro de funciones CRM estándar.
+5. Separar licencia, puesta en marcha estándar, ampliación, complemento fijo, consumo real y servicio profesional personalizado. Validar disponibilidad y coste de proveedor antes de activar; no declarar un módulo operativo antes de aprovisionar, configurar y probarlo.
+
+### Flujo de entrega y aceptación
+- Recopilar necesidades → recomendar la licencia mínima suficiente → preparar tres PDF → revisar montos entre documentos y aprobación comercial → comprobar visualmente todas las páginas (sin cortes, solapamientos, texto diminuto ni activos faltantes) → enviar cotización y proforma con mensaje breve → presentar anexo durante la reunión según necesidad → confirmar pago por medio autorizado → habilitar y validar → capacitar y registrar entrega.
+- Mantener nombre de archivo coherente: `Cliente_Cotizacion_Plan_Vecidya.pdf`, `Cliente_Cobertura_y_Comparativa_Vecidya.pdf`, `Cliente_Factura_Proforma_Inicial_Plan.pdf`. Guardar versión y fecha de catálogo, aprobación de ajustes, originales finales, estado real y comprobante en expediente privado con acceso autorizado.
+- Validación documental: precio recurrente y único separados, subtotales/total coherentes, moneda única, licencia y cliente correctos, fechas y vigencia explícitas si aprobadas, condiciones pendientes señaladas, tres archivos independientes, legibilidad y marca. No emitir ni enviar mientras falten datos esenciales; no declarar pagado sin evidencia.
+- Mensaje sugerido: «Hola, [contacto]. Te compartimos la cotización y solicitud de pago de la licencia [plan]. Con este servicio podrás [beneficios concretos]. Una vez confirmado el pago coordinaremos la activación y capacitación acordada. Gracias por confiar en Vecidya».
+
+**Historial:** 1.0.0 — 2026-12-01: se adopta el patrón de tres piezas aprobado, se incorpora material de referencia reutilizable y se reconcilian las diferencias históricas con el catálogo vigente. No se modifica la oferta comercial ni se automatiza la emisión o el cobro.
+
+
 ## 1. Principio del producto
 
 Vecidya combina plataforma, tecnología y servicios profesionales para ayudar a un negocio a organizarse, captar oportunidades, dar seguimiento, automatizar procesos y fortalecer su operación digital.
