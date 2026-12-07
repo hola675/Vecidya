@@ -1,3 +1,9 @@
+## 2026-12-01 — Estándar documental de contratación inicial V1.0.0
+
+- Consolidación en el catálogo comercial del paquete de cotización, anexo y proforma con identidad Vecidya/Crystal Depth.
+- Tres modelos HTML imprimibles A4 sin datos de clientes y CSS compartido; se reutilizan assets oficiales versionados. Las condiciones históricas no sustituyen las definiciones V1/V2 vigentes.
+- Cambio exclusivamente documental; no altera derechos, precios, código de aplicación, facturación, D1, GHL, despliegue ni publicación. Revisión estática de estructura y rutas; la validación visual de cada PDF personalizado es requisito de emisión.
+
 # 2026-11-30 — DIAG-V9-F05.1 — certificación técnica local, V9 sigue desactivado
 
 - F05.1 corrigió la restauración de resultados: sobres inválidos/malformados, rechazos criptográficos y expiración se limpian y conservan causa específica; el restore es idempotente por `runId`. F06-02 solo enlaza tres guías públicas `always_free`; contenido `licensed`, Servicios y GHL siguen excluidos.
