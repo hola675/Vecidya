@@ -11,17 +11,17 @@ export class DiagnosticV9FinalResultStore {
   constructor(private readonly storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> | null,
     private readonly key = DIAGNOSTIC_V9_FINAL_RESULT_STORAGE_KEY) {}
 
-  read(now = Date.now()): DiagnosticV9FinalResultReadResult {
-    if (!this.storage) return this.memory ? parseDiagnosticV9FinalResult(JSON.stringify(this.memory), now) : { status: "empty" };
+  read(expectedRunId: string, now = Date.now()): DiagnosticV9FinalResultReadResult {
+    if (!this.storage) return this.memory ? parseDiagnosticV9FinalResult(JSON.stringify(this.memory), now, expectedRunId) : { status: "empty" };
     try {
       const raw = this.storage.getItem(this.key);
-      if (raw === null) return this.memory ? parseDiagnosticV9FinalResult(JSON.stringify(this.memory), now) : { status: "empty" };
-      const parsed = parseDiagnosticV9FinalResult(raw, now);
+      if (raw === null) return this.memory ? parseDiagnosticV9FinalResult(JSON.stringify(this.memory), now, expectedRunId) : { status: "empty" };
+      const parsed = parseDiagnosticV9FinalResult(raw, now, expectedRunId);
       if (parsed.status === "found") this.memory = parsed.envelope;
       return parsed;
     } catch {
       this.unavailable = true;
-      return this.memory ? parseDiagnosticV9FinalResult(JSON.stringify(this.memory), now) : { status: "unavailable" };
+      return this.memory ? parseDiagnosticV9FinalResult(JSON.stringify(this.memory), now, expectedRunId) : { status: "unavailable" };
     }
   }
 

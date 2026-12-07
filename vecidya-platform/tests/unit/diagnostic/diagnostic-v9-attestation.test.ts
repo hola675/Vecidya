@@ -81,6 +81,13 @@ test("signs the authoritative result and verifies digest, expiry, and revocation
   const verify = (result: unknown, now = NOW + 2_000, revokedKeyIds?: ReadonlySet<string>) =>
     verifyDiagnosticV9Attestation({ result, attestation: signed.attestation, publicKeys: { "test-key-1": publicKeySpki }, now, revokedKeyIds });
   assert.equal(await verify(signed.result), true);
+  assert.equal(signed.attestation.runId, session.sessionId);
+  assert.equal(await verifyDiagnosticV9Attestation({
+    result: signed.result,
+    attestation: { ...signed.attestation, runId: "another-run" },
+    publicKeys: { "test-key-1": publicKeySpki },
+    now: NOW + 2_000,
+  }), false, "the signed claims bind an attestation to its originating run");
   assert.equal(await verify({ ...signed.result, completedAt: new Date(NOW).toISOString() }), false);
   assert.equal(await verify(signed.result, Date.parse(signed.attestation.expiresAt)), false);
   assert.equal(await verify(signed.result, NOW + 2_000, new Set(["test-key-1"])), false);

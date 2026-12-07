@@ -1,6 +1,10 @@
-## DIAG-V9-F05-01 / F06-02 — implementación local, no publicada (2026-11-30)
+## DIAG-V9-F05.1 — certificación local, no publicada (2026-11-30)
 
-La rama existente `feat/diagnostic-f05-01` integra localmente `origin/main@fac67f90` por `cbae5cc2`; los cambios F05/F06 siguen sin push/PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP anónimo fechado. F05-01/F06-01/F06-02 no generan migraciones D1 ni alteran Wrangler. Focales 15/15, suite 2130/2130, typecheck, build y diff-check PASS. Wrangler local sirvió un GET fail-closed; su manifiesto generado no reconoció `staging` y heredó variables top-level, con bindings locales. No se hizo E2E browser/Worker con resultado firmado ni privacy E2E en este checkpoint. Registry/keyId/Worker Secret no están provisionados ni verificados en target. Sin cambios de secretos, migraciones remotas o activación.
+La rama existente `feat/diagnostic-f05-01` integra `origin/main@fac67f90` por `cbae5cc2`; no se publicó ni se abrió PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP público fechado. F05-01/F06-01/F06-02 no generan migración de aplicación ni modifican `wrangler.jsonc`.
+
+F05.1 obtuvo 15/15 focales, 2132/2132 unitarias, 16/16 test Crystal, typecheck/build/diff-check PASS. E2E signed Worker/Chromium, privacy, purge y production-isolation locales PASS. Se creó una carpeta temporal única con D1 migrada localmente y bucket R2 sintético; las identidades y variables fueron ficticias. E2E/consultas terminaron con cero usuarios, organizaciones, sesiones/resultados/identidades; R2 no recibió objetos. Se detuvieron los Workers y se eliminó solo esa persistencia/carpeta sintética. Las capturas y sumarios se conservan en `C:\Users\Admin\AppData\Local\Temp\kilo\vecidya-f051-evidence`, fuera del repo. No se accedió a D1/R2 remotas ni a configuraciones/secrets reales.
+
+El E2E firmado usó una clave Ed25519 efímera y una entrada de registry temporal; ambas se retiraron y el build final se generó con el registry vacío. No hay `keyId`/clave/Worker Secret operacional provisionado o validado en target; V9 sigue sin activación pública. El test de aislamiento confirmó que los cuatro sourcemaps SSR no son accesibles y que las rutas dev/identificadas siguen cerradas.
 
 ## UX-CRYSTAL-R4 — laboratorio local ampliado (2026-11-20, pendiente de ejecución)
 

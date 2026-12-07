@@ -95,11 +95,11 @@ Esta dependencia sustituye la secuencia antigua que intentaba cerrar todo F07 an
 
 ## 9. Estado de autorización
 
-**Estado de autorización, 2026-11-30:** W1R, F07-L1/L2/L3 y PRIVACY-GATE-01 están en main; `origin/main@fac67f90` es ancestro local de `feat/diagnostic-f05-01`. F05-01/F06-01 están implementados localmente y F06-02 parcial: tres guías Aprende `always_free`, sin servicios/GHL. Suite 2130/2130, focal 15/15, typecheck/build PASS. No hay E2E browser/Worker con envelope firmado porque el registry está vacío; no se activa V9 ni se sustituye QA-03B. Sigue browser E2E firmado, completar F06-02 aprobado, F05-02 identified y luego L4/L5/L6/F08.
+**Estado de autorización, 2026-11-30:** W1R, F07-L1/L2/L3 y PRIVACY-GATE-01 están en main; `origin/main@fac67f90` es ancestro de `feat/diagnostic-f05-01`. F05.1 certificó técnicamente en local con par/registry sintéticos: signed browser E2E, privacy, purge, aislamiento de producción, 15 focales, suite 2132/2132, typecheck/build/diff-check PASS. F06-02 sigue parcial: tres guías Aprende `always_free`, sin servicios/GHL. El registry source final sigue vacío; el resultado no habilita ni publica V9. Siguiente: provisionamiento de key operacional bajo gate autorizado, completar F06-02 aprobado, F05-02 identificado y luego L4/L5/L6/F08.
 
 ## Changelog
 
-- **1.3.0 / 2026-11-30:** conciliación local con `origin/main@fac67f90`; F06-02 parcial con tres recursos Aprende `always_free`; 15 focales y 2130 unitarias PASS, E2E firmado pendiente.
+- **1.4.0 / 2026-11-30:** F05.1 completa signed E2E con claves sintéticas, privacy/purge/production-isolation local PASS; captura de cinco viewports. E2E sintético no sustituye provisionamiento operacional ni publicación.
 
 - **1.2.0 / 2026-11-19:** F05-01/F06-01 implementados localmente como informe ES/EN y reglas de acción evidence-driven sin persistencia, con 10 focales; E2E Worker/browser, F06-02, F05-02 y fases posteriores continúan abiertas.
 - **1.1.0 / 2026-11-03:** W1R-01/02 cerrados con merge `9240bf29...`; backlog listo para F07-L1 handoff.

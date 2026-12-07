@@ -1,9 +1,9 @@
-# 2026-11-30 — DIAG-V9-F05-01 / F06-02 — conciliación y recursos Aprende seguros, V9 sigue desactivado
+# 2026-11-30 — DIAG-V9-F05.1 — certificación técnica local, V9 sigue desactivado
 
-- Se concilió la rama local con `origin/main@fac67f90` mediante el merge `cbae5cc2`; el conflicto documental Crystal se resolvió preservando la nueva regla de assets locales de main.
-- Se revisó el informe anónimo, las acciones, la evidencia y los límites de acceso. La revisión independiente genérica detectó que las guías inicialmente asignadas eran `licensed`; el adaptador ahora enlaza solo tres guías `always_free` verificadas desde el manifiesto real y omite dimensiones sin recurso gratuito pertinente. No enlaza servicios/GHL, no publica cuerpos ni altera permisos, puntuaciones o persistencia.
-- El test cubre catálogo real, licencia/draft, respuesta sin catálogo y SSR con enlace; se corrigió además el aviso de idioma inglés. RAN focal 15/15, suite unitaria 2130/2130, typecheck, build y diff-check PASS. Wrangler local: GET de la ruta V9 HTTP 200, fail-closed y sin informe; el config generado no reconoció `staging` y heredó variables top-level, pero los bindings permanecieron locales y no hubo mutaciones. E2E firmado Worker/browser y privacy Worker/D1 no repetidos; sin leer/modificar secretos, migraciones, deploy ni activación del flag.
-- Solo estaba disponible revisión genérica de agente: no es auditoría formal ni dictamen especialista. El registry operativo sigue vacío y V9 no está publicado.
+- F05.1 corrigió la restauración de resultados: sobres inválidos/malformados, rechazos criptográficos y expiración se limpian y conservan causa específica; el restore es idempotente por `runId`. F06-02 solo enlaza tres guías públicas `always_free`; contenido `licensed`, Servicios y GHL siguen excluidos.
+- Certificación local con registry/clave sintéticos: focales 15/15, suite 2132/2132, Crystal 16/16, typecheck/build/diff-check PASS. E2E firmado Chromium, privacy, purge y aislamiento de producción PASS; cinco viewports, foco, teclado, movimiento reducido, ES/EN, 0 overflow, 0 errores browser/requests externos. D1 laboratorio quedó con 0 usuarios, organizaciones, sesiones o resultados; sin escrituras R2.
+- Capturas y sumario están fuera del repo en `%LOCALAPPDATA%\Temp\kilo\vecidya-f051-evidence`. No hubo secrets reales, D1/R2 remotas, migraciones remotas, deploy o publicación. El registry source final está vacío y V9 permanece gated.
+- Revisión disponible: agente general, no auditoría formal ni dictamen especialista; no había especialistas/skills pertinentes instaladas.
 
 # 2026-11-19 — DIAG-V9-F05-01 / F06-01 — informe y acciones locales, V9 sigue desactivado
 

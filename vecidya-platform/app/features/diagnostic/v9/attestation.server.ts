@@ -11,7 +11,7 @@ import {
 } from "./attestation-contract";
 import { canonicalizeDiagnosticJson } from "./attestation-json";
 export { canonicalizeDiagnosticJson } from "./attestation-json";
-const DOMAIN = "vecidya:diagnostic-attestation:v1\n";
+const DOMAIN = "vecidya:diagnostic-attestation:v2\n";
 
 function toBase64Url(bytes: Uint8Array): string {
   let binary = "";
@@ -69,6 +69,8 @@ export async function finalizeAndAttestDiagnosticV9(input: SignDiagnosticV9Input
     !Number.isSafeInteger(input.now ?? Date.now())) return { ok: false, reason: "request" };
   const replay = replayDiagnosticV9Transiently({ scoringVersion: input.scoringVersion, session: input.session }, input.now ?? Date.now());
   if (!replay.ok) return { ok: false, reason: "replay" };
+  const runId = (input.session as { sessionId?: unknown }).sessionId;
+  if (typeof runId !== "string" || !/^[A-Za-z0-9._-]{1,128}$/.test(runId)) return { ok: false, reason: "request" };
   const result = JSON.parse(JSON.stringify({
     resultVersion: DIAGNOSTIC_V9_RESULT_VERSION,
     completedAt: new Date(replay.completedAt).toISOString(),
@@ -87,6 +89,7 @@ export async function finalizeAndAttestDiagnosticV9(input: SignDiagnosticV9Input
     const claims: DiagnosticV9AttestationClaims = {
       attestationVersion: DIAGNOSTIC_V9_ATTESTATION_VERSION,
       attestationId: randomUuidV4(),
+      runId,
       resultDigest,
       digestAlgorithm: "SHA-256",
       signatureAlgorithm: "Ed25519",

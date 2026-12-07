@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { PublicLayout } from "../components/public-layout";
@@ -34,6 +34,7 @@ import { V9_ABSOLUTE_INTERACTION_LIMIT } from "../features/diagnostic/v9/route-b
 import { isV9PublicRuntimeAvailable, type V9PublicRuntimeConfig } from "../features/diagnostic/qa03b/v9-public-availability.server";
 import { cloudflareContext } from "../../server/cloudflare-context";
 import { getDiagnosticV9RecommendationResources } from "../features/diagnostic/v9/recommendation-resources.server";
+import { getDiagnosticV9ResultRestoreError, shouldRestoreDiagnosticV9Run } from "../features/diagnostic/v9/result-restore";
 import { DIAGNOSTIC_V9_RECOMMENDATION_RULESET } from "../features/diagnostic/v9/recommendations";
 import { V9_DIGITAL_DIMENSIONS } from "../features/diagnostic/v9/scoring-contract";
 
@@ -83,13 +84,16 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
   const [single, setSingle] = useState("");
   const [multiple, setMultiple] = useState<string[]>([]);
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
+  const restoredRunId = useRef<string | null>(null);
 
   const restore = useCallback(async () => {
     if (!store) return;
-    const savedResult = resultStore?.read(Date.now());
+    const savedResult = resultStore?.read(runId, Date.now());
+    if (savedResult?.status === "mismatched") void resultStore?.clear();
     if (savedResult?.status === "found") {
       const verification = await verifyDiagnosticV9FinalResultEnvelope({
         envelope: savedResult.envelope,
+        expectedRunId: runId,
         publicKeys: DIAGNOSTIC_V9_ATTESTATION_PUBLIC_KEYS,
         revokedKeyIds: DIAGNOSTIC_V9_REVOKED_ATTESTATION_KEY_IDS,
       });
@@ -99,11 +103,18 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
         return;
       }
       void resultStore?.clear();
-      setError("El resultado guardado no tiene un comprobante válido. Inicia un diagnóstico nuevo.");
+      setError(getDiagnosticV9ResultRestoreError("invalid"));
+      setSession(null);
+      return;
+    } else if (savedResult?.status === "invalid") {
+      void resultStore?.clear();
+      setSession(null);
+      setError(getDiagnosticV9ResultRestoreError("invalid"));
+      return;
     } else if (savedResult?.status === "expired") {
       void resultStore?.clear();
       void store.clear();
-      setError("El resultado expiró después de 24 horas. Inicia un diagnóstico nuevo.");
+      setError(getDiagnosticV9ResultRestoreError("expired"));
       setSession(null);
       return;
     }
@@ -125,9 +136,10 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
   }, [resultStore, runId, store]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !shouldRestoreDiagnosticV9Run(restoredRunId.current, runId)) return;
+    restoredRunId.current = runId;
     void restore().finally(() => setLoading(false));
-  }, [enabled, restore]);
+  }, [enabled, restore, runId]);
 
   useEffect(() => {
     if (!store) return;
@@ -243,11 +255,12 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
       if (!response.ok) throw new Error("finalize_failed");
       const payload: unknown = await response.json();
       if (!payload || typeof payload !== "object" || !("result" in payload) || !("attestation" in payload)) throw new Error("invalid_response");
-      const envelope = buildDiagnosticV9FinalResultEnvelope(payload.result as DiagnosticV9FinalResultEnvelope["result"], payload.attestation as DiagnosticV9FinalResultEnvelope["attestation"]);
-      const parsed = parseDiagnosticV9FinalResult(JSON.stringify(envelope), Date.now());
+      const envelope = buildDiagnosticV9FinalResultEnvelope(payload.result as DiagnosticV9FinalResultEnvelope["result"], payload.attestation as DiagnosticV9FinalResultEnvelope["attestation"], runId);
+      const parsed = parseDiagnosticV9FinalResult(JSON.stringify(envelope), Date.now(), runId);
       if (parsed.status !== "found") throw new Error("invalid_result");
       const verification = await verifyDiagnosticV9FinalResultEnvelope({
         envelope: parsed.envelope,
+        expectedRunId: runId,
         publicKeys: DIAGNOSTIC_V9_ATTESTATION_PUBLIC_KEYS,
         revokedKeyIds: DIAGNOSTIC_V9_REVOKED_ATTESTATION_KEY_IDS,
       });

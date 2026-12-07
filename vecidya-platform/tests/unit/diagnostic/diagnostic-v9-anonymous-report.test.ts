@@ -14,6 +14,7 @@ import { verifyDiagnosticV9FinalResultEnvelope, type VerifiedDiagnosticV9FinalRe
 
 const issuedAt = "2030-03-17T17:46:40.000Z";
 const issuedAtMs = Date.parse(issuedAt);
+const runId = "report-test-run";
 const baseDimension = (id: string) => ({
   id,
   label: id,
@@ -96,6 +97,7 @@ async function envelope(
   const claims = {
     attestationVersion: DIAGNOSTIC_V9_ATTESTATION_VERSION,
     attestationId: "00000000-0000-4000-8000-000000000001",
+    runId,
     resultDigest,
     digestAlgorithm: "SHA-256",
     signatureAlgorithm: "Ed25519",
@@ -103,14 +105,15 @@ async function envelope(
     issuedAt,
     expiresAt,
   } as const;
-  const message = new TextEncoder().encode(`vecidya:diagnostic-attestation:v1\n${canonicalizeDiagnosticJson(claims)}`);
+  const message = new TextEncoder().encode(`vecidya:diagnostic-attestation:v2\n${canonicalizeDiagnosticJson(claims)}`);
   const signature = base64Url(new Uint8Array(await crypto.subtle.sign({ name: "Ed25519" }, pair.privateKey, message)));
-  const input = { storageVersion: 1, result, attestation: { ...claims, signature } } as unknown as DiagnosticV9FinalResultEnvelope;
-  const parsed = parseDiagnosticV9FinalResult(JSON.stringify(input), issuedAtMs + 1);
+  const input = { storageVersion: 2, runId, result, attestation: { ...claims, signature } } as unknown as DiagnosticV9FinalResultEnvelope;
+  const parsed = parseDiagnosticV9FinalResult(JSON.stringify(input), issuedAtMs + 1, runId);
   assert.equal(parsed.status, "found");
   if (parsed.status !== "found") throw new Error("Signed test envelope failed its storage schema.");
   const verification = await verifyDiagnosticV9FinalResultEnvelope({
     envelope: parsed.envelope,
+    expectedRunId: runId,
     publicKeys: { [claims.keyId]: publicKey },
     now: issuedAtMs + 1,
   });
