@@ -248,3 +248,10 @@ Este instalador solo copia los diez candidatos y diez miniaturas, validando SHA-
 - **Biblioteca:** https://vecidya-biblioteca.pages.dev/biblioteca, catálogo de 140 registros y recursos S1/S2 observados en navegador. Los doce originales de S3 aún representan la fase pendiente; no se retiran.
 
 **Condición de reinicio:** antes de generar nuevas ilustraciones, revisar semántica y seis referencias de arte aprobadas; producir archivos individuales con transparencia real, profundidad 3D y validación en fondos claro/oscuro. Ninguna generación ni activación nueva forma parte de esta limpieza.
+
+## Revisión de candidatos S3 locales — 2026-12-08
+
+- Se inspeccionaron `s3-01-diagnostico-negocio-v2.png`, `s3-01-diagnostico-negocio-v2.webp` y `s3-01-diagnostico-negocio-v3-clean.png`, todos de 1254×1254. Los PNG conservan alfa real; el WebP declara alfa en su cabecera extendida. Pesos observados: 1,128,532 bytes, 181,714 bytes y 1,060,123 bytes respectivamente.
+- El PNG v2 y el WebP v2 son variantes visuales muy similares, no duplicados binarios; el WebP reduce el peso. La variante v3-clean también mantiene el motivo de tienda, pero no hay evidencia de aprobación artística individual, procedencia/licencia o prueba de composición sobre fondos claro y oscuro.
+- Búsqueda de referencias en el candidato consolidado: 0 coincidencias en código o documentación activa. Los tres archivos permanecen fuera del árbol de producto; sus copias se verificaron en el respaldo incremental privado. No se modificó el catálogo, no se publicó imagen y no se purgó ningún original.
+- **Estado S3 del producto:** 0 candidatos aprobados, 0 integrados. Esta inspección local no cambia el gate ni autoriza activar estos recursos.
