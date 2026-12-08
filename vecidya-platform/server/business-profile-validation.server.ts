@@ -61,16 +61,25 @@ function optionalServiceMode(value: FormDataEntryValue | null) {
   return raw as (typeof serviceModes)[number];
 }
 
-export function parseBusinessProfileForm(formData: FormData): BusinessProfileInput {
-  const displayName = optionalText(formData.get("displayName"), 120);
-  const slug = optionalText(formData.get("slug"), businessProfileSlugMaxLength);
+export function parseBusinessProfileForm(formData: FormData, savedProfile?: Partial<BusinessProfileInput> | null): BusinessProfileInput {
+  // The profile editor is step-based and disables fields belonging to other steps.
+  // Preserve their stored values when omitted; an explicitly submitted empty field
+  // still clears that optional value and is validated normally.
+  const textField = <K extends keyof BusinessProfileInput>(key: K, maxLength: number) =>
+    formData.has(String(key)) ? optionalText(formData.get(String(key)), maxLength) : savedProfile?.[key] ?? null;
+  const urlField = <K extends keyof BusinessProfileInput>(key: K, label: string) =>
+    formData.has(String(key)) ? optionalUrl(formData.get(String(key)), label) : savedProfile?.[key] ?? null;
+  const socialField = <K extends keyof BusinessProfileInput>(key: K, label: string, allowedHosts: string[]) =>
+    formData.has(String(key)) ? optionalSocialUrl(formData.get(String(key)), label, allowedHosts) : savedProfile?.[key] ?? null;
+  const displayName = textField("displayName", 120);
+  const slug = textField("slug", businessProfileSlugMaxLength);
 
   if (!displayName) throw new Response("El nombre visible es obligatorio.", { status: 400 });
   if (!slug || !slugPattern.test(slug)) {
     throw new Response("El slug debe usar minúsculas, números y guiones simples.", { status: 400 });
   }
 
-  const publicEmail = optionalText(formData.get("publicEmail"), 254);
+  const publicEmail = textField("publicEmail", 254);
   if (publicEmail && !emailPattern.test(publicEmail)) {
     throw new Response("El email público no es válido.", { status: 400 });
   }
@@ -78,23 +87,23 @@ export function parseBusinessProfileForm(formData: FormData): BusinessProfileInp
   return {
     displayName,
     slug,
-    shortDescription: optionalText(formData.get("shortDescription"), 280),
-    description: optionalText(formData.get("description"), 5_000),
-    category: optionalText(formData.get("category"), 100),
-    city: optionalText(formData.get("city"), 120),
-    country: optionalText(formData.get("country"), 120),
-    phone: optionalText(formData.get("phone"), 50),
+    shortDescription: textField("shortDescription", 280),
+    description: textField("description", 5_000),
+    category: textField("category", 100),
+    city: textField("city", 120),
+    country: textField("country", 120),
+    phone: textField("phone", 50),
     publicEmail,
-    websiteUrl: optionalUrl(formData.get("websiteUrl"), "La web"),
-    logoUrl: optionalUrl(formData.get("logoUrl"), "El logo"),
-    whatsapp: optionalWhatsApp(formData.get("whatsapp")),
-    instagramUrl: optionalSocialUrl(formData.get("instagramUrl"), "Instagram", ["instagram.com"]),
-    facebookUrl: optionalSocialUrl(formData.get("facebookUrl"), "Facebook", ["facebook.com", "fb.com"]),
-    linkedinUrl: optionalSocialUrl(formData.get("linkedinUrl"), "LinkedIn", ["linkedin.com"]),
-    tiktokUrl: optionalSocialUrl(formData.get("tiktokUrl"), "TikTok", ["tiktok.com"]),
-    youtubeUrl: optionalSocialUrl(formData.get("youtubeUrl"), "YouTube", ["youtube.com", "youtu.be"]),
-    serviceMode: optionalServiceMode(formData.get("serviceMode")),
-    serviceArea: optionalText(formData.get("serviceArea"), 280),
+    websiteUrl: urlField("websiteUrl", "La web"),
+    logoUrl: urlField("logoUrl", "El logo"),
+    whatsapp: formData.has("whatsapp") ? optionalWhatsApp(formData.get("whatsapp")) : savedProfile?.whatsapp ?? null,
+    instagramUrl: socialField("instagramUrl", "Instagram", ["instagram.com"]),
+    facebookUrl: socialField("facebookUrl", "Facebook", ["facebook.com", "fb.com"]),
+    linkedinUrl: socialField("linkedinUrl", "LinkedIn", ["linkedin.com"]),
+    tiktokUrl: socialField("tiktokUrl", "TikTok", ["tiktok.com"]),
+    youtubeUrl: socialField("youtubeUrl", "YouTube", ["youtube.com", "youtu.be"]),
+    serviceMode: formData.has("serviceMode") ? optionalServiceMode(formData.get("serviceMode")) : savedProfile?.serviceMode ?? null,
+    serviceArea: textField("serviceArea", 280),
   };
 }
 

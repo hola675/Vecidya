@@ -40,14 +40,23 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
     getPublicMiniWebV2BySlug(database, params.slug),
   ]);
 
-  if (miniWebV2 && (!profile || (profile.organizationId === miniWebV2.organizationId && miniWebV2.sourceOrganizationId === profile.organizationId))) {
+  const isIndependentV2 = miniWebV2?.sourceOrganizationId === null;
+  const isV1Conversion = Boolean(profile
+    && miniWebV2?.sourceOrganizationId
+    && miniWebV2.sourceOrganizationId === miniWebV2.organizationId
+    && profile.organizationId === miniWebV2.sourceOrganizationId
+    && profile.slug === params.slug);
+  if (miniWebV2 && (isIndependentV2 || isV1Conversion)) {
     let parsed: unknown;
-    try { parsed = JSON.parse(miniWebV2.documentJson); } catch { throw new Response("Publicación inválida", { status: 404 }); }
-    const validated = validateMiniWebV2Document(parsed);
-    if (!validated.valid) throw new Response("Publicación inválida", { status: 404 });
-    const todayUtc = new Date().toISOString().slice(0, 10);
-    const publicDocument = createPublicMiniWebV2Document(validated.value, todayUtc);
-    return { kind: "v2" as const, siteId: miniWebV2.siteId, slug: params.slug, document: publicDocument, familyKey: miniWebV2.familyKey, variant: miniWebV2.visualVariant };
+    try { parsed = JSON.parse(miniWebV2.documentJson); } catch { parsed = null; }
+    const validated = validateMiniWebV2Document(parsed, { publishable: true });
+    if (validated.valid) {
+      const todayUtc = new Date().toISOString().slice(0, 10);
+      const publicDocument = createPublicMiniWebV2Document(validated.value, todayUtc);
+      return { kind: "v2" as const, siteId: miniWebV2.siteId, slug: params.slug, document: publicDocument, familyKey: miniWebV2.familyKey, variant: miniWebV2.visualVariant };
+    }
+    // A corrupt converted snapshot must not break the still-eligible V1 publication.
+    // An independent V2 site has no V1 fallback and fails closed below.
   }
 
   if (!profile) {

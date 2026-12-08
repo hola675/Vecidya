@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:net";
 import { randomBytes, randomUUID } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertLocalBaseUrl } from "./test-safety.mjs";
 import { chromium } from "playwright";
@@ -36,6 +36,196 @@ async function query(sql) {
   }
   return result;
 }
+function preparePre0046MigrationConfig() {
+  const projectConfigPath = resolve(projectDirectory, "wrangler.jsonc");
+  if (!existsSync(projectConfigPath)) throw new Error("No se encontró la configuración local de Wrangler.");
+  const projectConfig = JSON.parse(readFileSync(projectConfigPath, "utf8"));
+  const databaseBinding = projectConfig.d1_databases?.find((binding) => binding.binding === "DB");
+  if (!databaseBinding) throw new Error("No se encontró el binding D1 DB para la migración local.");
+  const migrationSource = resolve(projectDirectory, "db/migrations");
+  const migrationDirectory = join(persistence, "migrations-before-0046");
+  const migrationMeta = join(migrationDirectory, "meta");
+  mkdirSync(migrationDirectory, { recursive: true });
+  mkdirSync(migrationMeta, { recursive: true });
+
+  for (const entry of readdirSync(migrationSource, { withFileTypes: true })) {
+    if (!entry.isFile() || !/^\d{4}_.*\.sql$/.test(entry.name) || entry.name.startsWith("0046_")) continue;
+    copyFileSync(join(migrationSource, entry.name), join(migrationDirectory, entry.name));
+  }
+  const sourceMeta = join(migrationSource, "meta");
+  for (const entry of readdirSync(sourceMeta, { withFileTypes: true })) {
+    if (!entry.isFile() || (entry.name.startsWith("0046_") && entry.name.endsWith("_snapshot.json"))) continue;
+    if (entry.name === "_journal.json") {
+      const journal = JSON.parse(readFileSync(join(sourceMeta, entry.name), "utf8"));
+      journal.entries = journal.entries.filter((migration) => migration.idx <= 45);
+      writeFileSync(join(migrationMeta, entry.name), JSON.stringify(journal, null, 2));
+    } else {
+      copyFileSync(join(sourceMeta, entry.name), join(migrationMeta, entry.name));
+    }
+  }
+
+  const configPath = join(persistence, "wrangler-pre-0046.json");
+  const config = {
+    name: "vecidya-miniweb-populated-migration-test",
+    compatibility_date: projectConfig.compatibility_date,
+    d1_databases: [{
+      binding: "DB",
+      database_name: databaseBinding.database_name,
+      database_id: databaseBinding.database_id,
+      migrations_dir: relative(dirname(configPath), migrationDirectory).split("\\").join("/"),
+    }],
+  };
+  writeFileSync(configPath, JSON.stringify(config, null, 2));
+  return { configPath, migrationDirectory };
+}
+
+function miniWebDocument(title, city) {
+  return JSON.stringify({ schemaVersion: 1, sections: [
+    { id: "hero", type: "hero", schemaVersion: 1, order: 0, visible: true, content: { title, subtitle: "Publicación local de migración.", cta: null, image: null } },
+    { id: "location", type: "location", schemaVersion: 1, order: 1, visible: true, content: { address: "Calle de prueba 1", city, area: city, mapUrl: null } },
+  ] });
+}
+
+function miniWebSiteSeed({ siteId, organizationId, ownerUserId, sourceOrganizationId = null, sourcePublicationVersion = null, publicationId, title, city, now, consentedByUserId }) {
+  const document = miniWebDocument(title, city);
+  const conversion = sourceOrganizationId
+    ? `1,'{}',${now},${literal(consentedByUserId)}`
+    : `NULL,NULL,NULL,NULL`;
+  const source = sourceOrganizationId
+    ? `${literal(sourceOrganizationId)},${sourcePublicationVersion}`
+    : `NULL,NULL`;
+  return [
+    `INSERT INTO miniweb_v2_site (id,organization_id,owner_user_id,family_key,visual_variant,source_organization_id,source_publication_version,conversion_migration_version,conversion_report_json,conversion_consented_at,conversion_consented_by_user_id,draft_revision,published_revision,active_publication_id,created_at,updated_at) VALUES (${literal(siteId)},${literal(organizationId)},${literal(ownerUserId)},'professional-profile','base',${source},${conversion},1,1,${literal(publicationId)},${now},${now});`,
+    `INSERT INTO miniweb_v2_draft (site_id,revision,schema_version,document_json,updated_by_user_id,updated_at) VALUES (${literal(siteId)},1,1,${literal(document)},${literal(ownerUserId)},${now});`,
+    `INSERT INTO miniweb_v2_publication (id,site_id,revision,schema_version,document_json,published_by_user_id,created_at) VALUES (${literal(publicationId)},${literal(siteId)},1,1,${literal(document)},${literal(ownerUserId)},${now});`,
+  ].join("\n");
+}
+
+async function seedPre0046Publications() {
+  const now = Date.now();
+  const source = {
+    organizationId: randomUUID(), userId: randomUUID(), memberId: randomUUID(), accountId: randomUUID(),
+    priceId: randomUUID(), licenseId: randomUUID(), profileId: randomUUID(), migratedSiteId: randomUUID(),
+    migratedPublicationId: randomUUID(), independentOrganizationId: randomUUID(), independentUserId: randomUUID(),
+    independentMemberId: randomUUID(), independentAccountId: randomUUID(), independentLicenseId: randomUUID(),
+    crossLicenseOrganizationId: randomUUID(), crossLicenseMemberId: randomUUID(), crossLicenseId: randomUUID(),
+    independentSiteId: randomUUID(), independentPublicationId: randomUUID(),
+    slug: `migrated-v1-${randomUUID()}`,
+  };
+  const snapshot = JSON.stringify({ schemaVersion: 1, profile: {
+    slug: source.slug, displayName: "Negocio V1 migrado", shortDescription: "Snapshot V1 preservado.", description: "Datos originales.",
+    phone: "+1 555 0101", publicEmail: "migrated@example.test", websiteUrl: "https://example.test", city: "Queens", serviceArea: "Queens",
+  }, hours: [], configuration: { version: 1, templateKey: "vecidya-default", templateVersion: 1, layoutVariant: "standard", modules: [
+    { type: "hero", moduleVersion: 1, enabled: true, sortOrder: 0, layoutVariant: "standard", settings: null },
+  ] } });
+  const statements = [
+    `INSERT INTO user (id,name,email,email_verified,created_at,updated_at) VALUES (${literal(source.userId)},'V1 V2 migration owner',${literal(`migration-owner-${source.userId}@vecidya.test`)},1,${now},${now});`,
+    `INSERT INTO user (id,name,email,email_verified,created_at,updated_at) VALUES (${literal(source.independentUserId)},'Independent V2 owner',${literal(`independent-owner-${source.independentUserId}@vecidya.test`)},1,${now},${now});`,
+    `INSERT INTO organization (id,name,slug,created_at) VALUES (${literal(source.organizationId)},'V1 migrated organization',${literal(`migrated-${source.organizationId}`)},${now});`,
+    `INSERT INTO organization (id,name,slug,created_at) VALUES (${literal(source.independentOrganizationId)},'Independent V2 organization',${literal(`independent-${source.independentOrganizationId}`)},${now});`,
+    `INSERT INTO member (id,organization_id,user_id,role,created_at) VALUES (${literal(source.memberId)},${literal(source.organizationId)},${literal(source.userId)},'owner',${now});`,
+    `INSERT INTO member (id,organization_id,user_id,role,created_at) VALUES (${literal(source.independentMemberId)},${literal(source.independentOrganizationId)},${literal(source.independentUserId)},'owner',${now});`,
+    `INSERT INTO billing_account (id,owner_user_id,kind,created_at,updated_at) VALUES (${literal(source.accountId)},${literal(source.userId)},'individual',${now},${now});`,
+    `INSERT INTO billing_account (id,owner_user_id,kind,created_at,updated_at) VALUES (${literal(source.independentAccountId)},${literal(source.independentUserId)},'individual',${now},${now});`,
+    `INSERT INTO license_price (id,plan_code,currency,amount_cents,billing_interval,effective_from,status,created_at,updated_at) VALUES (${literal(source.priceId)},'cuadra','USD',3900,'monthly',${now},'active',${now},${now});`,
+    `INSERT INTO organization_license (id,organization_id,billing_account_id,plan_code,price_id,status,started_at,activated_at,created_at,updated_at) VALUES (${literal(source.licenseId)},${literal(source.organizationId)},${literal(source.accountId)},'cuadra',${literal(source.priceId)},'active',${now},${now},${now},${now});`,
+    `INSERT INTO organization_license (id,organization_id,billing_account_id,plan_code,price_id,status,started_at,activated_at,created_at,updated_at) VALUES (${literal(source.independentLicenseId)},${literal(source.independentOrganizationId)},${literal(source.independentAccountId)},'cuadra',${literal(source.priceId)},'active',${now},${now},${now},${now});`,
+    `INSERT INTO organization (id,name,slug,created_at) VALUES (${literal(source.crossLicenseOrganizationId)},'Cross-organization license target',${literal(`cross-license-${source.crossLicenseOrganizationId}`)},${now});`,
+    `INSERT INTO member (id,organization_id,user_id,role,created_at) VALUES (${literal(source.crossLicenseMemberId)},${literal(source.crossLicenseOrganizationId)},${literal(source.userId)},'owner',${now});`,
+    `INSERT INTO organization_license (id,organization_id,billing_account_id,plan_code,price_id,status,started_at,activated_at,created_at,updated_at) VALUES (${literal(source.crossLicenseId)},${literal(source.crossLicenseOrganizationId)},${literal(source.accountId)},'cuadra',${literal(source.priceId)},'active',${now},${now},${now},${now});`,
+    `INSERT INTO business_profile (id,organization_id,display_name,slug,status,created_at,updated_at) VALUES (${literal(source.profileId)},${literal(source.organizationId)},'Negocio V1 migrado',${literal(source.slug)},'published',${now},${now});`,
+    `INSERT INTO business_profile_publication (organization_id,draft_revision,published_version,published_slug,snapshot_schema_version,snapshot_json,updated_at) VALUES (${literal(source.organizationId)},1,7,${literal(source.slug)},1,${literal(snapshot)},${now});`,
+    miniWebSiteSeed({ siteId: source.migratedSiteId, organizationId: source.organizationId, ownerUserId: source.userId, sourceOrganizationId: source.organizationId, sourcePublicationVersion: 7, publicationId: source.migratedPublicationId, title: "Publicación V2 migrada", city: "Queens", now, consentedByUserId: source.userId }),
+    miniWebSiteSeed({ siteId: source.independentSiteId, organizationId: source.independentOrganizationId, ownerUserId: source.independentUserId, publicationId: source.independentPublicationId, title: "Publicación V2 independiente", city: "Bronx", now, consentedByUserId: source.independentUserId }),
+  ];
+  await query(statements.join("\n"));
+  return source;
+}
+
+async function verifyPopulated0046AndPublicRoutes(source) {
+  const slugs = await query(`SELECT id,public_slug,active_publication_id,published_revision,source_organization_id FROM miniweb_v2_site WHERE id IN (${literal(source.migratedSiteId)},${literal(source.independentSiteId)}) ORDER BY id;`);
+  const migrated = slugs.find((row) => row.id === source.migratedSiteId);
+  const independent = slugs.find((row) => row.id === source.independentSiteId);
+  assert.equal(migrated?.public_slug, source.slug, "0046 preserves the V1 published slug for its pre-existing V2 conversion");
+  assert.equal(independent?.public_slug, `site-${source.independentSiteId.toLowerCase()}`, "0046 assigns the deterministic fallback slug to an independent pre-existing site");
+  assert.equal(migrated?.active_publication_id, source.migratedPublicationId);
+  assert.equal(independent?.active_publication_id, source.independentPublicationId);
+  assert.equal(Number(migrated?.published_revision), 1);
+  assert.equal(Number(independent?.published_revision), 1);
+  assert.equal(migrated?.source_organization_id, source.organizationId);
+  const sourceProfile = (await query(`SELECT published_version,published_slug,snapshot_json FROM business_profile_publication WHERE organization_id=${literal(source.organizationId)};`))[0];
+  assert.equal(Number(sourceProfile?.published_version), 7, "the V1 publication version is untouched by 0046");
+  assert.equal(sourceProfile?.published_slug, source.slug);
+  assert.equal(sourceProfile?.snapshot_json, JSON.stringify({ schemaVersion: 1, profile: {
+    slug: source.slug, displayName: "Negocio V1 migrado", shortDescription: "Snapshot V1 preservado.", description: "Datos originales.",
+    phone: "+1 555 0101", publicEmail: "migrated@example.test", websiteUrl: "https://example.test", city: "Queens", serviceArea: "Queens",
+  }, hours: [], configuration: { version: 1, templateKey: "vecidya-default", templateVersion: 1, layoutVariant: "standard", modules: [
+    { type: "hero", moduleVersion: 1, enabled: true, sortOrder: 0, layoutVariant: "standard", settings: null },
+  ] } }), "the V1 snapshot bytes remain unchanged");
+  const foreignKeys = await query("PRAGMA foreign_key_check;");
+  assert.equal(foreignKeys.length, 0, `0046 leaves foreign keys valid: ${JSON.stringify(foreignKeys)}`);
+  const slugIntegrity = (await query("SELECT count(*) AS total,count(public_slug) AS populated,count(DISTINCT public_slug) AS unique_slugs FROM miniweb_v2_site;"))[0];
+  assert.equal(Number(slugIntegrity?.populated), Number(slugIntegrity?.total), "0046 leaves no pre-existing V2 site without a public slug");
+  assert.equal(Number(slugIntegrity?.unique_slugs), Number(slugIntegrity?.total), "0046 preserves a unique public slug for every pre-existing V2 site");
+
+  await query(`UPDATE miniweb_v2_site SET active_publication_id=NULL WHERE id=${literal(source.migratedSiteId)};`);
+  const v1FallbackPage = await fetch(new URL(`/vecindario/${source.slug}`, base));
+  const v1FallbackHtml = await v1FallbackPage.text();
+  assert.equal(v1FallbackPage.status, 200, "an eligible V1 publication remains available while its V2 site has no active pointer");
+  assert.ok(v1FallbackHtml.includes("Negocio V1 migrado"), "the fallback uses the original V1 snapshot, not a V2 draft");
+  await query(`UPDATE miniweb_v2_site SET active_publication_id=${literal(source.migratedPublicationId)} WHERE id=${literal(source.migratedSiteId)};`);
+
+  const idAlias = await fetch(new URL(`/miniweb/${source.migratedSiteId}`, base), { redirect: "manual" });
+  assert.equal(idAlias.status, 308);
+  assert.equal(idAlias.headers.get("location"), `/vecindario/${source.slug}`);
+  const migratedPage = await fetch(new URL(`/vecindario/${source.slug}`, base));
+  const migratedHtml = await migratedPage.text();
+  assert.equal(migratedPage.status, 200, "the pre-existing V1 link still resolves after 0046");
+  assert.ok(migratedHtml.includes("Publicación V2 migrada"), "the preserved V1 slug resolves to the active V2 publication");
+  const independentPage = await fetch(new URL(`/vecindario/${independent?.public_slug}`, base));
+  assert.equal(independentPage.status, 200, "the pre-existing independent V2 site remains public after migration");
+  assert.ok((await independentPage.text()).includes("Publicación V2 independiente"));
+  const independentAlias = await fetch(new URL(`/miniweb/${source.independentSiteId}`, base), { redirect: "manual" });
+  assert.equal(independentAlias.status, 308);
+  assert.equal(independentAlias.headers.get("location"), `/vecindario/${independent?.public_slug}`);
+
+  const directoryHtml = await (await fetch(new URL("/vecindario", base))).text();
+  for (const slug of [source.slug, independent?.public_slug]) {
+    const cardHeadings = [...directoryHtml.matchAll(new RegExp(`<h2><a href="/vecindario/${slug}"[^>]*>(.*?)</a></h2>`, "g"))].map((match) => match[1]);
+    assert.equal(cardHeadings.length, 1, `directory emits exactly one result card for ${slug}: ${JSON.stringify(cardHeadings)}`);
+  }
+  const sitemap = await (await fetch(new URL("/sitemap.xml", base))).text();
+  for (const slug of [source.slug, independent?.public_slug]) {
+    const matches = sitemap.match(new RegExp(`<loc>https://vecidya\\.com/vecindario/${slug}</loc>`, "g")) ?? [];
+    assert.equal(matches.length, 1, `sitemap emits exactly one URL for ${slug}`);
+  }
+
+  const directoryMatches = async (slug) => {
+    const html = await (await fetch(new URL("/vecindario", base))).text();
+    return html.match(new RegExp(`href="/vecindario/${slug}"`, "g"))?.length ?? 0;
+  };
+  const sitemapMatches = async (slug) => {
+    const xml = await (await fetch(new URL("/sitemap.xml", base))).text();
+    return xml.match(new RegExp(`<loc>https://vecidya\\.com/vecindario/${slug}</loc>`, "g"))?.length ?? 0;
+  };
+  await query(`UPDATE organization_license SET status='suspended' WHERE id=${literal(source.licenseId)};`);
+  assert.equal((await fetch(new URL(`/vecindario/${source.slug}`, base))).status, 404, "an active license in another organization cannot substitute for this organization's suspended license");
+  assert.equal(await directoryMatches(source.slug), 0, "a suspended license removes the migrated listing");
+  assert.equal(await sitemapMatches(source.slug), 0, "a suspended license removes the migrated sitemap URL");
+  assert.equal((await fetch(new URL(`/vecindario/${independent?.public_slug}`, base))).status, 200, "an unrelated active organization remains public");
+  await query(`UPDATE organization_license SET status='active',started_at=${Date.now() + 3_600_000} WHERE id=${literal(source.licenseId)};`);
+  assert.equal((await fetch(new URL(`/vecindario/${source.slug}`, base))).status, 404, "a not-yet-started license cannot expose a V2 publication");
+  assert.equal(await directoryMatches(source.slug), 0);
+  assert.equal(await sitemapMatches(source.slug), 0);
+  await query(`UPDATE organization_license SET started_at=${Date.now() - 60_000} WHERE id=${literal(source.licenseId)}; INSERT INTO platform_organization_lifecycle (organization_id,status,intended_owner_email,owner_user_id,created_by,updated_by,created_at,updated_at) VALUES (${literal(source.organizationId)},'suspended','migration-owner@example.test',${literal(source.userId)},${literal(source.userId)},${literal(source.userId)},${Date.now()},${Date.now()});`);
+  assert.equal((await fetch(new URL(`/vecindario/${source.slug}`, base))).status, 404, "a suspended organization lifecycle revokes the migrated public detail");
+  assert.equal(await directoryMatches(source.slug), 0);
+  assert.equal(await sitemapMatches(source.slug), 0);
+  assert.equal((await fetch(new URL(`/vecindario/${independent?.public_slug}`, base))).status, 200, "another active organization with an active license remains public");
+  await query(`DELETE FROM platform_organization_lifecycle WHERE organization_id=${literal(source.organizationId)};`);
+  console.log("MINIWEB_V2_POPULATED_0046_PASS: V1/V2 rows, active pointers, slugs, directory, sitemap and ID aliases preserved.");
+}
+
 async function port() {
   const server = createServer(); server.listen(0, "127.0.0.1");
   await new Promise((resolveListen) => server.once("listening", resolveListen));
@@ -61,20 +251,26 @@ class Client {
 async function stopWorker() {
   if (worker) {
     const child = worker;
+    const exited = new Promise((resolveExit) => {
+      if (child.exitCode !== null || child.signalCode !== null) return resolveExit(true);
+      child.once("exit", () => resolveExit(true));
+      child.once("error", () => resolveExit(true));
+    });
     if (child.exitCode === null) {
       if (process.platform === "win32") {
-        spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { encoding: "utf8", windowsHide: true });
+        const taskkill = spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+        await Promise.race([exited, new Promise((resolveExit) => taskkill.once("exit", resolveExit))]);
       } else {
         child.kill("SIGINT");
       }
-      await Promise.race([new Promise((resolveExit) => child.once("exit", resolveExit)), new Promise((resolveTimeout) => setTimeout(resolveTimeout, 5_000))]);
-      if (child.exitCode === null) throw new Error("El Worker local no se detuvo; no se ejecutará Wrangler D1 en paralelo.");
+      await Promise.race([exited, new Promise((resolveTimeout) => setTimeout(resolveTimeout, 5_000))]);
+      if (child.exitCode === null && child.signalCode === null) throw new Error("El Worker local no se detuvo; no se ejecutará Wrangler D1 en paralelo.");
     }
     worker = undefined;
   }
 }
 function startWorker(base, secret) {
-  const child = spawn(process.execPath, [wranglerCli, "dev", "--local", "--persist-to", persistenceName, "--ip", "127.0.0.1", "--port", new URL(base).port, "--var", "APP_ENV:staging", "--var", "EMAIL_PROVIDER:fake", "--var", `APP_URL:${base}`, "--var", `BETTER_AUTH_URL:${base}`, "--show-interactive-dev-session=false", "--log-level", "error"], { cwd: projectDirectory, env: { ...process.env, BETTER_AUTH_SECRET: secret }, stdio: ["ignore", "pipe", "pipe"] });
+  const child = spawn(process.execPath, [wranglerCli, "dev", "--local", "--persist-to", persistenceName, "--ip", "127.0.0.1", "--port", new URL(base).port, "--var", "APP_ENV:staging", "--var", "EMAIL_PROVIDER:fake", "--var", `APP_URL:${base}`, "--var", `BETTER_AUTH_URL:${base}`, "--var", `BETTER_AUTH_SECRET:${secret}`, "--show-interactive-dev-session=false", "--log-level", "error"], { cwd: projectDirectory, env: { ...process.env }, stdio: ["ignore", "pipe", "pipe"] });
   child.stdout.on("data", (chunk) => { output += chunk.toString(); });
   child.stderr.on("data", (chunk) => { output += chunk.toString(); });
   return child;
@@ -95,11 +291,24 @@ const email = `miniweb-v2-owner-${suffix}@vecidya.test`; const password = `local
 const secret = randomBytes(32).toString("hex"); const base = `http://127.0.0.1:${await port()}`;
 let worker; let output = ""; let orgId; let userId; let mediaFilePath;
 let primaryError;
+const migrationOnly = process.env.MINIWEB_V2_MIGRATION_ONLY === "1";
 try {
+  const pre0046Config = preparePre0046MigrationConfig();
+  wrangler(["d1", "migrations", "apply", "DB", "--local", "--persist-to", persistenceName, "--config", pre0046Config.configPath]);
+  const populatedMigrationFixture = await seedPre0046Publications();
   wrangler(["d1", "migrations", "apply", "DB", "--local", "--persist-to", persistenceName]);
+  const migratedSiteCount = await query("SELECT count(*) AS total FROM miniweb_v2_site;");
+  assert.equal(Number(migratedSiteCount[0]?.total), 2, "0046 runs after two V2 sites already exist");
+  if (migrationOnly) {
+    worker = startWorker(base, secret);
+    await waitForWorker(base);
+    await verifyPopulated0046AndPublicRoutes(populatedMigrationFixture);
+    console.log("MINIWEB_V2_POPULATED_MIGRATION_ONLY_PASS: upgrade fixture, integrity, URL aliases and public listings verified.");
+  } else {
   await query(`INSERT INTO user (id,name,email,email_verified,created_at,updated_at) VALUES (${literal(inviterId)},'V2 conversion inviter',${literal(`inviter-${suffix}@vecidya.test`)},1,${now},${now}); INSERT INTO organization (id,name,slug,created_at) VALUES (${literal(inviteOrgId)},'V2 conversion fixture',${literal(`v2-fixture-${suffix}`)},${now}); INSERT INTO invitation (id,organization_id,email,role,status,expires_at,created_at,inviter_id) VALUES (${literal(invitationId)},${literal(inviteOrgId)},${literal(email)},'member','pending',${now + 3_600_000},${now},${literal(inviterId)});`);
-   worker = startWorker(base, secret);
-   await waitForWorker(base);
+  worker = startWorker(base, secret);
+  await waitForWorker(base);
+  await verifyPopulated0046AndPublicRoutes(populatedMigrationFixture);
   const owner = new Client(base);
   const signup = await owner.request("/api/auth/sign-up/email", "POST", { name: "MiniWeb V2 owner", email, password }, { "X-Vecidya-Invitation": invitationId });
   assert.equal(signup.status, 200, `signup: ${await signup.clone().text()}`);
@@ -252,7 +461,20 @@ try {
   }
 
   const publishableSites = [await createPublishableDraft("Matriz QA <script>window.__miniwebXss=1</script>")];
+  const crossLicenseOrganizationId = randomUUID(); const crossLicenseMemberId = randomUUID(); const crossLicenseId = randomUUID();
+  await query(`INSERT INTO organization (id,name,slug,created_at) VALUES (${literal(crossLicenseOrganizationId)},'Second organization for license isolation',${literal(`license-isolation-${suffix}`)},${now}); INSERT INTO member (id,organization_id,user_id,role,created_at) VALUES (${literal(crossLicenseMemberId)},${literal(crossLicenseOrganizationId)},${literal(userId)},'owner',${now}); INSERT INTO organization_license (id,organization_id,billing_account_id,plan_code,price_id,status,started_at,activated_at,created_at,updated_at) VALUES (${literal(crossLicenseId)},${literal(crossLicenseOrganizationId)},${literal(billingAccountId)},'cuadra',${literal(priceId)},'active',${now},${now},${now},${now});`);
   await query(`UPDATE organization_license SET status='suspended' WHERE id=${literal(licenseId)};`);
+  const foreignOrgLicensePublish = await owner.request(endpoint, "POST", { operation: "publish", siteId: publishableSites[0], expectedRevision: 2 });
+  assert.equal(foreignOrgLicensePublish.status, 409, "a license owned by another organization cannot publish this organization's site");
+  const noActivePublication = (await query(`SELECT active_publication_id FROM miniweb_v2_site WHERE id=${literal(publishableSites[0])};`))[0];
+  assert.equal(noActivePublication?.active_publication_id ?? null, null, "a blocked cross-organization license attempt does not create a publication");
+
+  await query(`INSERT INTO platform_organization_lifecycle (organization_id,status,intended_owner_email,owner_user_id,created_by,updated_by,created_at,updated_at) VALUES (${literal(orgId)},'suspended',${literal(email)},${literal(userId)},${literal(userId)},${literal(userId)},${now},${now});`);
+  const suspendedOrganizationPublish = await owner.request(endpoint, "POST", { operation: "publish", siteId: publishableSites[0], expectedRevision: 2 });
+  assert.equal(suspendedOrganizationPublish.status, 403, "a suspended organization is denied at the authorization boundary");
+  await query(`DELETE FROM platform_organization_lifecycle WHERE organization_id=${literal(orgId)};`);
+
+  await query(`UPDATE organization_license SET status='suspended' WHERE id=${literal(crossLicenseId)};`);
   const noLicensePublish = await owner.request(endpoint, "POST", { operation: "publish", siteId: publishableSites[0], expectedRevision: 2 });
   assert.equal(noLicensePublish.status, 409, `publication without an effective license must fail closed: ${await noLicensePublish.clone().text()} ${output}`);
   assert.equal((await fetch(new URL(`/miniweb/${publishableSites[0]}`, base))).status, 404, "a blocked draft must remain private");
@@ -666,6 +888,7 @@ try {
   assert.equal(Number((await query(`SELECT revision FROM miniweb_v2_draft WHERE site_id=${literal(untouchedSiteId)};`))[0]?.revision), 1, "conversion must preserve the previous V2 revision");
   assert.equal(Number((await query(`SELECT published_version FROM business_profile_publication WHERE organization_id=${literal(orgId)};`))[0]?.published_version), 7, "conversion must preserve V1 publication");
   console.log("MINIWEB_V2_CHECK_PASS: validación, publicación, media R2 tenant-scoped, metadata, sitemap y conversión V1.");
+  }
 } catch (error) {
   primaryError = error;
   throw error;
