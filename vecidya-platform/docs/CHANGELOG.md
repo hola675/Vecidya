@@ -7,16 +7,16 @@
 # 2026-11-30 — DIAG-V9-F05.1 — certificación técnica local, V9 sigue desactivado
 
 - F05.1 corrigió la restauración de resultados: sobres inválidos/malformados, rechazos criptográficos y expiración se limpian y conservan causa específica; el restore es idempotente por `runId`. F06-02 solo enlaza tres guías públicas `always_free`; contenido `licensed`, Servicios y GHL siguen excluidos.
-- Certificación local con registry/clave sintéticos: focales 15/15, suite 2132/2132, Crystal 16/16, typecheck/build/diff-check PASS. E2E firmado Chromium, privacy, purge y aislamiento de producción PASS; cinco viewports, foco, teclado, movimiento reducido, ES/EN, 0 overflow, 0 errores browser/requests externos. D1 laboratorio quedó con 0 usuarios, organizaciones, sesiones o resultados; sin escrituras R2.
+- Certificación local con registry/clave sintéticos: focales 18/18, suite 2133/2133, Crystal 16/16, typecheck/build/diff-check PASS. E2E firmado Chromium, privacy, purge y aislamiento de producción PASS; cinco viewports, foco, teclado, movimiento reducido, ES/EN, 0 overflow, 0 errores browser/requests externos. D1 laboratorio quedó con 0 usuarios, organizaciones, sesiones o resultados; sin escrituras R2.
 - Capturas y sumario están fuera del repo en `%LOCALAPPDATA%\Temp\kilo\vecidya-f051-evidence`. No hubo secrets reales, D1/R2 remotas, migraciones remotas, deploy o publicación. El registry source final está vacío y V9 permanece gated.
 - Revisión disponible: agente general, no auditoría formal ni dictamen especialista; no había especialistas/skills pertinentes instaladas.
 
-# 2026-11-19 — DIAG-V9-F05-01 / F06-01 — informe y acciones locales, V9 sigue desactivado
+# 2026-11-22 — APP-MINI-ROUTE-01 — editor MiniWeb V2 canónico (candidato, sin publicar)
 
-- `anonymous-report.ts` proyecta el resultado canónico final validado a un contrato `diagnostic-v9-anonymous-report-v1`, en ES/EN. Conserva puntuación exacta o abstención, contexto resuelto, señales de evidencia/limitaciones, versión del scoring, digest/attestationId/keyId/expiry. La vista se deriva al render; no se persiste como informe ni escribe D1.
-- `recommendations.ts` añade reglas versionadas para ocho dimensiones: solo aplicabilidad + score + evidencia directa activan una mejora; baja confianza, incertidumbre o contradicción solo activan verificación. Impacto/urgencia/esfuerzo son etiquetas no numéricas de planificación, sin alterar resultados ni scores; no hay ofertas, GHL ni persistencia. F06-02 queda separado.
-- RAN focal combinado 10/10 (report, result, attestation, recommendation rules), SSR component PASS, typecheck/build PASS y `diagnostic-v9-privacy-gate-check.mjs` Worker/D1 local PASS. No E2E browser del informe/acciones: registry local vacío, no hubo envelope final firmado por Worker en navegador. F06-02/F05-02/F08 pendientes.
-- PR #256 integra PRIVACY-GATE-01 en `main@ed44ede5`; el job V9 W5/F04 fue `skipped`, no PASS. Versión `0.9.2`, flag V9 sin activar, sin secretos, migración, deploy ni HTTP pública nueva.
+- `/app/miniweb` ahora monta el editor MiniWeb V2. El alias `/app/miniweb-v2` redirige a la ruta canónica conservando la selección del sitio; los enlaces del editor y la recuperación de conflictos usan `/app/miniweb`.
+- Se actualizan las regresiones de conversión y dashboard para comprobar la ruta canónica, alias, selección de organización y preview V2. La prueba del flujo MiniWeb anterior se actualiza para verificar la entrada V2 y preservar checks públicos/administrativos que siguen activos.
+- Suite unitaria 2122/2122, typecheck/build, `test:e2e:miniweb-v2-conversion` y `test:e2e:app-dashboard-redesign` PASS sobre Worker/D1/R2 locales; la conversión cubrió 75 capturas en cinco viewports. `miniweb-core-check.mjs` no alcanzó aserciones por ausencia de schema en la D1 local predeterminada; no registró fixtures.
+- V1 sigue como fallback para perfiles aún no convertidos; no se declara cutover completo. PR #278 abierto, CI del head final pendiente; sin merge, deploy, D1/R2 remotos ni HTTP pública fechada. Versión de aplicación sin cambio.
 
 ## 2026-11-20 — UX-CRYSTAL (R1.5–R3, conciliación)
 
@@ -27,6 +27,32 @@
 - R1.9 (PR #265): superficies sólidas del editor MiniWeb V2, sin modificación del renderer público ni derechos de licencia.
 - R2 (PR #266, candidato): QA en navegador local que descubrió y corrigió animación residual de Vico bajo movimiento reducido; sigue sujeto a CI y aceptación manual de accesibilidad.
 - R3 (PR #267, candidato): flags por ruta con fallback y verificador HTTP anónimo, sin despliegue ni activación remota. Los estados de PR se deben reconciliar tras los merges; no atribuir release publicado sin evidencia HTTP/Version ID.
+
+# 2026-11-19 — DIAG-V9-F05-01 / F06-01 — informe y acciones locales, V9 sigue desactivado
+
+- `anonymous-report.ts` proyecta el resultado canónico final validado a un contrato `diagnostic-v9-anonymous-report-v1`, en ES/EN. Conserva puntuación exacta o abstención, contexto resuelto, señales de evidencia/limitaciones, versión del scoring, digest/attestationId/keyId/expiry. La vista se deriva al render; no se persiste como informe ni escribe D1.
+- `recommendations.ts` añade reglas versionadas para ocho dimensiones: solo aplicabilidad + score + evidencia directa activan una mejora; baja confianza, incertidumbre o contradicción solo activan verificación. Impacto/urgencia/esfuerzo son etiquetas no numéricas de planificación, sin alterar resultados ni scores; no hay ofertas, GHL ni persistencia. F06-02 queda separado.
+- RAN focal combinado 10/10 (report, result, attestation, recommendation rules), SSR component PASS, typecheck/build PASS y `diagnostic-v9-privacy-gate-check.mjs` Worker/D1 local PASS. No E2E browser del informe/acciones: registry local vacío, no hubo envelope final firmado por Worker en navegador. F06-02/F05-02/F08 pendientes.
+# 2026-11-19 — MiniWeb V2 PUBLIC-EDITOR-01 — autosave CAS y self-review local
+
+- El owner editor usa un autosave debounced que serializa CAS por revisión; `Guardar cambios` fuerza el mismo endpoint. No hay escrituras concurrentes ni retry silencioso. El estado de red queda visible, preserva cambios locales y permite retry manual; `REVISION_CONFLICT` conserva local y bloquea publicar hasta que el usuario confirme recargar la revisión actual.
+- Publicar requiere una pantalla de revisión de la última revisión guardada, un ack del editor y la confirmación existente de publicación. La E2E confirma que cancelar no envía `publish`, aceptar publica el expectedRevision inspeccionado, y una edición posterior no reemplaza la publicación activa hasta confirmación. Es self-review por owner/editor autorizado, no aprobación de una tercera persona ni audit persistida.
+- RAN typecheck/build PASS y E2E Worker/navegador MiniWeb PASS con debounce, Guardar, network abort+retry, conflicto CAS con actualización de otro cliente, conservación del draft local y reload explícito. No se alteró API/schema/migración.
+
+# 2026-11-19 — MiniWeb V2 PUBLIC-BLOCKS-01 — editor y contenido local, sin publicar
+
+- Se extendieron de forma opcional y compatible en el JSON schema-v1 los sub-bloques de promociones con expiración UTC, reviews con consentimiento/fuente, acción WhatsApp y formulario de contacto mailto. El form exige consentimiento del visitante y correo público de destino; prepara un borrador en el cliente, sin POST a Vecidya/GHL ni almacenamiento de la solicitud. El email depende del cliente de correo del visitante y no se verifica entrega.
+- El loader público filtra hidden sections, personas/reseñas sin consentimiento y promociones fuera de vigencia antes de serializar el payload al navegador. E2E comprobó contenido no consentido/hideado no filtrado al HTML.
+- E2E Worker/D1/R2 PASS con owner editando y guardando los nuevos campos en borrador sin cambiar la publicación vigente, promoción expirada omitida, WA/review/form visible, form sin consentimiento bloqueado y generación de mailto sin request POST; 75 capturas/5 anchos. Unitarias focales 17/17, typecheck/build PASS.
+- No hay migración nueva, operación remota, restore probado ni cambio de versión (`0.9.2`); sin deploy ni HTTP pública. Review/autosave, roles, plantillas, límites R2, analytics, accesibilidad humana y gates productivos siguen abiertos.
+
+# 2026-11-18 — MiniWeb V2 PUBLIC-SLUG-01 — implementación local, sin publicar
+
+- La ruta `/vecindario/:slug` resuelve V2 solo cuando existe publicación activa; si el sitio se convirtió desde V1, mantiene la URL V1 y no desplaza el perfil hasta publicación explícita. La URL V2 previa por ID redirige con 308; canonical/sitemap usan slugs. V1 y V2 conservan un `<main>` único y el footer público compartido con © 2026/versionado.
+- Migración forward-only `0046` añade `public_slug`, rellena los sitios anteriores como `site-<id>` y agrega unicidad. E2E aplicó `0000–0046` solo en D1 efímera vacía; no se consultó staging/producción ni se probó el backfill sobre filas V2 preexistentes.
+- RAN local: typecheck/build PASS; unitarias focales MiniWeb 15/15; Worker/D1/R2 E2E PASS, incluyendo publicación, conversión V1 y URL conservada, alias 308, sitemap/canonical, licencia/cupo, medios, teclado, main único, footer y 75 capturas en 320/390/768/1366/1920. El runner serializa Wrangler D1 con el Worker local; ningún reset de red afectó una petición funcional.
+- MiniWeb no queda completo ni certificado para release: workflow/revisión/autosave, bloques, roles, personalización de plantillas, límites de media, analytics, accesibilidad humana/WCAG, R2 remoto, migración sobre datos existentes, restore/rollback y cutover pendientes. Se conserva V1.
+- Versión `0.9.2`; sin D1/R2 remota, secrets, flags, merge, deploy ni HTTP pública fechada. Diagnóstico V9 y release conjunta permanecen pendientes.
 
 ---
 

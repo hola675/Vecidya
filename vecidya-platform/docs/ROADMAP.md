@@ -5,29 +5,39 @@
 - Cerrar el contrato de informe identificado F05-02 sin crear persistencia de respuestas o evidencia individual; después avanzar F07-L4/L5/L6 y F08 C01–C10 en el orden aprobado.
 - Mantener la publicación conjunta en NO-GO hasta completar los gates de claves, seguridad, privacidad y readiness definidos en `STATUS.md`.
 
+## Vecidya 1.0.0 — G0.1 y checkpoint MiniWeb V2 (actualizado 2026-11-22)
+
+**Estado histórico al 2026-11-22:** `main@ed44ede5c7c6a742de63430968cfe3e68e2bf67a`. Issue maestra: [#277](https://github.com/hola675/Vecidya/issues/277). PR #270, #271 y #276 estaban integrados; PR #278 seguía abierto para el editor MiniWeb V2. Este registro describe el checkpoint de esa fecha y no certifica la integración posterior, CI actual ni publicación.
+
+**MiniWeb, candidato de PR #278 sobre `main@ed44ede5`:** `/app/miniweb` registra el editor V2; `/app/miniweb-v2` redirige a la ruta canónica preservando `site`; los enlaces y la recarga tras conflicto usan `/app/miniweb`. `/vecindario/:slug` resuelve la publicación V2 cuando existe y conserva el fallback V1 para perfiles aún no convertidos, de modo que los enlaces/datos anteriores no se descartan durante la migración. La conversión sigue creando un borrador independiente; no publica automáticamente. Typecheck, build, `test:e2e:miniweb-v2-conversion` (incluida matriz de 75 capturas) y `test:e2e:app-dashboard-redesign` pasaron localmente con Worker/D1/R2 efímeros. `miniweb-core-check.mjs` no llegó a sus aserciones: el D1 local por defecto carecía de la tabla `user`; no se crearon fixtures. CI del head final pendiente; `docs/TESTING.md` contiene el detalle y límites de esta evidencia.
+
+**No es cutover completo ni GO de release:** V1 sigue siendo fallback público para negocios no convertidos y continúa existiendo como superficie de administración interna; no se ensayó `0046` sobre sitios V2 preexistentes ni se probó migración/backfill remotos. Permanecen gates de conversión/paridad, permisos, medios R2, SEO/analytics/redirects, accesibilidad/aceptación, backup/restore/rollback y aprobación del cutover. No hubo despliegue, D1/R2 remotos ni HTTP pública nueva. PR #278 está abierto; el merge no fue solicitado y la verificación CI del head final sigue pendiente.
+
+**Certificación del checkpoint:** `CURRENT_INVARIANT`: el único editor de cliente es V2 en `/app/miniweb`, y la ruta V2 anterior redirige sin perder `site`; la publicación pública sigue en transición hasta convertir perfiles V1. `TEST_ACTION`: **UPDATE**; `ACTIVE_TEST`: suite unitaria (2122/2122 PASS), `miniweb-v2-conversion-check.mjs` y `app-dashboard-redesign-check.mjs` (PASS local); `miniweb-core-check.mjs` actualizado pero `NO_VERIFICADO` por precondición de D1 sin esquema. `SUPERSEDED_REMOVED_OR_REASON`: no se eliminó ningún archivo de test; las aserciones específicas del editor V1 se reemplazaron por entrada/preview V2, conversión y compatibilidad de publicación V1, ya cubiertas por las suites activas; se conservaron los asserts de perfil público y admin internos. `EVIDENCE`: typecheck/build PASS; Worker/D1/R2 locales y 75 capturas PASS; CI del nuevo SHA aún pendiente.
+
 ## UX-CRYSTAL-R4.2 — editor MiniWeb por pasos y puente de arte (2026-11-21)
 
-**Estado de main observado el 2026-11-22:** el commit `ed44ede5` contiene la integración del editor por pasos de PR #276 según Git local; esto no demuestra deploy ni HTTP pública. Este worktree reconcilió esa versión de main con PUBLIC-SLUG/BLOCKS/EDITOR locales. Typecheck/build, 35 unidades MiniWeb/UX y E2E local full pass; CI remoto y ambientes publicados no se verificaron. El contrato de Crystal Depth permanece en [PR #271](https://github.com/hola675/Vecidya/pull/271) y el laboratorio en [PR #270](https://github.com/hola675/Vecidya/pull/270), cada uno con sus gates.
+**Estado:** integrado por PR #276 en 2026-11-21; PR #271 (contrato Crystal Depth) y PR #270 (laboratorio sintético) también integrados. CI de PR #276: contrato Crystal, navegación pública/reduced-motion, Playwright desktop/mobile + guard de publicación y typecheck/build/regresión unitaria pasaron; el job de scoring/correlación de Diagnóstico fue omitido por condición. No implica certificación visual humana, accesibilidad completa ni publicación. El trabajo R4.2 se mantiene como línea distinta de la migración funcional MiniWeb.
 
 ### Evidencia y correcciones
 
 - Laboratorio R4 sobre Windows: diez organizaciones, diez perfiles, veinte assets geométricos, diez borradores de MiniWeb V2, cero publicados. Selección explícita de una organización activa resuelve los HTTP 403 iniciales: las tres rutas privadas devuelven HTTP 200 en 320/390/768/1366/1920 px con `overflow=false`. Esta evidencia no certifica permisos admin ni aislamiento entre usuarios.
 - Auditoría de capturas: contraste insuficiente en «Tu siguiente paso» del dashboard y exceso de desplazamiento vertical en MiniWeb V2 (seis formularios consecutivos, vista previa muy distante). No asumir que 200/overflow=false certifique el diseño.
 - PR #276: contraste con tokens reales; editor de **una sección visible** con pasos, estado/validación, anterior/siguiente, añadir/ordenar/quitar, ayuda por tipo y por campo; alternancia `Editar/Vista previa` en móvil y preview paralelo en escritorio amplio. No cambia el esquema de documento, el renderer, la autorización, los derechos de publicación, el autosave ni D1.
-- **CI inicial del PR #276:** typecheck PASS, build PASS, Crystal Depth PASS, Aprende PASS, QA público browser PASS; regresión unitaria 2115/2116, único fallo por aserción heredada de seis tarjetas estáticas. Se ajustó ese mismo test para comprobar cinco tarjetas estáticas y una dinámica de paso activo, sin reducir los controles de acceso, renderer o `expectedRevision`. **CI del commit correctivo todavía por verificar.**
+- **CI final del PR #276:** los checks requeridos figuran PASS en GitHub. El run inicial con una aserción heredada fallida fue corregido antes del merge; no se trata como estado vigente del checkpoint.
 
 ### Roadmap y dependencias de entrega
 
 | Paso | Entrega verificable | Estado / puerta |
 | --- | --- | --- |
-| R4.2-A | Corregir contraste y navegación MiniWeb, documentar ayudas y pruebas focales | PR #276 integrado según `main@ed44`; revalidación local en worktree combinada PASS |
-| R4.2-B | CI sobre HEAD: test focal MiniWeb, 2116 regresiones, typecheck, build y browser público | typecheck/build y suites focales locales PASS; no se verificó el estado de CI remoto en `ed44` |
-| R4.2-C | QA autenticada en Windows: pasos, keyboard, focus, errores, zoom 200%, preview móvil/escritorio y matriz de roles | Owner E2E local y 75 screenshots PASS; admin/reader matrix, zoom 200% y acceptance humana pendientes |
+| R4.2-A | Corregir contraste y navegación MiniWeb, documentar ayudas y pruebas focales | PR #276 integrado; la revalidación local del checkpoint también pasó |
+| R4.2-B | CI sobre HEAD: test focal MiniWeb, regresiones, typecheck, build y browser público | Checks requeridos PASS en PR #276; el job condicionado de scoring/correlación se omitió. No atribuir ese estado a SHAs posteriores |
+| R4.2-C | QA autenticada en Windows: pasos, teclado, foco, errores, zoom 200%, preview móvil/escritorio y matriz de roles | Owner E2E local y 75 capturas PASS; matriz admin/reader, zoom 200% y aceptación humana pendientes |
 | R4.2-D | Revisión visual y editorial humana sobre 320/390/768/1366/1920, con registro de defectos reales y regresiones | **Pendiente**; no simular aceptación |
 | R4.3-A | Preparar ocho fondos por vista: Inicio, Servicios, Vecindario, Aprende, Diagnóstico, Mi Vecidya, MiniWeb marco y Admin | **Briefs estructurados**, `vecidya-crystal-depth/assets/pattern-registry.json → backgroundAssetBriefs`; imágenes todavía **no creadas** |
 | R4.3-B | Generar/revisar originales, confirmar derechos, entregar desktop/mobile, optimizar WebP, medir contraste, rendimiento, fallback CSS y reducción de movimiento | **Pendiente**; solo después de aceptación artística y técnica |
 | R4.4 | Adopción gradual por ruta con componentes y tokens canónicos, sin duplicar design system ni imponer marca Vecidya a MiniWeb del negocio | **Pendiente**; PR pequeño por área |
-| R4.5 | Reconciliar PR #271/#270/#276, revisión, merge autorizado, smoke staging, rollback y eventual producción | **Bloqueado por gates**; merge y deploy requieren autorizaciones independientes |
+| R4.5 | Reconciliar PR #271/#270/#276, revisión, merge autorizado, smoke staging, rollback y eventual producción | **PR #270/#271/#276 integrados**; smoke staging, rollback y deploy siguen sujetos a gates/autorizaciones independientes |
 
 **Política antiacumulación:** usar las baterías existentes de QA focal, CI y Playwright. No crear suites históricas repetidas por cada ajuste. Cada defecto corregido debe conservar evidencia breve de antes/después; si el resultado cambia, actualizar el contrato del test afectado, no rebajar arbitrariamente la calidad.
 
