@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { extname, join, relative, resolve } from "node:path";
+import { basename, extname, join, relative, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 
 import { assertLocalBaseUrl, baseUrl } from "./test-safety.mjs";
 
 assertLocalBaseUrl();
 
-const bundleRoots = ["build/client", "build/server"].map((path) => resolve(path));
+const clientRoot = resolve("build/client");
+const serverRoot = resolve("build/server");
 const { version: platformVersion } = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
 const textExtensions = new Set([".cjs", ".html", ".js", ".json", ".map", ".mjs"]);
 
@@ -19,11 +20,24 @@ function textFiles(directory) {
   });
 }
 
-const bundleFiles = bundleRoots.flatMap((root) => {
-  const files = textFiles(root);
-  assert.ok(files.length > 0, `el build productivo contiene archivos de texto en ${relative(process.cwd(), root)}`);
-  return files;
-});
+const clientFiles = textFiles(clientRoot);
+const serverFiles = textFiles(serverRoot);
+assert.ok(clientFiles.length > 0, "el build productivo contiene assets de cliente");
+assert.ok(serverFiles.length > 0, "el build productivo contiene módulos Worker");
+const serverSourceMaps = serverFiles.filter((file) => extname(file) === ".map");
+const bundleFiles = [
+  ...clientFiles,
+  ...serverFiles.filter((file) => extname(file) !== ".map"),
+];
+
+// React Router emits server source maps for local diagnostics; Wrangler publishes only build/client assets.
+const generatedWorkerConfig = JSON.parse(readFileSync(resolve(serverRoot, "wrangler.json"), "utf8"));
+assert.equal(generatedWorkerConfig.assets?.directory, "../client", "only build/client is configured as public assets");
+for (const sourceMap of serverSourceMaps) {
+  const publicPath = `/assets/${basename(sourceMap)}`;
+  const response = await fetch(new URL(publicPath, baseUrl), { redirect: "manual" });
+  assert.equal(response.status, 404, `Worker must not publish server-only source map ${publicPath}`);
+}
 
 const forbiddenBundleMarkers = [
   "api-diagnostic-funnel-analytics",
@@ -44,7 +58,7 @@ for (const file of bundleFiles) {
 }
 // Los nombres de módulos en el manifiesto SSR no demuestran que una ruta esté registrada.
 // La prueba HTTP inferior verifica el aislamiento real de las rutas dev-only.
-console.log(`PASS production bundles: ${bundleFiles.length} archivos inspeccionados; sin módulos, rutas ni fixtures dev-only`);
+console.log(`PASS production bundles: ${bundleFiles.length} assets/módulos inspeccionados; ${serverSourceMaps.length} source maps Worker no publicados`);
 
 const publicDiagnostic = await fetch(new URL("/diagnostico", baseUrl));
 assert.equal(publicDiagnostic.status, 200, "el diagnóstico público permanece disponible en el Worker local de producción");

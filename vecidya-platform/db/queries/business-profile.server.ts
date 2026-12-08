@@ -2,41 +2,27 @@ import { BUSINESS_CATEGORIES, canonicalBusinessCategory } from "../../app/conten
 import { and, asc, eq, getTableColumns, isNull, ne, or, sql } from "drizzle-orm";
 
 import type { Database } from "../client.server";
-import { businessProfile, businessProfileGovernance, businessProfilePublication, member, billingAccount, organizationLicense, platformOrganizationLifecycle } from "../schema";
+import { businessProfile, businessProfileGovernance, businessProfilePublication, member, billingAccount, organizationLicense } from "../schema";
 import { getBusinessProfilePublicationIssues } from "../business-profile-rules";
 import { commitBusinessDraftMutation, ensureLegacyBusinessPublicationSnapshot, parseBusinessPublicationSnapshot } from "./business-publication.server";
 import { getRenderableMiniWebModules } from "../../app/features/miniweb/render";
 import { MINIWEB_MODULE_REGISTRY } from "../../app/features/miniweb/registry";
 import { getVisibleNeighborhoodOfferings, matchesNeighborhoodFilters, type NeighborhoodFilters, type NeighborhoodOfferingKind, type NeighborhoodProfile } from "../../app/features/miniweb/neighborhood";
+import {
+  publicBusinessProfileGovernanceEligibility,
+  publicOrganizationLifecycleEligibility,
+  publicOrganizationOwnerLicenseEligibility,
+} from "./public-eligibility.server";
 
-const notSuspended = or(
-  isNull(businessProfileGovernance.id),
-  eq(businessProfileGovernance.platformStatus, "active"),
-);
-const organizationNotSuspended = sql`NOT EXISTS (
-  SELECT 1 FROM ${platformOrganizationLifecycle}
-  WHERE ${platformOrganizationLifecycle.organizationId} = ${businessProfile.organizationId}
-    AND ${platformOrganizationLifecycle.status} = ${"suspended"}
-)`;
-
-// Un perfil solo es visible mientras alguno de sus propietarios tenga una licencia activa
-// en su propia cuenta de facturación. No se hereda de membresías ajenas.
-const hasActiveOwnerLicense = sql`EXISTS (
-  SELECT 1 FROM ${member}
-  INNER JOIN ${billingAccount} ON ${billingAccount.ownerUserId} = ${member.userId}
-  INNER JOIN ${organizationLicense} ON ${organizationLicense.billingAccountId} = ${billingAccount.id}
-  WHERE ${member.organizationId} = ${businessProfile.organizationId}
-    AND ${member.role} = ${"owner"}
-    AND ${organizationLicense.organizationId} = ${businessProfile.organizationId}
-    AND ${organizationLicense.status} = ${"active"}
-    AND (${organizationLicense.endsAt} IS NULL OR ${organizationLicense.endsAt} > ${Date.now()})
-)`;
+const publicProfileGovernance = publicBusinessProfileGovernanceEligibility(businessProfile.id);
+const publicOrganizationLifecycle = publicOrganizationLifecycleEligibility(businessProfile.organizationId);
+const activeOwnerLicense = () => publicOrganizationOwnerLicenseEligibility(businessProfile.organizationId);
 
 export async function hasActiveLicenseForOrganizationOwner(database: Database, organizationId: string) {
   const [row] = await database.select({ id: member.id }).from(member)
     .innerJoin(billingAccount, eq(billingAccount.ownerUserId, member.userId))
     .innerJoin(organizationLicense, eq(organizationLicense.billingAccountId, billingAccount.id))
-    .where(and(eq(member.organizationId, organizationId), eq(member.role, "owner"), eq(organizationLicense.organizationId, organizationId), eq(organizationLicense.status, "active"), or(isNull(organizationLicense.endsAt), sql`${organizationLicense.endsAt} > ${Date.now()}`)))
+    .where(and(eq(member.organizationId, organizationId), eq(member.role, "owner"), eq(organizationLicense.organizationId, organizationId), eq(organizationLicense.status, "active"), or(isNull(organizationLicense.startedAt), sql`${organizationLicense.startedAt} <= ${Date.now()}`), or(isNull(organizationLicense.endsAt), sql`${organizationLicense.endsAt} > ${Date.now()}`)))
     .limit(1);
   return Boolean(row);
 }
@@ -87,9 +73,9 @@ export async function getPublishedBusinessProfileBySlug(database: Database, slug
     .where(and(
       or(eq(businessProfile.slug, slug), eq(businessProfilePublication.publishedSlug, slug)),
       eq(businessProfile.status, "published"),
-      notSuspended,
-      organizationNotSuspended,
-      hasActiveOwnerLicense,
+      publicProfileGovernance,
+      publicOrganizationLifecycle,
+      activeOwnerLicense(),
     ))
     .limit(1);
 
@@ -149,13 +135,12 @@ export async function listPublishedBusinessProfiles(database: Database, filters:
       snapshotSchemaVersion: businessProfilePublication.snapshotSchemaVersion,
     })
     .from(businessProfile)
-    .leftJoin(businessProfileGovernance, eq(businessProfileGovernance.businessProfileId, businessProfile.id))
     .leftJoin(businessProfilePublication, eq(businessProfilePublication.organizationId, businessProfile.organizationId))
     .where(and(
       eq(businessProfile.status, "published"),
-      notSuspended,
-      organizationNotSuspended,
-      hasActiveOwnerLicense,
+      publicBusinessProfileGovernanceEligibility(businessProfile.id),
+      publicOrganizationLifecycleEligibility(businessProfile.organizationId),
+      publicOrganizationOwnerLicenseEligibility(businessProfile.organizationId),
     ))
     .orderBy(asc(businessProfile.displayName), asc(businessProfile.slug));
   return rows.flatMap((row) => {
@@ -170,6 +155,7 @@ export async function listPublishedBusinessProfiles(database: Database, filters:
     const publishedLogo = snapshot?.branding.logoAssetId;
     const publishedCover = snapshot?.media.find((asset) => asset.purpose === "cover" && asset.mediaType === "image");
     return [{
+      organizationId: row.organizationId,
       slug: profile.slug,
       displayName: profile.displayName,
       shortDescription: profile.shortDescription,

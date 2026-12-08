@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { PublicLayout } from "../components/public-layout";
+import { DiagnosticV9AnonymousReport } from "../components/diagnostic-flow/diagnostic-v9-anonymous-report";
 import {
   Qa03bV9ClassificationStep,
   type ClassificationDraftV9,
@@ -27,11 +28,15 @@ import {
 } from "../features/diagnostic/v9/local-draft.client";
 import { createBrowserDiagnosticV9FinalResultStore, type DiagnosticV9FinalResultStore } from "../features/diagnostic/v9/final-result.client";
 import { buildDiagnosticV9FinalResultEnvelope, parseDiagnosticV9FinalResult, type DiagnosticV9FinalResultEnvelope } from "../features/diagnostic/v9/final-result";
-import { verifyDiagnosticV9Attestation } from "../features/diagnostic/v9/attestation-verify";
+import { verifyDiagnosticV9FinalResultEnvelope, type VerifiedDiagnosticV9FinalResultEnvelope } from "../features/diagnostic/v9/attestation-verify";
 import { DIAGNOSTIC_V9_ATTESTATION_PUBLIC_KEYS, DIAGNOSTIC_V9_REVOKED_ATTESTATION_KEY_IDS } from "../features/diagnostic/v9/attestation-key-registry";
 import { V9_ABSOLUTE_INTERACTION_LIMIT } from "../features/diagnostic/v9/route-budget";
 import { isV9PublicRuntimeAvailable, type V9PublicRuntimeConfig } from "../features/diagnostic/qa03b/v9-public-availability.server";
 import { cloudflareContext } from "../../server/cloudflare-context";
+import { getDiagnosticV9RecommendationResources } from "../features/diagnostic/v9/recommendation-resources.server";
+import { getDiagnosticV9ResultRestoreError, shouldRestoreDiagnosticV9Run } from "../features/diagnostic/v9/result-restore";
+import { DIAGNOSTIC_V9_RECOMMENDATION_RULESET } from "../features/diagnostic/v9/recommendations";
+import { V9_DIGITAL_DIMENSIONS } from "../features/diagnostic/v9/scoring-contract";
 
 import type { Route } from "./+types/diagnostic-v9-run";
 
@@ -44,8 +49,15 @@ export function meta() {
 
 export function loader({ context, params }: Route.LoaderArgs) {
   const { env } = context.get(cloudflareContext);
+  const enabled = isV9PublicRuntimeAvailable(env as unknown as V9PublicRuntimeConfig);
+  const recommendations = V9_DIGITAL_DIMENSIONS.flatMap(({ id }) => (["address", "improve"] as const).map((priority) => ({
+    id: `${DIAGNOSTIC_V9_RECOMMENDATION_RULESET}:${id}:${priority}`,
+    sourceDimensionId: id,
+    priority,
+  })));
   return {
-    enabled: isV9PublicRuntimeAvailable(env as unknown as V9PublicRuntimeConfig),
+    enabled,
+    recommendationResources: enabled ? getDiagnosticV9RecommendationResources(recommendations) : {},
     runId: params.runId,
   };
 }
@@ -63,7 +75,7 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
     [],
   );
   const [session, setSession] = useState<CandidateSessionV9Prototype | null>(null);
-  const [finalResult, setFinalResult] = useState<DiagnosticV9FinalResultEnvelope | null>(null);
+  const [finalResult, setFinalResult] = useState<VerifiedDiagnosticV9FinalResultEnvelope | null>(null);
   const [loading, setLoading] = useState(enabled);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,28 +84,37 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
   const [single, setSingle] = useState("");
   const [multiple, setMultiple] = useState<string[]>([]);
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
+  const restoredRunId = useRef<string | null>(null);
 
   const restore = useCallback(async () => {
     if (!store) return;
-    const savedResult = resultStore?.read(Date.now());
+    const savedResult = resultStore?.read(runId, Date.now());
+    if (savedResult?.status === "mismatched") void resultStore?.clear();
     if (savedResult?.status === "found") {
-      const valid = await verifyDiagnosticV9Attestation({
-        result: savedResult.envelope.result,
-        attestation: savedResult.envelope.attestation,
+      const verification = await verifyDiagnosticV9FinalResultEnvelope({
+        envelope: savedResult.envelope,
+        expectedRunId: runId,
         publicKeys: DIAGNOSTIC_V9_ATTESTATION_PUBLIC_KEYS,
         revokedKeyIds: DIAGNOSTIC_V9_REVOKED_ATTESTATION_KEY_IDS,
       });
-      if (valid) {
+      if (verification.ok) {
         void store.clear();
-        setFinalResult(savedResult.envelope);
+        setFinalResult(verification.envelope);
         return;
       }
       void resultStore?.clear();
-      setError("El resultado guardado no tiene un comprobante válido. Inicia un diagnóstico nuevo.");
+      setError(getDiagnosticV9ResultRestoreError("invalid"));
+      setSession(null);
+      return;
+    } else if (savedResult?.status === "invalid") {
+      void resultStore?.clear();
+      setSession(null);
+      setError(getDiagnosticV9ResultRestoreError("invalid"));
+      return;
     } else if (savedResult?.status === "expired") {
       void resultStore?.clear();
       void store.clear();
-      setError("El resultado expiró después de 24 horas. Inicia un diagnóstico nuevo.");
+      setError(getDiagnosticV9ResultRestoreError("expired"));
       setSession(null);
       return;
     }
@@ -115,9 +136,10 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
   }, [resultStore, runId, store]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !shouldRestoreDiagnosticV9Run(restoredRunId.current, runId)) return;
+    restoredRunId.current = runId;
     void restore().finally(() => setLoading(false));
-  }, [enabled, restore]);
+  }, [enabled, restore, runId]);
 
   useEffect(() => {
     if (!store) return;
@@ -233,19 +255,21 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
       if (!response.ok) throw new Error("finalize_failed");
       const payload: unknown = await response.json();
       if (!payload || typeof payload !== "object" || !("result" in payload) || !("attestation" in payload)) throw new Error("invalid_response");
-      const envelope = buildDiagnosticV9FinalResultEnvelope(payload.result as DiagnosticV9FinalResultEnvelope["result"], payload.attestation as DiagnosticV9FinalResultEnvelope["attestation"]);
-      const parsed = parseDiagnosticV9FinalResult(JSON.stringify(envelope), Date.now());
-      if (parsed.status !== "found" || !await verifyDiagnosticV9Attestation({
-        result: envelope.result,
-        attestation: envelope.attestation,
+      const envelope = buildDiagnosticV9FinalResultEnvelope(payload.result as DiagnosticV9FinalResultEnvelope["result"], payload.attestation as DiagnosticV9FinalResultEnvelope["attestation"], runId);
+      const parsed = parseDiagnosticV9FinalResult(JSON.stringify(envelope), Date.now(), runId);
+      if (parsed.status !== "found") throw new Error("invalid_result");
+      const verification = await verifyDiagnosticV9FinalResultEnvelope({
+        envelope: parsed.envelope,
+        expectedRunId: runId,
         publicKeys: DIAGNOSTIC_V9_ATTESTATION_PUBLIC_KEYS,
         revokedKeyIds: DIAGNOSTIC_V9_REVOKED_ATTESTATION_KEY_IDS,
-      })) throw new Error("invalid_attestation");
-      const resultPersistence = resultStore.write(envelope);
+      });
+      if (!verification.ok) throw new Error("invalid_attestation");
+      const resultPersistence = resultStore.write(parsed.envelope);
       const cleared = await store.clear();
       if (resultPersistence === "memory") setError("El resultado está abierto, pero el almacenamiento local no está disponible y no podrá recuperarse al volver.");
       else if (cleared === "unavailable") setError("El resultado está abierto, pero no pudimos eliminar el borrador guardado en este navegador.");
-      setFinalResult(envelope);
+      setFinalResult(verification.envelope);
       setSession(null);
     } catch {
       setError("No pudimos finalizar el diagnóstico de forma segura. El borrador permanece en este navegador; vuelve a intentarlo más tarde.");
@@ -267,14 +291,9 @@ export default function DiagnosticV9Run({ loaderData }: Route.ComponentProps) {
             <p role="status">Recuperando el borrador local…</p>
           ) : finalResult ? (
             <div className="df-screen__note" aria-live="polite">
-              <h2>Resultado del diagnóstico</h2>
+              {/* finalResult is populated only after the Ed25519/digest/TTL verifier accepts the envelope. */}
+              <DiagnosticV9AnonymousReport envelope={finalResult} recommendationResources={loaderData.recommendationResources} />
               {error ? <p role="status">{error}</p> : null}
-              {finalResult.result.core.overall.displayScore === null ? (
-                <p>No hay evidencia suficiente para mostrar un índice general. Las dimensiones con información disponible se conservan en el resultado.</p>
-              ) : <p>Índice general: <strong>{finalResult.result.core.overall.displayScore}</strong> sobre 100.</p>}
-              <p>{finalResult.result.core.overall.assessed} de {finalResult.result.core.overall.applicable} dimensiones aplicables cuentan con lectura. Este resultado refleja evidencia autodeclarada y no constituye una auditoría independiente.</p>
-              <p>Comprobante verificable: <code>{finalResult.attestation.attestationId}</code></p>
-              <p>Disponible en este navegador hasta {new Date(finalResult.attestation.expiresAt).toLocaleString()}.</p>
               <button className="button" type="button" onClick={() => {
                 void resultStore?.clear();
                 setFinalResult(null);

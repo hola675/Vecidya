@@ -1,15 +1,93 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
+import { createServer, setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
+import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-import { baseUrl, assertLocalBaseUrl } from "./test-safety.mjs";
+import { assertLocalBaseUrl } from "./test-safety.mjs";
 import { chromium } from "playwright";
 
 setDefaultAutoSelectFamilyAttemptTimeout(5_000);
-assertLocalBaseUrl();
+
+const projectDirectory = process.cwd();
+const wranglerCli = fileURLToPath(import.meta.resolve("wrangler"));
+const wranglerDirectory = join(projectDirectory, ".wrangler");
+mkdirSync(wranglerDirectory, { recursive: true });
+const persistence = mkdtempSync(join(wranglerDirectory, "miniweb-core-e2e-"));
+const emptyEnvFile = join(persistence, "empty.env");
+writeFileSync(emptyEnvFile, "", "utf8");
+const secret = randomBytes(32).toString("hex");
+let worker;
+let workerOutput = "";
+
+async function reservePort() {
+  const server = createServer();
+  server.listen(0, "127.0.0.1");
+  await new Promise((resolve, reject) => {
+    server.once("listening", resolve);
+    server.once("error", reject);
+  });
+  const address = server.address();
+  await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  if (!address || typeof address === "string") throw new Error("No se pudo reservar puerto loopback para Worker.");
+  return address.port;
+}
+
+async function stopWorker() {
+  if (!worker) return;
+  const child = worker;
+  const exited = new Promise((resolve) => {
+    if (child.exitCode !== null || child.signalCode !== null) return resolve(true);
+    child.once("exit", () => resolve(true));
+    child.once("error", () => resolve(true));
+  });
+  if (child.exitCode === null) {
+    if (process.platform === "win32") {
+      const taskkill = spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+      await Promise.race([exited, new Promise((resolve) => taskkill.once("exit", resolve))]);
+    } else {
+      child.kill("SIGINT");
+    }
+    await Promise.race([exited, new Promise((resolve) => setTimeout(resolve, 5_000))]);
+    if (child.exitCode === null && child.signalCode === null) throw new Error(`El Worker local no terminó: ${workerOutput}`);
+  }
+  worker = undefined;
+}
+
+function startWorker(baseUrl) {
+  const child = spawn(process.execPath, [
+    wranglerCli, "dev", "--local", "--persist-to", persistence,
+    "--ip", "127.0.0.1", "--port", new URL(baseUrl).port,
+    "--env-file", emptyEnvFile,
+    "--var", "APP_ENV:staging", "--var", "EMAIL_PROVIDER:fake",
+    "--var", `APP_URL:${baseUrl}`, "--var", `BETTER_AUTH_URL:${baseUrl}`,
+    "--var", `BETTER_AUTH_SECRET:${secret}`,
+    "--show-interactive-dev-session=false", "--log-level", "error",
+  ], {
+    cwd: projectDirectory,
+    env: { ...process.env },
+    stdio: ["ignore", "pipe", "pipe"],
+    windowsHide: true,
+  });
+  child.stdout.on("data", (chunk) => { workerOutput += chunk.toString(); });
+  child.stderr.on("data", (chunk) => { workerOutput += chunk.toString(); });
+  return child;
+}
+
+async function waitForWorker(baseUrl) {
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    if (!worker || worker.exitCode !== null) throw new Error(`Worker terminó antes de iniciar: ${workerOutput}`);
+    try {
+      if ((await fetch(new URL("/api/auth/ok", baseUrl), { signal: AbortSignal.timeout(2_000) })).status === 200) return;
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error(`Worker no inició en loopback: ${workerOutput}`);
+}
+
+const baseUrl = `http://127.0.0.1:${await reservePort()}`;
+assertLocalBaseUrl(baseUrl);
 
 const suffix = Date.now().toString();
 const checks = [];
@@ -17,20 +95,30 @@ class HarnessError extends Error {}
 const harness = (condition, message) => { if (!condition) throw new HarnessError(`HARNESS: ${message}`); };
 const check = (condition, label) => checks.push({ ok: Boolean(condition), label });
 
-function executeD1(sql) {
-  const directory = mkdtempSync(join(tmpdir(), "vecidya-miniweb-"));
+async function executeD1(sql) {
+  const directory = mkdtempSync(join(persistence, "query-"));
   const file = join(directory, "step.sql");
   writeFileSync(file, sql, "utf8");
-  const wranglerCli = fileURLToPath(import.meta.resolve("wrangler"));
-  const persistArgs = process.env.VECIDYA_E2E_PERSIST_TO ? ["--persist-to", process.env.VECIDYA_E2E_PERSIST_TO] : [];
-  const result = spawnSync(process.execPath, [wranglerCli, "d1", "execute", "DB", "--local", ...persistArgs, "--json", "--file", file], { cwd: process.cwd(), encoding: "utf8", windowsHide: true });
-  rmSync(directory, { recursive: true, force: true });
+  const wasRunning = Boolean(worker && worker.exitCode === null);
+  if (wasRunning) await stopWorker();
+  let result;
+  try {
+    result = spawnSync(process.execPath, [wranglerCli, "d1", "execute", "DB", "--local", "--persist-to", persistence, "--json", "--file", file], {
+      cwd: projectDirectory, encoding: "utf8", windowsHide: true, timeout: 120_000,
+    });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+    if (wasRunning) {
+      worker = startWorker(baseUrl);
+      await waitForWorker(baseUrl);
+    }
+  }
   harness(result.status === 0, `D1 local falló (status=${result.status ?? "sin salida"}; error=${result.error?.message ?? "ninguno"}): ${result.stderr || result.stdout || "sin detalle del subproceso"}`);
   return JSON.parse(result.stdout).flatMap((statement) => statement.results ?? []);
 }
 
 async function d1(sql) {
-  const rows = executeD1(sql);
+  const rows = await executeD1(sql);
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       await (await fetch(new URL("/api/auth/ok", baseUrl))).arrayBuffer();
@@ -145,6 +233,13 @@ const priceAId = crypto.randomUUID();
 let harnessFailure = null;
 let browser = null;
 try {
+  const migrations = spawnSync(process.execPath, [wranglerCli, "d1", "migrations", "apply", "DB", "--local", "--persist-to", persistence], {
+    cwd: projectDirectory, encoding: "utf8", windowsHide: true, timeout: 600_000,
+  });
+  harness(migrations.status === 0, `No se pudieron aplicar migraciones D1 locales (status=${migrations.status ?? "sin salida"}; error=${migrations.error?.message ?? "ninguno"}): ${migrations.stderr || migrations.stdout || "sin detalle"}`);
+  worker = startWorker(baseUrl);
+  await waitForWorker(baseUrl);
+
   const fixtureNow = Date.now();
   await d1(`INSERT INTO user (id, name, email, email_verified, created_at, updated_at) VALUES ('${fixtureInviterId}', 'MiniWeb CI inviter', 'miniweb-inviter-${suffix}@vecidya.test', 1, ${fixtureNow}, ${fixtureNow}); INSERT INTO organization (id, name, slug, created_at) VALUES ('${fixtureOrganizationId}', 'MiniWeb CI fixture', 'miniweb-fixture-${suffix}', ${fixtureNow});`);
   createdUserIds.push(fixtureInviterId);
@@ -476,8 +571,9 @@ try {
   check((await ownerB.client.fetch(`/vecindario/${draftSlug}`)).status === 404, "el perfil draft continúa fuera del público");
   check((await ownerB.client.fetch(`/vecindario/${suspendedSlug}`)).status === 404, "el perfil suspendido continúa fuera del público");
   await setActive(ownerB, organizationD);
-  const suspendedEditor = await (await ownerB.client.fetch("/app/miniweb")).text();
-  check(suspendedEditor.includes("El perfil del negocio está suspendido y no aparece en público."), "el editor no representa un perfil suspendido como publicado");
+  const suspendedEditorResponse = await ownerB.client.fetch("/app/miniweb");
+  const suspendedEditor = await suspendedEditorResponse.text();
+  check(suspendedEditorResponse.status === 200 && suspendedEditor.includes("Diseña tu sitio") && !suspendedEditor.includes("El perfil del negocio está publicado."), "la ruta canónica monta V2 y no presenta el V1 suspendido como publicado");
   await setActive(ownerB, organizationB);
 
   browser = await chromium.launch(chromiumExecutablePath ? { executablePath: chromiumExecutablePath } : {});
@@ -488,16 +584,22 @@ try {
   await page.getByLabel("Contraseña").fill(ownerA.password);
   await page.getByRole("button", { name: "Entrar a mi espacio" }).click();
   await page.waitForURL((url) => url.pathname === "/app", { timeout: 15000 });
+  await page.locator("#organization-switcher").selectOption(organizationA);
+  await page.waitForFunction((expected) => document.querySelector("#organization-switcher")?.value === expected, organizationA);
   await d1(`UPDATE business_profile SET status = 'draft' WHERE organization_id = '${organizationA}';`);
   await page.goto(new URL("/app/business-profile", baseUrl).toString(), { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Publicar perfil" }).click();
-  await page.getByText("Perfil publicado.").waitFor();
+  await page.getByRole("status").filter({ hasText: "Perfil publicado." }).waitFor({ timeout: 15000 });
   const profileAfterUiPublish = await (await ownerA.client.json(profilePathA, null, "GET")).json();
+  check(profileAfterUiPublish.profile?.status === "published", `el flujo UI de publicación conserva estado público persistido (${JSON.stringify(profileAfterUiPublish.profile?.status)})`);
+  if (profileAfterUiPublish.profile?.status !== "published") throw new Error(`No se puede continuar el flujo legacy después del rechazo de publicación (estado=${profileAfterUiPublish.profile?.status ?? "sin perfil"})`);
   check(Number(await page.locator('form.business-profile-form input[name="draftRevision"]').inputValue()) === profileAfterUiPublish.draftRevision, "publicar el perfil devuelve la revisión posterior a guardar y publicar");
+  await page.getByRole("button", { name: "6 Horarios" }).click();
   await page.getByRole("button", { name: "Guardar horarios" }).click();
   await page.getByText("Horarios guardados.").waitFor();
   check((await ownerA.client.json(profilePathA, null, "GET")).status === 200, "guardar horarios inmediatamente después de publicar no recibe un 409 falso");
   const profileEditorRevision = Number(await page.locator('form.business-profile-form input[name="draftRevision"]').inputValue());
+  await page.getByRole("button", { name: "1 Identidad" }).click();
   const staleName = `Nombre obsoleto ${suffix}`;
   await page.getByLabel("Nombre visible").fill(staleName);
   const winningProfileState = await (await adminA.client.json(profilePathA, null, "GET")).json();
@@ -511,6 +613,7 @@ try {
   check(await page.getByLabel("Nombre visible").inputValue() === staleName, "el conflicto conserva visiblemente los campos locales del editor obsoleto");
   check(Number(await page.locator('form.business-profile-form input[name="draftRevision"]').inputValue()) === profileEditorRevision, "la revisión original permanece unida a los valores locales tras revalidar el loader");
   check(await page.getByRole("button", { name: "Guardar", exact: true }).isDisabled(), "un 409 bloquea un segundo guardado de perfil con datos obsoletos");
+  await page.getByRole("button", { name: "6 Horarios" }).click();
   check(await page.getByRole("button", { name: "Guardar horarios" }).isDisabled(), "un 409 de perfil también bloquea horarios que comparten esa revisión");
   check(await page.getByRole("button", { name: "Recargar para continuar" }).count() === 1, "el conflicto ofrece recargar y descartar explícitamente el formulario obsoleto");
   const afterBlockedProfileSave = await (await adminA.client.json(profilePathA, null, "GET")).json();
@@ -518,6 +621,7 @@ try {
 
   await page.getByRole("button", { name: "Recargar para continuar" }).click();
   await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "6 Horarios" }).click();
   const hoursEditorRevision = Number(await page.locator('form.business-hours-form input[name="draftRevision"]').inputValue());
   await page.getByLabel("Abre").first().fill("08:30");
   const currentBeforeHoursConflict = await (await adminA.client.json(profilePathA, null, "GET")).json();
@@ -533,6 +637,7 @@ try {
   check(latestMiniwebAfterHoursConflict.draftRevision === hoursEditorRevision + 1 && latestMiniwebAfterHoursConflict.profile.description === hoursConflictWinnerProfile.description, "el intento obsoleto de horarios no sobrescribe el cambio del segundo editor");
   await page.getByRole("button", { name: "Recargar para continuar" }).click();
   await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "6 Horarios" }).click();
   await page.getByLabel("Abre").first().fill("08:30");
   await page.getByLabel("Cierra").first().fill("16:30");
   await page.getByRole("button", { name: "Guardar horarios" }).click();
@@ -557,42 +662,27 @@ try {
   await platformPage.waitForURL((url) => url.pathname === "/app", { timeout: 15000 });
   const internalMiniwebResponse = await platformPage.goto(new URL(`/app/internal/organizations/${organizationA}/miniweb`, baseUrl).toString(), { waitUntil: "networkidle" });
   check(internalMiniwebResponse?.status() === 200, "la administración interna abre MiniWeb con sesión platform_admin activa");
-  check(await platformPage.getByRole("button", { name: "Publicar MiniWeb" }).isEnabled(), "la pantalla interna permite publicar cambios de perfil/horarios aunque la configuración no cambie");
-  check(await platformPage.getByText("Hay cambios de borrador pendientes de publicación.").count() === 1, "la pantalla interna compara el snapshot completo para indicar cambios pendientes");
+  const internalPublishButton = platformPage.getByRole("button", { name: "Publicar MiniWeb" });
+  const internalPublishEnabled = await internalPublishButton.isEnabled();
+  const pendingPublicationMessageCount = await platformPage.getByText("Hay cambios de borrador pendientes de publicación.").count();
+  console.log(JSON.stringify({ internalMiniwebPublicationState: { buttonEnabled: internalPublishEnabled, pendingMessageCount: pendingPublicationMessageCount } }));
+  check(internalPublishEnabled, "la pantalla interna permite publicar cambios de perfil/horarios aunque la configuración no cambie");
+  check(pendingPublicationMessageCount === 1, "la pantalla interna compara el snapshot completo para indicar cambios pendientes");
+  if (!internalPublishEnabled) throw new HarnessError(`HARNESS: estado de publicación inconsistente (buttonEnabled=${internalPublishEnabled}, pendingMessageCount=${pendingPublicationMessageCount}).`);
+  await internalPublishButton.click();
+  await platformPage.getByText("El perfil, los horarios y la configuración coinciden con la versión publicada.").waitFor();
+  check(await platformPage.getByRole("button", { name: "Publicar MiniWeb" }).isDisabled(), "al publicar el snapshot completo, la acción deja de estar disponible");
+  await platformPage.getByRole("button", { name: "Publicar MiniWeb" }).click();
+  await platformPage.getByText("El perfil, los horarios y la configuración coinciden con la versión publicada.").waitFor();
+  check(await platformPage.getByRole("button", { name: "Publicar MiniWeb" }).isDisabled(), "publicar el snapshot completo detiene la publicación repetida");
 
   const editorResponse = await page.goto(new URL("/app/miniweb", baseUrl).toString(), { waitUntil: "networkidle" });
-  check(editorResponse?.status() === 200, "el editor privado Mi MiniWeb responde para el owner");
-  const editorSteps = page.locator(".miniweb-editor__steps button");
-  const editorStepLabels = await editorSteps.allTextContents();
-  check(editorStepLabels.length === 5 && editorStepLabels.every((label, index) =>
-    label.includes(["Diseño", "Secciones", "Contenido", "Vista previa", "Publicar"][index])),
-  "el editor organiza Diseño, Secciones, Contenido, Vista previa y Publicar como pasos accesibles");
-  await page.getByRole("button", { name: "5 Publicar" }).click();
-  const publishCard = page.locator("#miniweb-publish");
-  check(await publishCard.isVisible() && await page.locator("#miniweb-step-title").innerText() === "Publicar",
-    "el paso Publicar muestra solo el apartado correcto");
-  check(await page.getByRole("button", { name: "5 Publicar" }).getAttribute("aria-pressed") === "true",
-    "la navegación comunica el paso activo");
-  await page.waitForFunction(() => {
-    const guide = document.querySelector("#miniweb-step-guide");
-    const header = document.querySelector(".app-header");
-    return Boolean(guide && header && guide.getBoundingClientRect().top >= header.getBoundingClientRect().bottom);
-  });
-  check(await page.evaluate(() => {
-    const guide = document.querySelector("#miniweb-step-guide");
-    const header = document.querySelector(".app-header");
-    return Boolean(guide && header && guide.getBoundingClientRect().top >= header.getBoundingClientRect().bottom);
-  }), "la guía del paso activo queda visible bajo la cabecera fija");
-  await page.getByRole("button", { name: "3 Contenido" }).click();
-  await page.getByRole("button", { name: /Archivos e identidad/ }).click();
-  const mediaPurposeValues = await page.locator(".miniweb-content-editor select[name='purpose'] option").evaluateAll((options) => options.map((option) => option.value));
-  check(mediaPurposeValues.join(",") === "gallery,cover,logo,icon", "el editor integrado expone galería, portada, logo e icono");
-  check(await page.getByRole("button", { name: "Retirar del borrador" }).count() === 5, "el editor permite retirar galería, logo, icono y portada del borrador");
-  await page.getByRole("button", { name: "4 Vista previa" }).click();
-  check(await page.locator(".miniweb-editor__preview .miniweb-standalone__header").isVisible(), "el preview muestra la cabecera real de MiniWeb");
-  check(await page.locator(".miniweb-editor__preview .miniweb-standalone__header img").count() === 1, "la cabecera de vista previa usa el logo cargado desde Archivos e identidad");
-  check(await page.locator(".miniweb-editor__publication-state").getByText("Hay cambios guardados que todavía no se han publicado.").count() === 1, "el estado de MiniWeb identifica cambios de perfil/horarios aunque el diseño siga igual");
-  await page.getByRole("button", { name: "5 Publicar" }).click();
+  check(editorResponse?.status() === 200, "el editor V2 canónico /app/miniweb responde para el owner");
+  await page.getByRole("heading", { name: "Diseña tu sitio" }).waitFor();
+  check(await page.getByRole("button", { name: "Importar contenido de mi sitio anterior" }).isEnabled(), "el editor V2 ofrece una importación manual consentida sin reemplazar el sitio V1");
+  check(await page.locator("#miniweb-v2-preview .miniweb-v2").count() === 1, "la vista previa del editor canónico usa el renderer V2");
+  check(await page.locator(".miniweb-editor__steps").count() === 0, "la ruta canónica no monta el editor V1");
+
   const ownerBContext = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const ownerBPage = await ownerBContext.newPage();
   await ownerBPage.goto(new URL("/login", baseUrl).toString(), { waitUntil: "networkidle" });
@@ -602,37 +692,14 @@ try {
   await ownerBPage.waitForURL((url) => url.pathname === "/app", { timeout: 15000 });
   await ownerBPage.goto(new URL("/app/miniweb", baseUrl).toString(), { waitUntil: "networkidle" });
   await ownerBPage.locator("#organization-switcher").selectOption(organizationD);
-  await ownerBPage.getByText(`Trabajando en MiniWeb org-d ${suffix}.`).waitFor();
-  await ownerBPage.getByRole("button", { name: "2 Secciones" }).click();
-  check(organizationDConfig.draftRevision !== (await orgBRevisionAdvance.json()).draftRevision, "las organizaciones B y D usan revisiones distintas para hacer determinista el cambio de contexto");
-  const aboutToggle = ownerBPage.locator('.miniweb-module-list__item[data-module-type="about"] input[type="checkbox"]');
-  await aboutToggle.setChecked(!(await aboutToggle.isChecked()));
-  const switchedOrgSaveRequest = ownerBPage.waitForRequest((request) => request.url().includes(`/api/organizations/${organizationD}/miniweb-config`) && request.method() === "POST");
-  await ownerBPage.getByRole("button", { name: "Guardar borrador" }).click();
-  const switchedOrgRequest = await switchedOrgSaveRequest;
-  const switchedOrgBody = switchedOrgRequest.postDataJSON();
-  check(switchedOrgBody.draftRevision === organizationDConfig.draftRevision, "al cambiar de organización, MiniWeb asocia su configuración con la revisión de D");
-  await ownerBPage.getByRole("status").filter({ hasText: "Borrador guardado." }).waitFor();
+  await ownerBPage.waitForFunction((expected) => document.querySelector("#organization-switcher")?.value === expected, organizationD);
+  await ownerBPage.getByRole("heading", { name: "Diseña tu sitio" }).waitFor();
+  check(await ownerBPage.locator("#organization-switcher").inputValue() === organizationD, "el editor V2 recarga el contexto de organización seleccionado sin reutilizar estado de otro tenant");
   await ownerBContext.close();
-  const designBeforeDataOnlyPublish = await (await ownerA.client.json(pathA, null, "GET")).json();
-  await page.getByRole("button", { name: "Publicar configuración" }).click();
-  await page.getByRole("status").filter({ hasText: "La página completa quedó publicada." }).waitFor();
-  const dataOnlyPublishedState = await (await ownerA.client.json(pathA, null, "GET")).json();
-  const dataOnlySnapshotRow = (await d1(`SELECT snapshot_json FROM business_profile_publication WHERE organization_id = '${organizationA}';`))[0];
-  const dataOnlySnapshot = JSON.parse(dataOnlySnapshotRow.snapshot_json);
-  check(JSON.stringify(dataOnlyPublishedState.draftConfiguration) === JSON.stringify(designBeforeDataOnlyPublish.draftConfiguration), "publicar solo perfil/horarios conserva la configuración MiniWeb sin editar el diseño");
-  check(dataOnlySnapshot.profile.phone === winnerPhone && dataOnlySnapshot.profile.description === hoursConflictWinnerProfile.description && dataOnlySnapshot.hours.some((entry) => entry.dayOfWeek === 1 && entry.opensAt === "08:30" && entry.closesAt === "16:30"), "la publicación de cambios solo de teléfono y horarios guarda el snapshot completo actualizado");
   await platformPage.goto(new URL(`/app/internal/organizations/${organizationA}/miniweb`, baseUrl).toString(), { waitUntil: "networkidle" });
   check(await platformPage.getByRole("button", { name: "Publicar MiniWeb" }).isDisabled(), "la pantalla interna deshabilita publicación cuando el snapshot completo ya coincide");
   check(await platformPage.getByText("El perfil, los horarios y la configuración coinciden con la versión publicada.").count() === 1, "la pantalla interna confirma el estado completo publicado");
   await platformContext.close();
-  check(await page.getByRole("heading", { name: "Mi MiniWeb", level: 1 }).count() === 1, "el editor presenta el punto de entrada Mi MiniWeb");
-  await page.getByRole("button", { name: "2 Secciones" }).click();
-  check(await page.getByRole("checkbox", { name: "Desactivar Presentación" }).isDisabled(), "la sección hero requerida no se puede apagar");
-  check(await page.locator('.miniweb-module-list__item[data-module-type="gallery"]').count() === 1 && await page.locator('.miniweb-module-list__item[data-module-type="products"]').count() === 1, "el editor ofrece Galería y Productos ya implementados");
-  const renderedModuleOrder = await page.locator(".miniweb-module-list__item").evaluateAll((elements) => elements.map((element) => element.getAttribute("data-module-type")));
-  const availableModuleOrder = published.draftConfiguration.modules.filter((module) => ["hero", "about", "contact", "hours", "services", "gallery", "location", "products", "faq"].includes(module.type)).map((module) => module.type);
-  check(renderedModuleOrder.join(",") === availableModuleOrder.join(","), "la lista de secciones visualiza el orden de los módulos disponibles");
   const viewportResults = [];
   const captureDirectory = process.env.MINIWEB_CAPTURE_DIR ?? join(process.cwd(), ".playwright-mcp");
   mkdirSync(captureDirectory, { recursive: true });
@@ -728,8 +795,31 @@ try {
   harnessFailure ??= new HarnessError(`HARNESS: no se pudieron limpiar las fixtures de prueba: ${error instanceof Error ? error.message : String(error)}`);
 }
 
+try {
+  await stopWorker();
+} catch (error) {
+  harnessFailure ??= new HarnessError(`HARNESS: no se pudo detener el Worker local: ${error instanceof Error ? error.message : String(error)}`);
+}
+  if (!worker || worker.exitCode !== null || worker.signalCode !== null) {
+    let persistenceRemoved = false;
+    let cleanupError;
+    for (let attempt = 0; attempt < 20 && !persistenceRemoved; attempt += 1) {
+      try {
+        rmSync(persistence, { recursive: true, force: true, maxRetries: 3, retryDelay: 250 });
+        persistenceRemoved = !existsSync(persistence);
+      } catch (error) {
+        cleanupError = error;
+        if (!error || !["EPERM", "EBUSY", "ENOTEMPTY"].includes(error.code)) break;
+      }
+      if (!persistenceRemoved) await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+    if (!persistenceRemoved) harnessFailure ??= new HarnessError(`HARNESS: no se pudo retirar la persistencia D1/R2 aislada (${persistence}): ${cleanupError instanceof Error ? cleanupError.message : "Windows mantuvo archivos abiertos tras cerrar Wrangler"}`);
+  } else {
+    harnessFailure ??= new HarnessError(`HARNESS: se preserva persistencia aislada porque el Worker sigue activo (PID ${worker.pid}).`);
+  }
+
 const failed = checks.filter((result) => !result.ok);
-console.log(JSON.stringify({ checks: checks.length, passed: checks.length - failed.length, failed: failed.map((result) => result.label), fixturesCleaned: createdOrganizationIds.length > 0 || createdUserIds.length > 0, harness: harnessFailure?.message ?? null }, null, 2));
+console.log(JSON.stringify({ checks: checks.length, passed: checks.length - failed.length, failed: failed.map((result) => result.label), fixturesCreated: createdOrganizationIds.length > 0 || createdUserIds.length > 0, workerStopped: !worker || worker.exitCode !== null, persistenceRemoved: !existsSync(persistence), harness: harnessFailure?.message ?? null }, null, 2));
 if (harnessFailure || failed.length) {
   process.exitCode = 1;
 } else {

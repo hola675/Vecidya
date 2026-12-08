@@ -91,8 +91,8 @@ export async function action({ context, request }: Route.ActionArgs) {
       return { kind: "hours" as const, hours, draftRevision: expectedRevision + 1, success: "Horarios guardados." };
     }
 
-    const input = parseBusinessProfileForm(formData);
     const currentProfile = await getBusinessProfileForOrganization(database, organization.id);
+    const input = parseBusinessProfileForm(formData, currentProfile);
     const publicationIssues = getBusinessProfilePublicationIssues(input);
 
     if (currentProfile?.status === "published" && publicationIssues.length) {

@@ -4,8 +4,14 @@ import {
   type DiagnosticV9AttestationClaims,
 } from "./attestation-contract";
 import { canonicalizeDiagnosticJson } from "./attestation-json";
+import type { DiagnosticV9FinalResultEnvelope } from "./final-result";
 
-const DOMAIN = "vecidya:diagnostic-attestation:v1\n";
+const DOMAIN = "vecidya:diagnostic-attestation:v2\n";
+const verifiedEnvelopeBrand: unique symbol = Symbol("verified-diagnostic-v9-envelope");
+
+export type VerifiedDiagnosticV9FinalResultEnvelope = DiagnosticV9FinalResultEnvelope & {
+  readonly [verifiedEnvelopeBrand]: true;
+};
 
 function decodeBase64(value: string): Uint8Array<ArrayBuffer> | null {
   if (!/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return null;
@@ -45,12 +51,13 @@ export async function verifyDiagnosticV9Attestation(input: {
   try {
     if (!input || !Number.isSafeInteger(input.now ?? Date.now()) || !input.attestation || typeof input.attestation !== "object" || Array.isArray(input.attestation)) return false;
     const attestation = input.attestation as Record<string, unknown>;
-    const keys = ["attestationVersion", "attestationId", "resultDigest", "digestAlgorithm", "signatureAlgorithm", "keyId", "issuedAt", "expiresAt", "signature"];
+    const keys = ["attestationVersion", "attestationId", "runId", "resultDigest", "digestAlgorithm", "signatureAlgorithm", "keyId", "issuedAt", "expiresAt", "signature"];
     if (Object.keys(attestation).length !== keys.length || keys.some((key) => !Object.hasOwn(attestation, key))) return false;
     if (attestation.attestationVersion !== DIAGNOSTIC_V9_ATTESTATION_VERSION || attestation.digestAlgorithm !== "SHA-256" ||
       attestation.signatureAlgorithm !== "Ed25519" || typeof attestation.keyId !== "string" || input.revokedKeyIds?.has(attestation.keyId) ||
       typeof attestation.issuedAt !== "string" || typeof attestation.expiresAt !== "string" ||
       typeof attestation.attestationId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(attestation.attestationId) ||
+      typeof attestation.runId !== "string" || !/^[A-Za-z0-9._-]{1,128}$/.test(attestation.runId) ||
       typeof attestation.resultDigest !== "string" || typeof attestation.signature !== "string") return false;
     const issuedMs = Date.parse(attestation.issuedAt);
     const expiresMs = Date.parse(attestation.expiresAt);
@@ -64,6 +71,7 @@ export async function verifyDiagnosticV9Attestation(input: {
     const claims: DiagnosticV9AttestationClaims = {
       attestationVersion: DIAGNOSTIC_V9_ATTESTATION_VERSION,
       attestationId: attestation.attestationId,
+      runId: attestation.runId,
       resultDigest: attestation.resultDigest,
       digestAlgorithm: "SHA-256",
       signatureAlgorithm: "Ed25519",
@@ -77,4 +85,25 @@ export async function verifyDiagnosticV9Attestation(input: {
     const message = new TextEncoder().encode(`${DOMAIN}${canonicalizeDiagnosticJson(claims)}`);
     return crypto.subtle.verify({ name: "Ed25519" }, key, signature, message);
   } catch { return false; }
+}
+
+export async function verifyDiagnosticV9FinalResultEnvelope(input: {
+  readonly envelope: DiagnosticV9FinalResultEnvelope;
+  readonly expectedRunId: string;
+  readonly publicKeys: Readonly<Record<string, string>>;
+  readonly revokedKeyIds?: ReadonlySet<string>;
+  readonly now?: number;
+}): Promise<{ readonly ok: true; readonly envelope: VerifiedDiagnosticV9FinalResultEnvelope } | { readonly ok: false }> {
+  if (!/^[A-Za-z0-9._-]{1,128}$/.test(input.expectedRunId) || input.envelope.runId !== input.expectedRunId ||
+    input.envelope.attestation.runId !== input.expectedRunId) return { ok: false };
+  const valid = await verifyDiagnosticV9Attestation({
+    result: input.envelope.result,
+    attestation: input.envelope.attestation,
+    publicKeys: input.publicKeys,
+    revokedKeyIds: input.revokedKeyIds,
+    now: input.now,
+  });
+  if (!valid) return { ok: false };
+  const envelope = Object.freeze({ ...input.envelope, [verifiedEnvelopeBrand]: true as const });
+  return { ok: true, envelope };
 }

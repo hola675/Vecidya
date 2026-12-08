@@ -1,3 +1,15 @@
+## DIAG-V9-F05.1 — certificación local, no publicada (2026-11-30)
+
+La rama existente `feat/diagnostic-f05-01` integra `origin/main@fac67f90` por `cbae5cc2`; no se publicó ni se abrió PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP público fechado. F05-01/F06-01/F06-02 no generan migración de aplicación ni modifican `wrangler.jsonc`.
+
+F05.1 obtuvo 15/15 focales, 2132/2132 unitarias, 16/16 test Crystal, typecheck/build/diff-check PASS. E2E signed Worker/Chromium, privacy, purge y production-isolation locales PASS. Se creó una carpeta temporal única con D1 migrada localmente y bucket R2 sintético; las identidades y variables fueron ficticias. E2E/consultas terminaron con cero usuarios, organizaciones, sesiones/resultados/identidades; R2 no recibió objetos. Se detuvieron los Workers y se eliminó solo esa persistencia/carpeta sintética. Las capturas y sumarios se conservan en `C:\Users\Admin\AppData\Local\Temp\kilo\vecidya-f051-evidence`, fuera del repo. No se accedió a D1/R2 remotas ni a configuraciones/secrets reales.
+
+El E2E firmado usó una clave Ed25519 efímera y una entrada de registry temporal; ambas se retiraron y el build final se generó con el registry vacío. No hay `keyId`/clave/Worker Secret operacional provisionado o validado en target; V9 sigue sin activación pública. El test de aislamiento confirmó que los cuatro sourcemaps SSR no son accesibles y que las rutas dev/identificadas siguen cerradas.
+
+## PUBLIC-SLUG-01 / PUBLIC-BLOCKS-01 / PUBLIC-EDITOR-01 — checkpoint local MiniWeb V2 (2026-11-19)
+
+El checkpoint local MiniWeb V2 se basó en `origin/main@3fab29da`; versión `0.9.2`. Migración `0046`, bloques opcionales y editor autosave/self-review se probaron solo con Worker/D1/R2 Wrangler locales; no se añadió otra migration ni se cambiaron bindings. El form usa `mailto:` local del visitante, sin CRM/POST. Tests PASS de retry manual ante error, CAS conflict/reload, review/confirm publish. Sin ledger/backup de datos remotos, sin deploy ni HTTP pública fechada; ledger/backfill `0046` en staging/prod **NO VERIFICADO**. Release conjunta sigue NO-GO.
+
 ## UX-CRYSTAL-R4 — laboratorio local ampliado (2026-11-20, pendiente de ejecución)
 
 El fixture de `dev:local-demo` se amplió de 4 a **10 organizaciones sintéticas** con descripciones, ciudades, servicios, preguntas frecuentes, galería, dos catálogos de muestra y tres cuentas QA con permisos distintos. La información histórica sobre cuatro organizaciones describe la ejecución del 2026-11-11, no el objetivo del nuevo checkpoint. Para inicializar, ejecutar `pnpm run dev:local-demo` en una terminal y `pnpm run seed:local-demo`, `pnpm run status:local-demo` y `pnpm run review:local-demo` en otra. El script Playwright abre Chromium visible, guarda capturas en `test-results/ux-crystal-r4-manual` y permite inspección humana. Más detalles, credenciales y advertencias: [UX-CRYSTAL-R4-LOCAL-REVIEW.md](./UX-CRYSTAL-R4-LOCAL-REVIEW.md).

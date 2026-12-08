@@ -50,6 +50,10 @@ El release directo de `0.8.1` no contiene migraciones ni realizó lecturas/escri
 | 0031 | `0031_learn-access-grant.sql` | Grants Aprende | Añade un grant por `member.id`, con actor y fecha; FK a `member` en cascada para revocarlo al retirar la membresía y FK a `user` para auditar al owner. Sin backfill; no concede grants automáticamente. |
 | 0032 | `0032_learn-personal-progress.sql` | Aprende personal | Añade progreso por `(user_id, guide_id)`, checks por sección con cascada al progreso de la guía y favoritos separados; FK a `user` en cascada. Versiones, `reset_epoch`, revisión editorial y fechas. Sin backfill ni datos de organización. |
 | 0033 | `0033_learn-sync-operations.sql` | Aprende sync | Conserva tombstones/versiones para check y favorito; añade cursor de dispositivo y recibos idempotentes con unique `(user, device, sequence)`. Sin backfill; defaults conservan checks y favoritos de 0032. |
+| 0034–0045 | Migraciones MiniWeb V2 y gates de esquema V9 | Sitios/drafts/publicaciones (0034), multi-sitio (0035), slots (0036), provenance de conversión (0037), esquema histórico V9 (0038–0043) y capacity extensions (0044–0045). Ver secciones por feature más abajo. | Orden global versionado; `0044–0045` no se pueden aplicar independientemente de pendientes `0038–0043`. Ledgers remotos no verificados en este checkpoint. |
+| 0046 | `0046_miniweb-v2-public-slugs.sql` | Añade `miniweb_v2_site.public_slug`, backfill determinista `site-<id>` y unicidad para el resolver de `/vecindario/:slug`. | Aditiva: no modifica snapshots V1, IDs, publicación ni filas de perfil. E2E aplicó `0000–0046` en D1 efímera vacía; no se probó el backfill sobre sitios V2 preexistentes en una DB ya poblada. No aplicada a staging/producción; no reescribir ni aplicar remotamente sin preflight/backup autorizado. |
+
+PUBLIC-BLOCKS-01 agrega solo claves opcionales al JSON de secciones schema-v1 existente (`products.promotions`, `contact.whatsapp`, `contact.form`, metadatos de `testimonials`); no cambia DDL ni `db/migrations`. Las solicitudes del formulario solo se componen en un `mailto:` del navegador y no crean filas/requests CRM en D1. Los loaders públicos proyectan las secciones/entradas visibles y consentidas antes de devolver JSON; versiones anteriores pueden ignorar las claves adicionales al hacer rollback, aunque conservarán los campos base.
 
 ### Migración local — `0033_learn-sync-operations` (checkpoint F5)
 
@@ -541,13 +545,15 @@ ORDER BY event_day, diagnostic_version, event_type;
 6. El Worker público usa `vecidya-prod` desde el cutover registrado el 2026-10-02; `vecidya-staging` es un entorno separado y no debe tratarse como el D1 público. Ver `ENVIRONMENTS.md` para la fecha y evidencia de publicación. Cualquier migración remota requiere autorización explícita.
 7. Todo recurso con `organization_id` se consulta filtrando por la organización verificada (membresía) y nunca por un identificador del cliente sin verificar.
 
-## DIAG-V9-PRIVACY-GATE-01 — frontera de persistencia (candidato, 2026-11-17)
+## DIAG-V9-PRIVACY-GATE-01 — frontera de persistencia (PR #256 integrado; 2026-11-17)
 
 Las migraciones V9 `0038–0043` y sus tablas/guards permanecen sin cambios; el checkpoint no consultó el ledger de ningún entorno ni aplicó migraciones. El flag público V9 no habilita APIs legacy de escritura de identidad/run/eventos/finalización/claim, ni acciones de asociación a organización. Las lecturas de ejecuciones completadas existentes son owner-only y read-only; no recalculan resultados ni cambian filas. Las filas, rutas y schema existentes se conservan; no hay limpieza, backfill ni migración.
 
 **Política vigente aclarada el 2026-11-16:** ni los intentos incompletos ni los finalizados escriben respuestas, valores elegidos, transcript, identidad/run individual o resultado de diagnóstico en D1. Únicamente se admiten métricas agregadas/coarse-grained que no reconstruyan respuestas. El procesamiento final es transitorio; el resultado firmado y el borrador tienen retención local de hasta 24 h y siete días respectivamente. Las tablas `diagnostic_v9_*` aún contienen el prototipo histórico y no se consideran destino de nuevos registros individuales. Su retención, acceso futuro y efecto de backups quedan pendientes; no se autoriza migración remota ni borrado de datos existentes.
 
 Validación de este candidato: Worker Wrangler y D1 exclusivamente locales/efímeros; las lecturas históricas no mutaron las filas sintéticas y las escrituras legacy quedaron bloqueadas (ver `docs/TESTING.md`). No se ejecutó Wrangler `--remote` ni se comprobó el ledger remoto.
+
+F05-01/F06-01 (2026-11-19) añaden proyección y acciones en memoria desde el envelope final validado; F06-02 añade asignaciones allowlisted a resúmenes públicos de Aprende `always_free` (2026-11-30). No crean tabla, migración, query D1 ni persistencia nueva de informe/recomendaciones/recursos; el único resultado local sigue sujeto al TTL de 24 h de F07-L3. Las respuestas/evidencias individuales se usan solo al producir el core firmado y no se copian al DTO del informe/acciones/recursos.
 
 ## MiniWeb V2 IMP-07 — reserva inicial de cupos
 

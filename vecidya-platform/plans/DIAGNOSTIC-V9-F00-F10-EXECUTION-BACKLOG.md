@@ -51,11 +51,11 @@ Estos PASS pertenecen a sus SHA/run registrados; no certifican el HEAD actual ni
 | F07-L3 | ADR + autorización L3 | finalización canónica + resultado local 24h + attestation | finalization adapter/result local store | FIN/TOKEN/PRIV; draft se elimina al finalizar | no informe persistido/claim; revert L3 |
 | F05-01 | L3 DONE | resumen anónimo útil desde resultado canónico | report/summary V9 | snapshots ES/EN; no login obligatorio | no persistir informe |
 | F06-01 | F05-01 | prioridades/acciones explicables | recommendations V9 | impacto/urgencia/esfuerzo/objetivo, fallbacks | no pesos inventados |
-| F06-02 | F06-01 | Aprende/Servicios opcionales; GHL separado | adapters read-only | publicado/despublicado, catálogo vacío, GHL offline | diagnóstico funciona sin integraciones |
-| F05-02 | F05-01 + F06 | contrato definitivo informe identificado | report contract/versioning | snapshots, evidencia, límites, identidad de versiones | no D1 final antes de contrato |
-| F07-L4 | F05-02 + autorización L4 | save/claim/owner idempotente | D1 identificado separado + auth | SAVE/AUTH; `attestationId` único; cross-user deny | no recalcular scoring; rollback lógico |
-| F07-L5 | L4 DONE | retención, hard delete activo, cierre cuenta, backup semantics | privacy/erasure + infra policy | RET/PRIV; no resurrection; backup ≤30d certificado | no garantía pública sin prueba real |
-| F07-L6 | L5 DONE | flujo completo anon→summary→login→save→view→delete | integración F07/F05/F06 | FLOW + privacidad + concurrencia | volver a PLAN_ONLY ante fallo de aislamiento |
+| F06-02 | F06-01 | Aprende/Servicios opcionales; GHL separado | parcial: adapter read-only enlaza tres guías Aprende always_free; sin servicios/GHL | publicado/despublicado, catálogo vacío, GHL offline | diagnóstico funciona sin integraciones; no exponer guías licensed |
+| F05-02 | F05-01 + F06 | contrato definitivo del informe contextual identificado | proyección local/contract versioning | snapshots UI ES/EN, evidencia agregada, límites/versiones; nunca respuestas ni informe personal D1 | login es opcional; el resultado permanece local por TTL de 24 h |
+| F07-L4 | F05-02 + autorización L4 | acceso histórico legacy de solo lectura con autorización | session/membership y lector owner-only | OWNER/AUTH; read-only; cross-user deny; sin claims ni asociaciones nuevas a runs | no recalcular scoring; no guardar informe/resultado nuevo |
+| F07-L5 | L4 DONE + policy/backup decision | retención y tratamiento del legado existente | política privacy/erasure + semántica de backup | RET/PRIV; preservar historial hasta política aprobada; sin purga automática ni hard-delete en este checkpoint | cualquier borrado exige autorización/dataset/gate separados |
+| F07-L6 | L5 DONE | flujo anónimo→resultado local firmado→revisión; legado, si se solicita, read-only owner-only | integración F07/F05/F06 | FLOW + privacidad + concurrencia; resultado sólo local TTL 24 h | volver a PLAN_ONLY ante fallo de aislamiento |
 | F08-01 | L6 DONE | UX premium ES/EN y accesible | UI V9 | teclado, lector, móvil, reduced motion, idioma/aclaración | no tocar otros productos |
 | F08-02 | F08-01 | certificación integrada | V9 + consumidores autorizados | C01–C10, seguridad, carga, errores, concurrencia, typecheck, build | críticos/altos bloquean F09 |
 | F09-01 | F08 PASS + autorización corte | switch controlado V8→V9 | routing/flags/adapters | smoke + rollback demostrado | revert switch si falla |
@@ -75,7 +75,8 @@ Esta dependencia sustituye la secuencia antigua que intentaba cerrar todo F07 an
 - Draft L1: `completed` es inválido para el store de borrador.
 - Replay L2: servidor rechaza `updatedAt` mayor de 7d aunque exista un TTL Worker legacy de 14d.
 - Resultado L3: store separado, TTL 24h.
-- Informe identificado L4: retención mientras exista cuenta + eliminación voluntaria, sujeto a L5.
+- Informe identificado F05-02: proyección efímera/local del envelope de 24 h; no existe persistencia individual D1 ni retención ligada a cuenta.
+- **Deprecado:** cualquier criterio previo de “store terminal consentido” (persistir respuestas/resultados al finalizar) queda superseded por la política vigente de cero persistencia individual nueva; no reintroducirlo en F07-L4/L5/L6.
 
 ## 7. Pruebas
 
@@ -94,10 +95,13 @@ Esta dependencia sustituye la secuencia antigua que intentaba cerrar todo F07 an
 
 ## 9. Estado de autorización
 
-**HANDOFF_READY.** W1R está cerrado; el siguiente trabajo es F07-L1 por el agente de implementación, sin encadenar L2.
+**Estado de autorización, 2026-11-30:** W1R, F07-L1/L2/L3 y PRIVACY-GATE-01 están en main; `origin/main@fac67f90` es ancestro de `feat/diagnostic-f05-01`. F05.1 certificó técnicamente en local con par/registry sintéticos: signed browser E2E, privacy, purge, aislamiento de producción, 15 focales, suite 2132/2132, typecheck/build/diff-check PASS. F06-02 sigue parcial: tres guías Aprende `always_free`, sin servicios/GHL. El registry source final sigue vacío; el resultado no habilita ni publica V9. Siguiente: provisionamiento de key operacional bajo gate autorizado, completar F06-02 aprobado, F05-02 identificado y luego L4/L5/L6/F08.
 
 ## Changelog
 
+- **1.4.0 / 2026-11-30:** F05.1 completa signed E2E con claves sintéticas, privacy/purge/production-isolation local PASS; captura de cinco viewports. E2E sintético no sustituye provisionamiento operacional ni publicación.
+
+- **1.2.0 / 2026-11-19:** F05-01/F06-01 implementados localmente como informe ES/EN y reglas de acción evidence-driven sin persistencia, con 10 focales; E2E Worker/browser, F06-02, F05-02 y fases posteriores continúan abiertas.
 - **1.1.0 / 2026-11-03:** W1R-01/02 cerrados con merge `9240bf29...`; backlog listo para F07-L1 handoff.
 - **1.0.0 / 2026-11-03:** backlog reescrito como fuente canónica; W1R, L1–L6, dependencia F05/F06, TTL 7d/24h, attestation ADR, pruebas y release gates reconciliados.
 - **0.5.0 / 2026-11-01:** último backlog histórico previo al cierre de huecos.

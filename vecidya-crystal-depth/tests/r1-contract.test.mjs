@@ -409,4 +409,3 @@ test('R1.6: personalizador MiniWeb aislado, semántico y sin publicación',()=>{
   assert.match(customCss,/@media \(prefers-reduced-motion:reduce\)/);
   assert.match(customCss,/:focus-visible/);
 });
-

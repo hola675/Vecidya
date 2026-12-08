@@ -1,7 +1,8 @@
 import { Link, useLoaderData } from "react-router";
 
 import { createDatabase } from "../../db/client.server";
-import { getPublishedBusinessProfileFilterOptions, listPublishedBusinessProfiles } from "../../db/queries/business-profile.server";
+import { listPublishedBusinessProfiles } from "../../db/queries/business-profile.server";
+import { listPublicMiniWebV2Sites } from "../../db/queries/miniweb-v2.server";
 import { serviceModeLabels } from "../../db/business-profile-rules";
 import { cloudflareContext } from "../../server/cloudflare-context";
 import { PublicLayout, publicMeta } from "../components/public-layout";
@@ -10,6 +11,7 @@ import { BusinessCardV2, CTASection, EmptyState, SearchFilters } from "../compon
 import { PUBLIC_ACTION_LABELS } from "../content/public-copy";
 import { MINIWEB_MODULE_REGISTRY, SUPPORTED_MINIWEB_MODULE_TYPES, type MiniWebModuleType } from "../features/miniweb/registry";
 import type { NeighborhoodFilters } from "../features/miniweb/neighborhood";
+import { getPublicNeighborhoodFilterOptions, matchesPublicNeighborhoodEntry, mergePublicNeighborhoodListings, toPublicMiniWebV2DirectoryEntry } from "../features/miniweb-v2/public-directory.server";
 
 import { visualClassName } from "../lib/visual-rollout";
 
@@ -41,8 +43,19 @@ export async function loader({ context, request }: Route.LoaderArgs) {
     module: moduleParam && SUPPORTED_MINIWEB_MODULE_TYPES.includes(moduleParam as MiniWebModuleType) ? moduleParam as MiniWebModuleType : undefined,
   };
   const database = createDatabase(env.DB);
-  const [profiles, options] = await Promise.all([listPublishedBusinessProfiles(database, filters), getPublishedBusinessProfileFilterOptions(database)]);
-  return { profiles, filters, ...options };
+  const [v1All, v1Filtered, v2Rows] = await Promise.all([
+    listPublishedBusinessProfiles(database),
+    listPublishedBusinessProfiles(database, filters),
+    listPublicMiniWebV2Sites(database),
+  ]);
+  const v2All = v2Rows.flatMap((row) => {
+    const entry = toPublicMiniWebV2DirectoryEntry(row, v1All);
+    return entry ? [entry] : [];
+  });
+  const v2Filtered = v2All.filter((entry) => matchesPublicNeighborhoodEntry(entry, filters));
+  const profiles = mergePublicNeighborhoodListings(v1Filtered, v2Filtered, v2All);
+  const allEntries = mergePublicNeighborhoodListings(v1All, v2All, v2All);
+  return { profiles, filters, ...getPublicNeighborhoodFilterOptions(allEntries) };
 }
 
 function categoryUrl(category: string) {

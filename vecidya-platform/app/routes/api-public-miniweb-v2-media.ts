@@ -13,7 +13,7 @@ export async function loader({ context, params }: Route.LoaderArgs) {
   if (!publication) throw new Response("Medio no encontrado", { status: 404 });
   let parsed: unknown;
   try { parsed = JSON.parse(publication.documentJson); } catch { throw new Response("Medio no encontrado", { status: 404 }); }
-  const validated = validateMiniWebV2Document(parsed);
+  const validated = validateMiniWebV2Document(parsed, { publishable: true });
   if (!validated.valid || !publishedMiniWebV2ImageIds(validated.value).has(params.assetId))
     throw new Response("Medio no encontrado", { status: 404 });
   const asset = await getBusinessMediaForPublicDelivery(database, publication.organizationId, params.assetId);
