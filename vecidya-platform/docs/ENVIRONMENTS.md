@@ -1,3 +1,11 @@
+## VEC-CONSOLIDATION-01 — merge Git y validación local, no publicación (2026-12-08)
+
+PR #280 se integró en `main@aee8deded809886fd55be77f332798a723d12b7e`; PR #278 también quedó integrada. La versión de aplicación no se incrementó. No se ejecutó deploy manual, no se aplicó ninguna migración remota ni se hizo HTTP pública fechada; por tanto, estos cambios no se declaran publicados. Los workflows, deployments y webhooks de GitHub consultados no muestran una ruta de despliegue, pero no se pudo consultar Workers Builds en Cloudflare por falta de autenticación de solo lectura; no se afirma que un auto-deploy externo esté descartado.
+
+Las pruebas Worker de aislamiento productivo y multiempresa usaron Wrangler local, bindings/persistencia D1 local y secretos/datos exclusivamente sintéticos. La cadena local llegó a `0046`; el estado del ledger remoto, los datos V2 preexistentes y cualquier backfill remoto siguen **NO VERIFICADOS**. Diagnóstico V9 continúa desactivado, sin claves operativas; merge y CI no alteran su estado de activación.
+
+La CI del PR #280 tuvo cuatro workflows SUCCESS y Diagnostic V9 W5/F04 scoring + correlation SKIPPED. Estos resultados certifican solo los checks enumerados sobre el candidato, no despliegue, release, estado remoto de Cloudflare ni readiness integral.
+
 ## DIAG-V9-F05.1 — certificación local, no publicada (2026-11-30)
 
 La rama existente `feat/diagnostic-f05-01` integra `origin/main@fac67f90` por `cbae5cc2`; no se publicó ni se abrió PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP público fechado. F05-01/F06-01/F06-02 no generan migración de aplicación ni modifican `wrangler.jsonc`.

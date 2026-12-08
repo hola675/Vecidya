@@ -5,6 +5,13 @@
 - Cerrar el contrato de informe identificado F05-02 sin crear persistencia de respuestas o evidencia individual; después avanzar F07-L4/L5/L6 y F08 C01–C10 en el orden aprobado.
 - Mantener la publicación conjunta en NO-GO hasta completar los gates de claves, seguridad, privacidad y readiness definidos en `STATUS.md`.
 
+## VEC-CONSOLIDATION-01 — integración Git cerrada, release no autorizada (2026-12-08)
+
+- PR #280 está integrada en `main` mediante merge commit `aee8deded809886fd55be77f332798a723d12b7e`; PR #278 quedó integrada mediante `146e8152048f47b37e151d1337334232ead7603f`. El HEAD candidato `8243b932b968fb2be0c7387c30ad4801b47fb49b` y los commits fuente MiniWeb `146e8152` y Diagnóstico `392eaffe` son ancestros de `main`.
+- La consolidación de Git quedó cerrada: una rama local (`main`), una rama remota real (`main`), un worktree principal y cero stashes activos. Se preservaron los 12 objetos stash en el respaldo incremental y se indexaron aparte de los parches selectivos.
+- La CI de PR #280 aprobó Main integration quality, Crystal Depth contract QA, Aprende public QA y Vecidya UX R2 public browser QA; Diagnostic V9 W5/F04 scoring + correlation quedó **SKIPPED**, no PASS. Aislamiento productivo y multiempresa también pasaron en Worker/D1 Wrangler locales; ver `TESTING.md`.
+- **Este cierre es exclusivamente de integración Git y validación técnica local.** No autoriza ni acredita deploy, migraciones remotas, publicación MiniWeb, activación V9, claves operativas, readiness de release ni certificación integral de producción. Los gates DIAG-V9, MiniWeb F02/F08 y demás puertas de producto permanecen vigentes.
+
 ## Vecidya 1.0.0 — G0.1 y checkpoint MiniWeb V2 (actualizado 2026-11-22)
 
 **Estado histórico al 2026-11-22:** `main@ed44ede5c7c6a742de63430968cfe3e68e2bf67a`. Issue maestra: [#277](https://github.com/hola675/Vecidya/issues/277). PR #270, #271 y #276 estaban integrados; PR #278 seguía abierto para el editor MiniWeb V2. Este registro describe el checkpoint de esa fecha y no certifica la integración posterior, CI actual ni publicación.
@@ -14,6 +21,8 @@
 **No es cutover completo ni GO de release:** V1 sigue siendo fallback público para negocios no convertidos y continúa existiendo como superficie de administración interna; no se ensayó `0046` sobre sitios V2 preexistentes ni se probó migración/backfill remotos. Permanecen gates de conversión/paridad, permisos, medios R2, SEO/analytics/redirects, accesibilidad/aceptación, backup/restore/rollback y aprobación del cutover. No hubo despliegue, D1/R2 remotos ni HTTP pública nueva. PR #278 está abierto; el merge no fue solicitado y la verificación CI del head final sigue pendiente.
 
 **Certificación del checkpoint:** `CURRENT_INVARIANT`: el único editor de cliente es V2 en `/app/miniweb`, y la ruta V2 anterior redirige sin perder `site`; la publicación pública sigue en transición hasta convertir perfiles V1. `TEST_ACTION`: **UPDATE**; `ACTIVE_TEST`: suite unitaria (2122/2122 PASS), `miniweb-v2-conversion-check.mjs` y `app-dashboard-redesign-check.mjs` (PASS local); `miniweb-core-check.mjs` actualizado pero `NO_VERIFICADO` por precondición de D1 sin esquema. `SUPERSEDED_REMOVED_OR_REASON`: no se eliminó ningún archivo de test; las aserciones específicas del editor V1 se reemplazaron por entrada/preview V2, conversión y compatibilidad de publicación V1, ya cubiertas por las suites activas; se conservaron los asserts de perfil público y admin internos. `EVIDENCE`: typecheck/build PASS; Worker/D1/R2 locales y 75 capturas PASS; CI del nuevo SHA aún pendiente.
+
+**Reconciliación 2026-12-08:** el estado abierto de PR #278 descrito arriba era histórico. PR #278 fue reconocida como integrada (merge commit `146e8152048f47b37e151d1337334232ead7603f`) y PR #280 completó la consolidación en `main`; esto no cierra los gates de migración/backfill poblado, roles, R2 remoto, aceptación ni cutover indicados arriba.
 
 ## UX-CRYSTAL-R4.2 — editor MiniWeb por pasos y puente de arte (2026-11-21)
 

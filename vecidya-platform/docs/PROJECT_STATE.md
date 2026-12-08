@@ -1,3 +1,11 @@
+## VEC-CONSOLIDATION-01 — snapshot Git y límites vigentes (2026-12-08)
+
+- Main integrado: `aee8deded809886fd55be77f332798a723d12b7e` (PR #280, merge commit). PR #278 también figura MERGED con `146e8152048f47b37e151d1337334232ead7603f`. El candidato `8243b932b968fb2be0c7387c30ad4801b47fb49b` y los heads fuente de MiniWeb/Diagnóstico son ancestros de main.
+- Cierre de repositorio: una rama local y remota real (`main`), un worktree, cero stashes activos, árbol limpio al certificar. Recuperación de stashes verificada e indexada fuera del repo; no se reintrodujeron snapshots, secretos, cachés o dependencias.
+- PR #280 CI: cuatro workflows SUCCESS (Main integration quality, Crystal Depth contract QA, Aprende public QA, Vecidya UX R2 public browser QA); Diagnostic V9 W5/F04 scoring + correlation SKIPPED.
+- Pruebas locales de cierre: aislamiento productivo contra Worker Wrangler local pasó; multiempresa pasó con D1 sintética, invitación válida, org B presembrada sólo como fixture y borradores sin licencia. Los gates de publicación/licencia no se eludieron.
+- No se ejecutó deploy manual ni migración D1 remota, y no hay HTTP anónima fechada posterior; versión de aplicación no cambiada por consolidación. No se pudo consultar Cloudflare Workers Builds sin autenticación de solo lectura, así que un auto-deploy externo no queda descartado. Diagnóstico V9 permanece desactivado y sin claves operativas. No declarar el producto certificado para producción.
+
 ## UX-CRYSTAL-R3 — snapshot del contrato visual (candidato; no desplegado)
 
 **Fuente CODE/GIT:** PR #261 integra R1.5 (correspondencias del laboratorio con React); PR #262 implementa seis primitivos presentacionales; #263 retícula pública; #264 superficie Admin; #265 editor MiniWeb. No hubo cambio al renderer público de negocios, permisos, scoring, licencias, persistencia ni CRM.
