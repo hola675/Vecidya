@@ -1,3 +1,13 @@
+## VEC-CICD-01 — snapshot de preparación local (2026-12-08)
+
+- Base `main@aee8deded809886fd55be77f332798a723d12b7e`; trabajo VEC-CICD-01 en rama/worktree local `feat/app-mini-cicd-01`. El delta `427f8725d8f0cdc57c9cac9155b41abafdd8c7f6` permanece aparte y preservado; no se empujó ninguno.
+- Toolchain: Node `.node-version=22.22.0` (mínimo efectivo del lock), pnpm `11.21.0`, Wrangler exacto `4.152.0`. Aplicación `0.9.2`, no cambiada.
+- Platform: React Router/Vite Cloudflare plugin, base Worker config intacta en routes, D1/R2, flags y Cron; añadidos `ASSETS`, `CF_VERSION_METADATA`, `upload_source_maps=false`, release manifest y gate. Staging/production builds y dry-runs se validaron localmente.
+- Desig: candidate Worker `vecidya-desig`, config aislada sin domain/routes, Assets preview `206` files; `publishable=false`. No Worker real se comprobó ni creó. El empaquetador y config están en `vecidya-platform` por el límite de `AGENTS.md`; source Crystal sin cambios.
+- D1 release gate compara identidad/config, lista/ledger aplicado exacto y salud de migración 0046; pruebas positivas/negativas solo sobre persistencia SQLite sintética local. Ningún `--remote` ejecutado.
+- Workflows GitHub se preparan con checks estables por aplicación, acciones pin SHA, scopes detectados en código y dependencias congeladas. No se empujó la rama, por lo que CI sobre este SHA está **NOT RUN**. Main protection/rulesets no existen/verificadas en GitHub.
+- Cloudflare Workers Builds/Page settings, GitHub app, triggers, Workers reales/deploys activos y bindings remotos no se verificaron en el panel; por ello el primer deploy y la activación siguen bloqueados. No se afirma ausencia de auto-deploy externo.
+
 ## UX-CRYSTAL-R3 — snapshot del contrato visual (candidato; no desplegado)
 
 **Fuente CODE/GIT:** PR #261 integra R1.5 (correspondencias del laboratorio con React); PR #262 implementa seis primitivos presentacionales; #263 retícula pública; #264 superficie Admin; #265 editor MiniWeb. No hubo cambio al renderer público de negocios, permisos, scoring, licencias, persistencia ni CRM.

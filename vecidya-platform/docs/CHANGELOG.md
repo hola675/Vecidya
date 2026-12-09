@@ -1,3 +1,11 @@
+## 2026-12-08 — VEC-CICD-01 preparado localmente, no conectado
+
+- Preparó scripts target-specific de build/manifest/dry-run/deploy/verify para staging y production de `vecidya-platform`, incluyendo `__version` con SHA/Cloudflare Version Metadata y preflight D1 de solo lectura fail-closed. Las migraciones no se aplican automáticamente.
+- Preparó el paquete estático candidato `vecidya-desig`, un manifest SHA, allowlist sin docs/QA/candidatos y un guard de publicación; el contenido actual sigue `PREPARED_NOT_PUBLISHABLE`. Se conservó la ruta de fuente Crystal sin modificar.
+- Reforzó GitHub Actions con Node/PNPM/acciones fijados, job general no omitido en ramas V9 y gates de aplicaciones estables. Solo validación local; no push, PR, runs GitHub, conexión Workers Builds ni deploy.
+- Evidencia local: cf-typegen/typecheck/build, 2138 unitarias, 5 tests de gate, R1 16/16, R2 fuente 93/93, R2 Worker Chromium y aislamiento local PASS; D1 `0000–0046` sintética, sin remoto. Versión `0.9.2` sin incremento.
+- La conexión/trigger Cloudflare, protection de main, existencia de Workers/Pages, ledger y Version IDs activos siguen sin verificar. Diagnóstico V9 permanece desactivado; flags productivos y Cron conservados.
+
 ## 2026-12-01 — Estándar documental de contratación inicial V1.0.0
 
 - Consolidación en el catálogo comercial del paquete de cotización, anexo y proforma con identidad Vecidya/Crystal Depth.

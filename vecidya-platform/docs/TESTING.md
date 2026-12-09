@@ -1,3 +1,17 @@
+## VEC-CICD-01 — validación local de CI/CD (2026-12-08)
+
+**Base de trabajo:** `aee8deded809886fd55be77f332798a723d12b7e` en worktree aislado. La preparación vive en `feat/app-mini-cicd-01`; no se empujó ni corrieron checks GitHub sobre este candidato.
+
+- `pnpm install --frozen-lockfile`: PASS; Node local `26.12.1`, pnpm `11.21.0`, Wrangler bloqueado `4.152.0`. CI queda fijado por `.node-version` a Node `22.22.0`; esa versión no se ejecutó en esta máquina.
+- `pnpm run cf-typegen`, `pnpm run typecheck`, build de release staging/production y `wrangler deploy --dry-run` de ambos targets: PASS local. El dry-run mostró staging `vecidya-platform-staging`/D1 `vecidya-staging`/R2 staging, y production `vecidya-platform`/D1 `vecidya-prod`/R2 production, rutas productivas y Cron `17 3 * * *`; esto valida configuración versionada, no recursos remotos.
+- `pnpm run test:unit`: **2138/2138 PASS**. `pnpm run test:release-gates`: **5/5 PASS**, incluyendo detección de rutas compartidas, ledger exacto, parser fail-closed y señales de schema.
+- Crystal R1: **16/16 PASS**; R2 fuente/Chromium: **93/93 PASS**. El build allowlisted local produjo 206 archivos y ~17.5 MB, verificación SHA PASS, R2 Worker local a cinco anchos, catálogo, Vico, navegación, temas y 404 para docs internos/QA/candidatos. Wrangler desig `--dry-run` compiló sin rutas ni publicación. El manifest queda `PREPARED_NOT_PUBLISHABLE`; la biblioteca fuente se declara laboratorio interno y la inspección/aprobación visual individual sigue pendiente.
+- `diagnostic-production-isolation-check.mjs`: PASS en el build de plataforma y Worker Wrangler local staging; `/diagnostico` 200, cinco rutas dev-only 404, cinco superficies identificadas cerradas y source maps no accesibles. `verify-deployment.mjs` confirmó SHA y Version ID **local** `7b12e83d-...`; no es Version ID Cloudflare ni despliegue.
+- Gate D1 local `wrangler.cicd-test.jsonc`: PASS sobre ledger/esquema sintético; perturbación negativa de `public_slug` produjo bloqueo como se esperaba. No se ejecutó el modo remoto del gate ni se aplicó migración remota.
+- Sin CI remoto observado para esta rama, HTTP productivo, conexión GitHub-Cloudflare, Workers Builds, WAF/DNS, target remoto, accesibilidad completa (axe/lector/zoom 200 %) o aprobación humana de assets. Las pruebas locales no certifican producción.
+
+Comandos principales desde `vecidya-platform/`: `pnpm run build:release:staging`, `pnpm run build:release:production`, `pnpm run verify:release -- <target>`, `pnpm run deploy:dry-run:<target>`, `pnpm run build:desig`, `pnpm run verify:desig`, `pnpm run deploy:dry-run:desig`. Para D1 local: aplicar `wrangler.cicd-test.jsonc` a `.wrangler/cicd-d1-test` y ejecutar `node scripts/verify-d1-release.mjs --target staging --local --persist-to .wrangler/cicd-d1-test`. Ninguno de estos comandos de build/dry-run conecta Workers Builds o publica.
+
 ## APP-MINI-ROUTE-01 — editor canónico y conversión V2 (RAN local, 2026-11-22)
 
 Sobre `feat/app-mini-vecindario-v2-route-01`, sincronizada con `main@ed44ede5` antes del cambio. `/app/miniweb` registra el editor V2; `/app/miniweb-v2` redirige preservando `site`; el editor usa la ruta canónica para seleccionar sitio y recuperar conflictos. `/vecindario/:slug` sirve el snapshot V2 tras conversión/publicación explícita y preserva V1 como fallback para perfiles aún no convertidos.

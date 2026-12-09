@@ -1,3 +1,18 @@
+## VEC-CICD-01 — preparación local con conexión externa pendiente (2026-12-08)
+
+- **D00 — inventario:** `main@aee8deded809886fd55be77f332798a723d12b7e`; Worker production/staging y bindings declarados en Wrangler. `main` no tiene branch protection clásica ni rulesets visibles. Ocho workflows están versionados; sus acciones/tag anteriores se fijaron por SHA en el candidato local.
+- **D01 — delta 427f8725:** permanece intacto en `fix/product-evolution-001b-invitation-fixture` y en bundle incremental independiente. No se integró ni empujó, por falta de evidencia Cloudflare Workers Builds que descarte un disparador externo prematuro.
+- **D02 — biblioteca:** empaquetador en `vecidya-platform/scripts/build-desig.mjs`, Worker/config local separados, allowlist de assets, manifest con hashes, 404, ruta `/biblioteca` y smoke Worker/Chromium. Build/R1/R2/dry-run validaron localmente; manifest `PREPARED_NOT_PUBLISHABLE` por contenido marcado interno y assets pendientes de aprobación. Sin Worker/domain verificados o creados.
+- **D03 — plataforma:** manifests target-SHA, `__version`/`Version ID`, builds staging/prod aislados por ejecución y dry-run; typecheck/build/local Worker pass. Los deploy scripts exigen gates separados y no cambian rutas/Cron/bindings.
+- **D04 — D1:** gate fail-closed remoto implementado como código, pero su preflight ejecutado solo con D1 sintética local. Staging/prod ledger y backfill remoto `0046` no se consultaron; migraciones no forman parte de build/deploy.
+- **D05 — CI:** workflow principal siempre corre suite amplia (también en ramas V9); gates por aplicación siempre producen un resultado estable success/no-aplica. SHA de acciones y Node/pnpm fijados. Sin push, no hay run CI sobre el candidato ni CI remoto declarado operativo.
+- **D06/D07 — panel y seguridad:** campos de Worker Builds propuestos en `ENVIRONMENTS.md`; conexión, previews, Hooks, root, paths, commands, secretos, GitHub App y estado de deployment siguen sin evidencia de panel. No modificar DNS, rutas, secretos o settings Cloudflare.
+- **D08 — observabilidad/rollback:** local `/__version` prueba SHA/target/Version ID local y smoke permitido; no hay deployment/version ID Cloudflare observado. Rollback por Worker queda como procedimiento, no ejecutado; ninguna restauración D1 automática.
+- **D09 — primera conexión:** bloqueada hasta evidencia del responsable en el panel, aprobación de publicación desig y configuración/protección de main. Workers Builds puede desplegar al conectar; no conectar ni activar trigger en este corte.
+- **D10 — docs:** actualización en los documentos canónicos de la plataforma en este candidato; README raíz actualizado como frontera de repositorio. No se modificó `vecidya-crystal-depth/README.md` ni su fuente, por el límite de desarrollo vigente de `AGENTS.md`.
+
+**Clasificación global:** CI/CD **PREPARADO** y validado en local; Workers Builds **NO CONECTADO/NO VERIFICADO**; staging/producción **NO DESPLEGADOS por esta misión**; automatización externa y branch protection **NO VERIFICADAS/NO CONFIGURADAS**. Publicación/activación requieren sus gates independientes.
+
 ## DIAG-V9 — siguientes gates pendientes (V9 público desactivado)
 
 - Mantener el flag público desactivado hasta que un `keyId`, una clave pública y el Worker Secret operacional estén provisionados y emparejados mediante autorización explícita; después ejecutar E2E firmado y privacy/purge en el target autorizado.
