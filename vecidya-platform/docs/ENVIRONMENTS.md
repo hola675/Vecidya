@@ -1,22 +1,32 @@
-## VEC-CICD-01 — estado de preparación GitHub → Cloudflare (2026-12-08)
+## VEC-CONSOLIDATION-01 — merge Git y validación local, no publicación (2026-12-08)
 
-**Estado: PREPARADO Y VALIDADO LOCALMENTE; Workers Builds NO CONECTADO/NO VERIFICADO; NO DESPLEGADO.** Versión de aplicación continúa `0.9.2`. La main de referencia es `aee8deded809886fd55be77f332798a723d12b7e`. La preparación está en rama/worktree local y no se empujó porque el panel de Cloudflare y sus disparadores no se verificaron; el commit `427f8725` permanece en su worktree/bundle separado. No se infiere actividad del panel a partir de los ocho workflows de GitHub, de Wrangler config ni de la ausencia de deployments GitHub.
+PR #280 se integró en `main@aee8deded809886fd55be77f332798a723d12b7e`; PR #278 también quedó integrada. La versión de aplicación no se incrementó. No se ejecutó deploy manual, no se aplicó ninguna migración remota ni se hizo HTTP pública fechada; por tanto, estos cambios no se declaran publicados. Los workflows, deployments y webhooks de GitHub consultados no muestran una ruta de despliegue, pero no se pudo consultar Workers Builds en Cloudflare por falta de autenticación de solo lectura; no se afirma que un auto-deploy externo esté descartado.
 
-### Configuración versionada y comandos candidatos de Workers Builds
+Las pruebas Worker de aislamiento productivo y multiempresa usaron Wrangler local, bindings/persistencia D1 local y secretos/datos exclusivamente sintéticos. La cadena local llegó a `0046`; el estado del ledger remoto, los datos V2 preexistentes y cualquier backfill remoto siguen **NO VERIFICADOS**. Diagnóstico V9 continúa desactivado, sin claves operativas; merge y CI no alteran su estado de activación.
 
-| Objeto candidato | Root directory propuesto | Build command | Deploy command | Watch paths | Preview |
-| --- | --- | --- | --- | --- | --- |
-| Platform staging (`vecidya-platform-staging`) | `vecidya-platform` | `pnpm run build:release:staging` | `pnpm run deploy:staging` | `vecidya-platform/**` | Desactivar inicialmente |
-| Platform producción (`vecidya-platform`) | `vecidya-platform` | `pnpm run build:release:production` | `pnpm run deploy:production` | `vecidya-platform/**` | Desactivar inicialmente |
-| Biblioteca (`vecidya-desig`, candidato) | `vecidya-platform` para reutilizar el único lockfile/runtime de Wrangler | `pnpm run build:desig` | `pnpm run deploy:desig` | `vecidya-platform/**` y `vecidya-crystal-depth/**` | Desactivar inicialmente |
+La CI del PR #280 tuvo cuatro workflows SUCCESS y Diagnostic V9 W5/F04 scoring + correlation SKIPPED. Estos resultados certifican solo los checks enumerados sobre el candidato, no despliegue, release, estado remoto de Cloudflare ni readiness integral.
 
-Los campos son una propuesta versionada, no valores ya guardados en Cloudflare. La raíz de la biblioteca se adapta a `vecidya-platform`; el script empaqueta desde el árbol hermano `../vecidya-crystal-depth`. El repositorio no tiene `vecidya-crystal-depth/wrangler.jsonc`; el historial confirma que existió en `18f2dcc5` y se retiró en `ccc8a83a` sin motivo registrado. La config candidata está dentro de `vecidya-platform/wrangler.desig.jsonc`, con `assets.directory=.build/desig/dist`, `404-page`, `workers_dev=false`, `preview_urls=false`, sin rutas, dominios, D1, R2 o Cron. **No acredita que `vecidya-desig` exista**; no se creó Worker ni se adjuntó `desig.vecidya.com`.
+## VEC-CICD-01 — estado de preparación GitHub → Cloudflare (2026-12-09)
 
-La publicación desig falla cerrada mientras `scripts/desig-publication-approval.json` esté bloqueado, el hash no coincida o el contenido/asset approval no esté registrado. El preview excluye `docs/`, QA, source maps y rutas de candidatos; reduce el catálogo a fuentes `selected` con previews permitidos. El HTML aún se declara laboratorio interno, el registry indica `internal-review-laboratory` y la inspección visual de assets no está completa, por eso el manifest actual declara `publishable=false`. No publicar ni conectar hasta aprobación humana y revisión de destino.
+**Estado: PREPARADO Y VALIDADO LOCALMENTE; Workers Builds / Pages NO CONECTADO/NO VERIFICADO; NO DESPLEGADO.** Versión de aplicación continúa `0.9.2`. La main de referencia es `aee8deded809886fd55be77f332798a723d12b7e`. La preparación incluye scripts CI/CD, package.json de crystal-depth, y configuración de Pages para la biblioteca.
 
-Platform selecciona staging mediante `--config wrangler.jsonc --env staging`; producción usa la config base mediante `--env ""`. No se establece `CLOUDFLARE_ENV=production`. Build y runtime son distintos: `APP_ENV`, bindings, correo, secrets, flags y Cron son runtime. Cada build escribe `build/client/__release.json` con target/SHA/digest; el deploy verifica la identidad del artefacto y D1 primero. Los Builds de staging/prod deben usar ejecuciones/checkouts separados; el manifest de target bloquea reutilizar staging como production o viceversa.
+### Configuración versionada y comandos certificados para Cloudflare
 
-Los scripts deploy exigen `VECIDYA_STAGING_AUTO_DEPLOY_ENABLED=true`, `VECIDYA_PRODUCTION_AUTO_DEPLOY_ENABLED=true` o `VECIDYA_DESIG_AUTO_DEPLOY_ENABLED=true` en el entorno autorizado de deploy. Son gates no secretos; no están configurados aquí. La activación de Workers Builds puede disparar publicación de inmediato y debe esperar a los gates de D09. CI GitHub no ejecuta deploy ni migraciones.
+La infraestructura confirmada por el responsable es:
+
+| Objeto | Tipo | Proyecto | Rama | Root directory | Build command | Build output / Deploy command | Watch paths | Preview / Auto-deploy |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Biblioteca (`vecidya-biblioteca`) | **Pages** | `hola675/Vecidya` | `main` | `vecidya-crystal-depth` | `node scripts/build-pages.mjs production` | `dist` (Pages output) | `vecidya-crystal-depth/**` | Preview builds: **desactivado**; auto-deploy producción: **desactivado** |
+| Plataforma (`vecidya-platform`) | **Workers** | `hola675/Vecidya` | `main` | `vecidya-platform` | `pnpm run build:release:production` | `node scripts/deploy-platform.mjs --target production` (wrapper protegido) | `vecidya-platform/**` | Preview builds: **desactivado**; Disable builds: **activado** |
+
+**Detalles críticos:**
+
+- **Biblioteca (Pages):** usa `build-pages.mjs` que ejecuta verificación de paquete (`verify:pages`), manifest SHA, y gate de publicación (`verify:pages:release`) que exige `desig-publication-approval.json` con `status=approved`, hash coincidente, aprobaciones editorial/visual `true`, árbol limpio y `target=production`. El script bloquea publicación si no hay aprobación humana. `wrangler.desig.jsonc` se mantiene como referencia para Worker alternativo pero **no se usa** en Pages.
+- **Plataforma (Workers):** `deploy-platform.mjs` ejecuta `verify-platform-release.mjs`, `verify-d1-release.mjs` (preflight D1 fail-closed) y exige `VECIDYA_PRODUCTION_AUTO_DEPLOY_ENABLED=true` en el entorno Cloudflare Build. El comando de deploy es `wrangler deploy build/server/index.js --config wrangler.jsonc` (producción) o `--env staging` (staging). **No** se usa `wrangler deploy` directamente como comando del panel; el wrapper Node protege los gates.
+- **Root directory de biblioteca:** `vecidya-crystal-depth` (independiente de `vecidya-platform`). El script `build-pages.mjs` lee la fuente Crystal desde su propio árbol; no requiere `vecidya-platform` para compilar.
+- **Watch paths:** Pages vigila `vecidya-crystal-depth/**`; Workers vigila `vecidya-platform/**`. Cambios compartidos en lockfile/runtime no disparan builds cruzados.
+- **Dominio biblioteca:** `https://desig.vecidya.com/biblioteca` (configurado en Pages custom domains).
+- **Disable builds / Preview builds:** ambos **desactivados** hasta aprobación humana y verificación de CI.
 
 ### Controles y verificaciones aún externas
 

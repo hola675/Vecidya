@@ -7,6 +7,12 @@ import { baseUrl, assertLocalBaseUrl } from "./test-safety.mjs";
 assertLocalBaseUrl();
 const d1Database = process.env.D1_DATABASE_NAME ?? "DB";
 const suffix = Date.now().toString();
+const signupEmail = `multi-org-owner-${suffix}@vecidya.test`;
+const signupInviterId = `multi-org-inviter-${suffix}`;
+const signupOrganizationId = `multi-org-signup-org-${suffix}`;
+const signupOrganizationSlug = `multi-org-signup-invite-${suffix}`;
+const signupInvitationId = `multi-org-signup-invitation-${suffix}`;
+const organizationBId = `multi-org-b-id-${suffix}`;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -47,8 +53,8 @@ class SessionClient {
     return response;
   }
 
-  json(path, body) {
-    return this.fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  json(path, body, extraHeaders = {}) {
+    return this.fetch(path, { method: "POST", headers: { "content-type": "application/json", ...extraHeaders }, body: JSON.stringify(body) });
   }
 
   form(path, values) {
@@ -64,13 +70,30 @@ async function expectStatus(responsePromise, expected, label) {
 
 async function createIdentity() {
   const client = new SessionClient();
-  const signUp = await client.json("/api/auth/sign-up/email", {
-    name: `Multi Org Owner ${suffix}`,
-    email: `multi-org-owner-${suffix}@vecidya.test`,
-    password: `test-only-password-${suffix}`,
-  });
-  assert(signUp.status === 200, `No se pudo registrar al usuario: ${signUp.status}`);
-  return client;
+  const now = Date.now();
+  executeD1(`
+    INSERT INTO user (id, name, email, email_verified, created_at, updated_at)
+      VALUES ('${signupInviterId}', 'Invitador sintético', 'inviter-${suffix}@vecidya.test', 0, ${now}, ${now});
+    INSERT INTO organization (id, name, slug, created_at)
+      VALUES ('${signupOrganizationId}', 'Organización sintética de invitación', '${signupOrganizationSlug}', ${now});
+    INSERT INTO invitation (id, organization_id, email, role, status, expires_at, created_at, inviter_id)
+      VALUES ('${signupInvitationId}', '${signupOrganizationId}', '${signupEmail}', 'member', 'pending', ${now + 60 * 60 * 1000}, ${now}, '${signupInviterId}');
+  `);
+
+  try {
+    const signUp = await client.json("/api/auth/sign-up/email", {
+      name: `Multi Org Owner ${suffix}`,
+      email: signupEmail,
+      password: `test-only-password-${suffix}`,
+    }, { "X-Vecidya-Invitation": signupInvitationId });
+    assert(signUp.status === 200, `No se pudo registrar al usuario: ${signUp.status}`);
+    const identity = await signUp.json();
+    assert(identity.user?.id, "El registro no devolvió el ID del usuario sintético.");
+    return { client, userId: identity.user.id };
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
 }
 
 async function createOrganization(client, key) {
@@ -84,11 +107,22 @@ async function createOrganization(client, key) {
   return (await response.json()).id;
 }
 
+function createSecondOrganizationFixture(userId) {
+  const now = Date.now();
+  executeD1(`
+    INSERT INTO organization (id, name, slug, created_at)
+      VALUES ('${organizationBId}', 'Multi Org B ${suffix}', 'multi-org-b-${suffix}', ${now});
+    INSERT INTO member (id, organization_id, user_id, role, created_at)
+      VALUES ('multi-org-b-member-${suffix}', '${organizationBId}', '${userId}', 'owner', ${now});
+  `);
+  return organizationBId;
+}
+
 async function setActive(client, organizationId, label) {
   await expectStatus(client.json("/api/auth/organization/set-active", { organizationId }), 200, label);
 }
 
-async function publishProfile(client, key, organizationId) {
+async function saveProfileDraft(client, key, organizationId, draftRevision = 0) {
   await setActive(client, organizationId, `Activar organización ${key} para publicar perfil`);
   const response = await expectStatus(client.form("/app/business-profile", {
     displayName: `Negocio Multi ${key} ${suffix}`,
@@ -98,10 +132,11 @@ async function publishProfile(client, key, organizationId) {
     category: "Servicios",
     city: "Medellín",
     country: "Colombia",
-    intent: "publish",
+    draftRevision: String(draftRevision),
+    intent: "save",
   }), 200, `Publicar perfil ${key}`);
   const html = await response.text();
-  assert(html.includes("Perfil publicado.") || html.includes(`Negocio Multi ${key} ${suffix}`), `La publicación del perfil ${key} no se confirmó.`);
+  assert(html.includes("Perfil guardado como borrador.") || html.includes(`Negocio Multi ${key} ${suffix}`), `El borrador del perfil ${key} no se confirmó.`);
 }
 
 async function assertBusinessProfileIsolation(client, organizationId, key, expectedName, unexpectedNames) {
@@ -123,10 +158,18 @@ async function assertServicesIsolation(client, organizationId, key, expectedLabe
   const response = await expectStatus(client.fetch("/app/services"), 200, `/app/services en organización ${key}`);
   const html = await response.text();
   assert(html.includes(`Multi Org ${key} ${suffix}`), `/app/services no mostró la organización activa ${key} en el encabezado.`);
-  assert(html.includes(expectedLabel), `/app/services de ${key} no mostró su propio servicio.`);
+  assert(html.includes(`<h2>${expectedLabel}</h2>`), `/app/services de ${key} no mostró su propia tarjeta de servicio.`);
   for (const unexpectedLabel of unexpectedLabels) {
-    assert(!html.includes(unexpectedLabel), `/app/services de ${key} filtró un servicio de otra organización: ${unexpectedLabel}.`);
+    assert(!html.includes(`<h2>${unexpectedLabel}</h2>`), `/app/services de ${key} filtró una tarjeta de otra organización: ${unexpectedLabel}.`);
   }
+}
+
+function cleanupSignupFixture() {
+  executeD1(`
+    DELETE FROM invitation WHERE id = '${signupInvitationId}';
+    DELETE FROM organization WHERE id = '${signupOrganizationId}';
+    DELETE FROM user WHERE id = '${signupInviterId}';
+  `);
 }
 
 function cleanup() {
@@ -139,16 +182,17 @@ function cleanup() {
     DELETE FROM session WHERE user_id IN (SELECT id FROM user WHERE email LIKE 'multi-org-owner-${suffix}@vecidya.test');
     DELETE FROM account WHERE user_id IN (SELECT id FROM user WHERE email LIKE 'multi-org-owner-${suffix}@vecidya.test');
     DELETE FROM verification WHERE identifier LIKE 'multi-org-owner-${suffix}@vecidya.test';
-    DELETE FROM user WHERE email LIKE 'multi-org-owner-${suffix}@vecidya.test';
+    DELETE FROM user WHERE email = '${signupEmail}';
   `);
+  cleanupSignupFixture();
 }
 
-const client = await createIdentity();
+const { client, userId } = await createIdentity();
 
 try {
-  // 1. User A pertenece a ambas organizaciones (owner de las dos vía creación directa).
+  // Additional organizations require an active license; seed only the synthetic membership fixture.
   const organizationA = await createOrganization(client, "A");
-  const organizationB = await createOrganization(client, "B");
+  const organizationB = createSecondOrganizationFixture(userId);
 
   const switcherHtml = await (await expectStatus(client.fetch("/app"), 200, "/app tras crear ambas organizaciones")).text();
   assert(switcherHtml.includes(`Multi Org A ${suffix}`) && switcherHtml.includes(`Multi Org B ${suffix}`), "El selector de organización no lista ambas organizaciones del usuario.");
@@ -157,10 +201,10 @@ try {
   await setActive(client, organizationA, "Seleccionar organización A");
   const appA = await (await expectStatus(client.fetch("/app"), 200, "/app en organización A antes de publicar")).text();
   assert(appA.includes(`Multi Org A ${suffix}`), "/app no reflejó la organización A recién seleccionada.");
-  assert(appA.includes("Rol:") && appA.includes("owner"), "/app no reflejó el rol de owner en la organización A.");
+  assert(appA.includes("Propietario"), "/app no reflejó el rol de propietario en la organización A.");
 
-  await publishProfile(client, "A", organizationA);
-  await publishProfile(client, "B", organizationB);
+  await saveProfileDraft(client, "A", organizationA);
+  await saveProfileDraft(client, "B", organizationB);
 
   const now = Date.now();
   executeD1(`
@@ -207,7 +251,8 @@ try {
     category: "Servicios",
     city: "Medellín",
     country: "Colombia",
-    intent: "publish",
+    draftRevision: "1",
+    intent: "save",
   }), 200, "Mutación de control sobre el perfil A");
   await assertBusinessProfileIsolation(client, organizationB, "B", `Negocio Multi B ${suffix}`, [`Negocio Multi A ${suffix}`, `mutacion-control-a-${suffix}`]);
 
@@ -220,7 +265,8 @@ try {
     category: "Servicios",
     city: "Medellín",
     country: "Colombia",
-    intent: "publish",
+    draftRevision: "1",
+    intent: "save",
   }), 200, "Mutación de control sobre el perfil B");
   await assertBusinessProfileIsolation(client, organizationA, "A", `Negocio Multi A ${suffix}`, [`Negocio Multi B ${suffix}`, `mutacion-control-b-${suffix}`]);
 
