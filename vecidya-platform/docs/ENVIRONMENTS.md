@@ -1,3 +1,7 @@
+## CONSOLIDACIÓN REPOSITORIO — PR #280 mergeado, PR #278 integrado (2026-12-07)
+
+PR #280 (`feat/app-mini-consolidation-01`) mergeado en `main@aee8dede` mediante merge commit; PR #278 reconocido como integrado. Rama remota reducida a solo `main`; ramas secundarias y worktrees de consolidación retirados; cero stashes; working tree limpio. typecheck, build y suite unitaria PASS sobre `main`; CI GitHub SUCCESS. Migración `0046` aplicada solo en D1 local; sin D1/R2 remotas, sin deploy, sin HTTP pública nueva, sin secrets reales. Commit `427f8725` permanece en worktree separado, no integrado en `main`.
+
 ## DIAG-V9-F05.1 — certificación local, no publicada (2026-11-30)
 
 La rama existente `feat/diagnostic-f05-01` integra `origin/main@fac67f90` por `cbae5cc2`; no se publicó ni se abrió PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP público fechado. F05-01/F06-01/F06-02 no generan migración de aplicación ni modifican `wrangler.jsonc`.

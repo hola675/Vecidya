@@ -1,3 +1,12 @@
+## 2026-12-07 — CONSOLIDACIÓN REPOSITORIO — PR #280 mergeado, PR #278 integrado
+
+- PR #280 (`feat/app-mini-consolidation-01`) mergeado en `main@aee8dede` mediante merge commit; PR #278 (editor MiniWeb V2 canónico `/app/miniweb`, `/vecindario/:slug`) reconocido como integrado y sus commits `392eaffe`, `146e8152`, `8243b932`, `7bfc0276` son ancestros de `main`.
+- Rama remota reducida a solo `main`; ramas secundarias y worktrees de consolidación retirados; cero stashes; working tree limpio.
+- typecheck, build y suite unitaria PASS sobre `main`; CI GitHub (main integration quality, Crystal Depth, Aprende public, Vecidya UX R2) SUCCESS; Diagnostic V9 SKIPPED.
+- Migración `0046_miniweb-v2-public-slugs.sql` aplicada solo en D1 local; sin D1/R2 remotas, sin deploy, sin HTTP pública nueva, sin secrets reales.
+- Commit `427f8725` (`fix/product-evolution-001b-invitation-fixture`) permanece en worktree separado, no integrado en `main`.
+- 3 imágenes candidatas S3 en `vecidya-crystal-depth/docs/ROADMAP-SUSTITUCION-ASSETS.md` preservadas, sin publicar.
+
 ## 2026-12-01 — Estándar documental de contratación inicial V1.0.0
 
 - Consolidación en el catálogo comercial del paquete de cotización, anexo y proforma con identidad Vecidya/Crystal Depth.
