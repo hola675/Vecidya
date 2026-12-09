@@ -3,20 +3,6 @@ name: Aprende public QA
 on:
   pull_request:
     branches: [main]
-    paths:
-      - ".github/workflows/aprende-public-qa.yml"
-      - "vecidya-platform/tests/e2e/aprende-public-qa-check.mjs"
-      - "vecidya-platform/tests/e2e/run-local-e2e.mjs"
-      - "vecidya-platform/tests/e2e/test-safety.mjs"
-      - "vecidya-platform/app/content/learn*.ts"
-      - "vecidya-platform/app/routes/knowledge.tsx"
-      - "vecidya-platform/app/routes/learn-article.tsx"
-      - "vecidya-platform/app/routes/sitemap.ts"
-      - "vecidya-platform/app/routes/robots.ts"
-      - "vecidya-platform/app/styles/**"
-      - "vecidya-platform/app/app.css"
-      - "vecidya-platform/package.json"
-      - "vecidya-platform/pnpm-lock.yaml"
   workflow_dispatch:
 
 permissions:
@@ -27,21 +13,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Detect Aprende public changes
+    runs-on: ubuntu-latest
+    outputs:
+      applies: ${{ steps.changed.outputs.learnPublic }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: vecidya-platform/.node-version
+      - name: Detect changed scope
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node vecidya-platform/scripts/detect-app-changes.mjs --force
+          else
+            node vecidya-platform/scripts/detect-app-changes.mjs "$BASE_SHA" "$HEAD_SHA"
+          fi
+
   browser:
     name: Playwright desktop/mobile + publication guard
+    needs: scope
+    if: needs.scope.outputs.applies == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
       run:
         working-directory: vecidya-platform
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
           version: 11.21.0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "22"
+          node-version-file: vecidya-platform/.node-version
           cache: pnpm
           cache-dependency-path: vecidya-platform/pnpm-lock.yaml
       - name: Install dependencies
@@ -61,10 +73,7 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           ready=0
           for attempt in $(seq 1 120); do
-            if curl --silent --show-error --fail "$BASE_URL/aprende" >/dev/null 2>&1; then
-              ready=1
-              break
-            fi
+            if curl --silent --show-error --fail "$BASE_URL/aprende" >/dev/null 2>&1; then ready=1; break; fi
             if ! kill -0 "$SERVER_PID" 2>/dev/null; then
               echo "Development server terminated before readiness."
               tail -n 100 test-results/aprende-public-qa/server.log
@@ -80,9 +89,26 @@ jobs:
           node --experimental-strip-types --import ./tests/unit/register-ts.mjs tests/e2e/aprende-public-qa-check.mjs
       - name: Upload screenshots, report and local server log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: aprende-public-qa-evidence
           path: vecidya-platform/test-results/aprende-public-qa/
           if-no-files-found: warn
           retention-days: 14
+
+  gate:
+    name: Aprende public QA gate
+    if: always()
+    needs: [scope, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish stable required-check result
+        env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          APPLIES: ${{ needs.scope.outputs.applies }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: |
+          if [ "$SCOPE_RESULT" != "success" ]; then exit 1; fi
+          if [ "$APPLIES" = "true" ] && [ "$BROWSER_RESULT" != "success" ]; then exit 1; fi
+          if [ "$APPLIES" != "true" ] && [ "$BROWSER_RESULT" != "skipped" ]; then exit 1; fi
+          echo "Stable Aprende public QA gate passed; applies=$APPLIES."

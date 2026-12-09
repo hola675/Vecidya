@@ -1,0 +1,269 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const repositoryRoot = resolve(packageRoot, "..");
+const libraryRoot = resolve(repositoryRoot, "vecidya-crystal-depth");
+const outputRoot = resolve(packageRoot, ".build", "desig");
+const distRoot = join(outputRoot, "dist");
+const outputMarker = join(outputRoot, ".vecidya-desig-generated");
+const approvalFile = join(packageRoot, "scripts", "desig-publication-approval.json");
+const maxAssetsPerWorker = 20_000;
+const maxAssetBytes = 25 * 1024 * 1024;
+const targetArgs = process.argv.slice(2);
+if (targetArgs.length > 1 || (targetArgs.length === 1 && !["production", "preview"].includes(targetArgs[0]))) {
+  throw new Error("Uso: node scripts/build-desig.mjs [preview|production]");
+}
+const target = targetArgs[0] ?? "preview";
+
+const stylesheets = [
+  "styles/crystal-depth.css",
+  "styles/themes.css",
+  "styles/r1-guidance.css",
+  "styles/motion-system.css",
+  "styles/scene-composer.css",
+  "styles/vico-workbench.css",
+  "styles/miniweb-customizer.css",
+  "styles/interaction-flows.css",
+  "styles/platform-bridge.css",
+];
+const scripts = [
+  "assets/motion-system.js",
+  "assets/scene-composer.js",
+  "assets/vico-workbench.js",
+  "assets/miniweb-customizer.js",
+  "assets/interaction-flows.js",
+  "assets/agent-brief.js",
+  "assets/platform-bridge.js",
+];
+
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const isWithin = (base, candidate) => candidate === base || candidate.startsWith(`${base}${sep}`);
+
+function safeSourcePath(value) {
+  const normalized = value.replaceAll("\\", "/");
+  if (normalized.startsWith("/") || normalized.split("/").some((part) => part === ".." || part === ".")) {
+    throw new Error(`Ruta no permitida en el catalogo: ${value}`);
+  }
+  return normalized;
+}
+
+function resolveLibrarySource(value) {
+  const safePath = safeSourcePath(value);
+  let current = libraryRoot;
+  if (lstatSync(current).isSymbolicLink()) throw new Error("La raíz Crystal no puede ser un symlink.");
+  for (const part of safePath.split("/")) {
+    current = join(current, part);
+    if (lstatSync(current).isSymbolicLink()) throw new Error(`Symlink no permitido en la allowlist: ${safePath}`);
+  }
+  const rootRealPath = realpathSync(libraryRoot);
+  const sourceRealPath = realpathSync(current);
+  if (!isWithin(rootRealPath, sourceRealPath)) throw new Error(`El recurso sale de la raíz de la biblioteca: ${safePath}`);
+  return sourceRealPath;
+}
+
+function readLibraryFile(path, encoding = "utf8") {
+  return readFileSync(resolveLibrarySource(path), encoding);
+}
+
+function safeSourceExists(path) {
+  try {
+    return statSync(resolveLibrarySource(path)).isFile();
+  } catch (error) {
+    if (error.code === "ENOENT") return false;
+    throw error;
+  }
+}
+
+function copyLibraryFile(sourceRelative, destinationRelative = sourceRelative) {
+  const safeSource = safeSourcePath(sourceRelative);
+  const safeDestination = safeSourcePath(destinationRelative);
+  const source = resolveLibrarySource(safeSource);
+  const destination = resolve(distRoot, safeDestination);
+  if (!isWithin(libraryRoot, source) || !isWithin(distRoot, destination)) {
+    throw new Error(`Ruta fuera del empaquetado permitido: ${sourceRelative}`);
+  }
+  if (!existsSync(source) || !statSync(source).isFile()) {
+    throw new Error(`Recurso requerido ausente: ${sourceRelative}`);
+  }
+  mkdirSync(dirname(destination), { recursive: true });
+  copyFileSync(source, destination);
+}
+
+function resolveCssAssets(cssText) {
+  const found = new Set();
+  for (const match of cssText.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)) {
+    const value = match[2].trim();
+    if (value.startsWith("../assets/")) found.add(`assets/${value.slice("../assets/".length)}`);
+    else if (value.startsWith("assets/")) found.add(value);
+  }
+  return [...found];
+}
+
+function parseCatalog(source) {
+  const match = source.trim().match(/^window\.vecidyaCrystalCatalog\s*=\s*([\s\S]+);$/);
+  if (!match) throw new Error("No se pudo interpretar library-catalog.js como catalogo JSON estatico.");
+  const catalog = JSON.parse(match[1]);
+  if (!Array.isArray(catalog)) throw new Error("El catalogo de Crystal debe ser un arreglo.");
+  return catalog;
+}
+
+function cleanGeneratedOutput() {
+  if (existsSync(outputRoot)) {
+    if (lstatSync(outputRoot).isSymbolicLink()) throw new Error(`Se conserva ${outputRoot}: el directorio es un symlink.`);
+    if (!existsSync(outputMarker) || lstatSync(outputMarker).isSymbolicLink()
+      || readFileSync(outputMarker, "utf8") !== "Generated by vecidya-platform/scripts/build-desig.mjs\n") {
+      throw new Error(`Se conserva ${outputRoot}: no contiene el marcador de propiedad de este build.`);
+    }
+    rmSync(outputRoot, { recursive: true, force: true });
+  }
+  mkdirSync(distRoot, { recursive: true });
+  writeFileSync(outputMarker, "Generated by vecidya-platform/scripts/build-desig.mjs\n", "utf8");
+}
+
+function collectFiles() {
+  const files = [];
+  const visit = (directory) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const absolute = join(directory, entry.name);
+      if (entry.isDirectory()) visit(absolute);
+      else if (entry.isFile()) {
+        const path = relative(distRoot, absolute).split(sep).join("/");
+        const bytes = readFileSync(absolute);
+        files.push({ path, sizeBytes: bytes.byteLength, sha256: sha256(bytes) });
+      }
+    }
+  };
+  visit(distRoot);
+  return files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+}
+
+function main() {
+  if (!existsSync(libraryRoot)) throw new Error(`No existe la fuente Crystal: ${libraryRoot}`);
+  cleanGeneratedOutput();
+
+  const indexHtml = readLibraryFile("index.html");
+  const sourceHtml = readLibraryFile("biblioteca.html");
+  const sourceCatalog = readLibraryFile("assets/library-catalog.js");
+  const sourceRegistryText = readLibraryFile("assets/pattern-registry.json");
+  const sourceRegistry = JSON.parse(sourceRegistryText);
+  const sourceAssetClassification = readLibraryFile("docs/CLASIFICACION-ASSETS.md");
+  const catalog = parseCatalog(sourceCatalog);
+  const publishableCatalog = catalog.filter((entry) => {
+    if (!entry.source?.startsWith("assets/library-assets/selected/")) return false;
+    if (!entry.preview?.startsWith("assets/catalog-previews/")) return false;
+    if (entry.originalSource && !entry.originalSource.startsWith("assets/library-assets/selected/")) return false;
+    return safeSourceExists(entry.source) && safeSourceExists(entry.preview);
+  });
+  if (publishableCatalog.length === 0) throw new Error("No hay assets `selected` con preview permitido para el catalogo local.");
+
+  const removeInternalDocLinks = (html) => html.replace(/<a\b(?=[^>]*\bhref=["']docs\/[^"']+["'])[^>]*>([\s\S]*?)<\/a>/gi, "$1");
+  const publicIndexHtml = removeInternalDocLinks(indexHtml);
+  let publicPreviewHtml = removeInternalDocLinks(sourceHtml);
+  const countToken = "140 <small>activos</small>";
+  if (!publicPreviewHtml.includes(countToken)) throw new Error("El contador de activos de biblioteca cambió; ajustar la transformación explícitamente.");
+  publicPreviewHtml = publicPreviewHtml.replace(countToken, `${publishableCatalog.length} <small>activos</small>`);
+  if (/href=["']docs\//i.test(publicIndexHtml) || /href=["']docs\//i.test(publicPreviewHtml)) throw new Error("La página empaquetada conserva un enlace a documentación interna.");
+
+  writeFileSync(join(distRoot, "index.html"), publicIndexHtml, "utf8");
+  copyLibraryFile("biblioteca.html", "biblioteca.html");
+  writeFileSync(join(distRoot, "biblioteca.html"), publicPreviewHtml, "utf8");
+  for (const path of stylesheets) copyLibraryFile(path);
+  for (const path of scripts) copyLibraryFile(path);
+
+  const directAssets = new Set();
+  for (const html of [publicIndexHtml, publicPreviewHtml]) {
+    for (const match of html.matchAll(/\b(?:src|href)=["'](assets\/[^"'?#]+)["']/g)) directAssets.add(match[1]);
+  }
+  for (const stylesheet of stylesheets) {
+    const css = readLibraryFile(stylesheet);
+    for (const asset of resolveCssAssets(css)) directAssets.add(asset);
+  }
+  directAssets.add("assets/pattern-registry.json");
+  for (const asset of directAssets) {
+    if (asset === "assets/library-catalog.js") continue;
+    if (scripts.includes(asset)) continue;
+    if (asset.startsWith("assets/library-assets/selected/") || asset === "assets/crystal-depth-hero.webp" || asset === "assets/crystal-depth-hero-light.webp" || asset === "assets/pattern-registry.json") {
+      copyLibraryFile(asset);
+      continue;
+    }
+    throw new Error(`La pagina requiere un asset fuera del allowlist de publicacion: ${asset}`);
+  }
+
+  for (const entry of publishableCatalog) {
+    copyLibraryFile(entry.source);
+    copyLibraryFile(entry.preview);
+    if (entry.originalSource) copyLibraryFile(entry.originalSource);
+  }
+  writeFileSync(
+    join(distRoot, "assets", "library-catalog.js"),
+    `window.vecidyaCrystalCatalog = ${JSON.stringify(publishableCatalog, null, 2)};\n`,
+    "utf8",
+  );
+
+  writeFileSync(join(distRoot, "404.html"), `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página no encontrada · Vecidya</title><main><h1>Página no encontrada</h1><p>La dirección solicitada no está disponible.</p><a href="/">Volver a la biblioteca</a></main></html>\n`, "utf8");
+
+  const files = collectFiles();
+  if (files.length + 1 > maxAssetsPerWorker) throw new Error(`El paquete excede el límite conservador de ${maxAssetsPerWorker} assets por Worker.`);
+  const oversized = files.find((file) => file.sizeBytes > maxAssetBytes);
+  if (oversized) throw new Error(`Asset supera 25 MiB: ${oversized.path}`);
+  const contentSha256 = sha256(JSON.stringify(files));
+  const approval = JSON.parse(readFileSync(approvalFile, "utf8"));
+  const gitStatus = execFileSync("git", ["status", "--porcelain", "--untracked-files=all"], { cwd: repositoryRoot, encoding: "utf8" }).trim();
+  const workingTreeClean = gitStatus.length === 0;
+  const publicationBlockers = [];
+  if (sourceRegistry.decisions?.libraryRole === "internal-review-laboratory") {
+    publicationBlockers.push("El pattern registry se declara internal-review-laboratory.");
+  }
+  if (/laboratorio interno|candidato R1/i.test(sourceHtml)) {
+    publicationBlockers.push("El HTML público propuesto todavía se identifica como laboratorio/candidato R1.");
+  }
+  if (/pendiente-inspeccion-visual-individual/i.test(sourceAssetClassification)) {
+    publicationBlockers.push("La clasificación de assets mantiene inspección visual individual pendiente.");
+  }
+  if (/vecidya-platform\/docs\/|vecidya-crystal-depth\/docs\//i.test(sourceRegistryText)) {
+    publicationBlockers.push("El registry contiene referencias a documentación interna no incluida en dist.");
+  }
+  const approvalMatches = target === "production"
+    && publicationBlockers.length === 0
+    && approval.status === "approved"
+    && approval.contentSha256 === contentSha256
+    && typeof approval.approvedBy === "string"
+    && approval.approvedBy.trim().length > 0
+    && Number.isFinite(Date.parse(approval.approvedAt))
+    && approval.publicContentApproved === true
+    && approval.visualAssetsApproved === true
+    && workingTreeClean;
+  const blockers = approvalMatches ? [] : [...publicationBlockers];
+  if (approval.status !== "approved" || approval.contentSha256 !== contentSha256
+    || approval.publicContentApproved !== true || approval.visualAssetsApproved !== true) {
+    blockers.push("Falta aprobación editorial/visual con digest exacto en scripts/desig-publication-approval.json.");
+  }
+  if (target !== "production") blockers.push("El artefacto preview nunca es elegible para despliegue.");
+  if (!workingTreeClean) blockers.push("El candidato se construyó desde un árbol Git con cambios pendientes.");
+  const sourceSha = execFileSync("git", ["rev-parse", "--verify", "HEAD"], { cwd: repositoryRoot, encoding: "utf8" }).trim();
+  if (!/^[a-f0-9]{40,64}$/i.test(sourceSha)) throw new Error("Git no devolvió un SHA de release válido.");
+
+  const manifest = {
+    schemaVersion: 1,
+    application: "vecidya-desig",
+    target,
+    sourceSha,
+    workingTreeClean,
+    publishable: approvalMatches,
+    publicationStatus: approvalMatches ? "APPROVED" : "PREPARED_NOT_PUBLISHABLE",
+    publicationContentSha256: contentSha256,
+    artifactSha256: contentSha256,
+    totalBytes: files.reduce((sum, file) => sum + file.sizeBytes, 0),
+    fileCount: files.length,
+    files,
+    blockers,
+  };
+  writeFileSync(join(distRoot, "__release.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  console.log(`DESIG_BUILD_OK target=${target} files=${manifest.fileCount} bytes=${manifest.totalBytes} sha=${sourceSha} publishable=${manifest.publishable}`);
+}
+
+main();

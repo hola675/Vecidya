@@ -3,13 +3,6 @@ name: Vecidya UX R2 public browser QA
 on:
   pull_request:
     branches: [main]
-    paths:
-      - ".github/workflows/ux-crystal-r2.yml"
-      - "vecidya-platform/tests/e2e/public-navigation-a11y-check.mjs"
-      - "vecidya-platform/app/styles/**"
-      - "vecidya-platform/app/routes/home.tsx"
-      - "vecidya-platform/app/routes/directory.tsx"
-      - "vecidya-platform/app/routes/services.tsx"
   workflow_dispatch:
 
 permissions:
@@ -20,28 +13,54 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Detect public UX changes
+    runs-on: ubuntu-latest
+    outputs:
+      applies: ${{ steps.changed.outputs.uxR2 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: vecidya-platform/.node-version
+      - name: Detect changed scope
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node vecidya-platform/scripts/detect-app-changes.mjs --force
+          else
+            node vecidya-platform/scripts/detect-app-changes.mjs "$BASE_SHA" "$HEAD_SHA"
+          fi
+
   browser:
-    name: Navegación pública, responsive y reduced-motion R2
+    name: Public navigation, responsive and reduced-motion R2
+    needs: scope
+    if: needs.scope.outputs.applies == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
       run:
         working-directory: vecidya-platform
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
           version: 11.21.0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "22"
+          node-version-file: vecidya-platform/.node-version
           cache: pnpm
           cache-dependency-path: vecidya-platform/pnpm-lock.yaml
-      - name: Instalar dependencias sin modificar lockfile
+      - name: Install frozen dependencies
         run: pnpm install --frozen-lockfile
-      - name: Instalar Chromium y librerías de runtime
+      - name: Install Chromium and runtime libraries
         run: pnpm exec playwright install --with-deps chromium
-      - name: Probar solo contra Worker local-demo aislado
+      - name: Run only against isolated local-demo Worker
         env:
           BASE_URL: http://127.0.0.1:4173
           EMAIL_PROVIDER: fake
@@ -53,10 +72,7 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           ready=0
           for attempt in $(seq 1 150); do
-            if curl --silent --show-error --fail "$BASE_URL/" >/dev/null 2>&1; then
-              ready=1
-              break
-            fi
+            if curl --silent --show-error --fail "$BASE_URL/" >/dev/null 2>&1; then ready=1; break; fi
             if ! kill -0 "$SERVER_PID" 2>/dev/null; then
               echo "El Worker local-demo salió antes de inicializarse"
               tail -n 80 test-results/ux-crystal-r2/server.log
@@ -70,11 +86,28 @@ jobs:
             exit 1
           fi
           node tests/e2e/public-navigation-a11y-check.mjs
-      - name: Conservar capturas y log local por siete días
+      - name: Preserve captures and local server log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: vecidya-r2-evidencia-publica
+          name: vecidya-r2-public-evidence
           path: vecidya-platform/test-results/ux-crystal-r2/
           retention-days: 7
           if-no-files-found: warn
+
+  gate:
+    name: Vecidya UX R2 gate
+    if: always()
+    needs: [scope, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish stable required-check result
+        env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          APPLIES: ${{ needs.scope.outputs.applies }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: |
+          if [ "$SCOPE_RESULT" != "success" ]; then exit 1; fi
+          if [ "$APPLIES" = "true" ] && [ "$BROWSER_RESULT" != "success" ]; then exit 1; fi
+          if [ "$APPLIES" != "true" ] && [ "$BROWSER_RESULT" != "skipped" ]; then exit 1; fi
+          echo "Stable UX R2 gate passed; applies=$APPLIES."
