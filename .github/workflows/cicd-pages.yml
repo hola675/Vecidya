@@ -22,6 +22,9 @@ jobs:
     name: Crystal Depth contract QA
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: vecidya-platform
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -35,23 +38,19 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
-        working-directory: vecidya-platform
         run: pnpm install --frozen-lockfile
       - name: Crystal R1 contract
         run: node --test ../vecidya-crystal-depth/tests/r1-contract.test.mjs
       - name: Crystal R2 real browser
         run: node ../vecidya-crystal-depth/tests/r2-browser-qa.mjs
       - name: Build allowlisted preview and verify manifest
-        working-directory: vecidya-platform
         run: |
           pnpm run build:desig
           pnpm run verify:desig
       - name: Wrangler dry-run, no publication
-        working-directory: vecidya-platform
         run: pnpm exec wrangler deploy --config wrangler.desig.jsonc --dry-run
       - name: Start local assets Worker
         shell: bash
-        working-directory: vecidya-platform
         run: |
           pnpm exec wrangler dev --config wrangler.desig.jsonc --local --ip 127.0.0.1 --port 8791 > "$RUNNER_TEMP/desig-worker.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/desig-worker.pid"
@@ -64,12 +63,10 @@ jobs:
       - name: Chromium QA against packaged Worker
         env:
           DESIG_BASE_URL: http://127.0.0.1:8791
-        working-directory: vecidya-platform
         run: pnpm run test:e2e:desig-worker
       - name: Stop local Worker
         if: always()
         shell: bash
-        working-directory: vecidya-platform
         run: |
           if [ -f "$RUNNER_TEMP/desig-worker.pid" ]; then kill "$(cat "$RUNNER_TEMP/desig-worker.pid")" 2>/dev/null || true; fi
       - name: Preserve visual QA captures
