@@ -1,13 +1,6 @@
 name: Worker CI/CD
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'vecidya-platform/**'
-      - '.github/workflows/cicd-worker.yml'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
   pull_request:
     branches: [main]
     paths:
@@ -105,82 +98,3 @@ jobs:
         run: pnpm test:unit
       - name: CI/CD release gate contracts
         run: pnpm test:release-gates
-
-  diagnostic-v9-focused:
-    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'feat/diagnostic-v9-') }}
-    name: Diagnostic V9 W5/F04 scoring + correlation
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    defaults:
-      run:
-        working-directory: vecidya-platform
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
-        with:
-          version: 11.21.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version-file: vecidya-platform/.node-version
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: W5/F04 scoring, correlation and historical replay contracts
-        run: >
-          node --experimental-strip-types --import ./tests/unit/register-ts.mjs --test
-          tests/unit/diagnostic/qa03b-v9-f04-scoring-correlation.test.ts
-          tests/unit/diagnostic/qa03b-v9-autonomy-boundary.test.ts
-          tests/unit/diagnostic/qa03b-worker-replay-v9.test.ts
-          tests/unit/diagnostic/qa03b-v9-event-ingestion-sqlite.test.ts
-          tests/unit/diagnostic/qa03b-v9-run-state-sqlite.test.ts
-          tests/unit/diagnostic/qa03b-v9-public-availability.test.ts
-
-  # Deploy job - controlled by auto-deploy gate env var
-  deploy-staging:
-    name: Deploy platform staging
-    needs: [typecheck-build]
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && env.VECIDYA_STAGING_AUTO_DEPLOY_ENABLED == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: vecidya-platform
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
-        with:
-          version: 11.21.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version-file: vecidya-platform/.node-version
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Deploy staging (gated)
-        run: node scripts/deploy-platform.mjs --target staging
-
-  deploy-production:
-    name: Deploy platform production
-    needs: [typecheck-build]
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && env.VECIDYA_PRODUCTION_AUTO_DEPLOY_ENABLED == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: vecidya-platform
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
-        with:
-          version: 11.21.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version-file: vecidya-platform/.node-version
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Deploy production (gated)
-        run: node scripts/deploy-platform.mjs --target production
