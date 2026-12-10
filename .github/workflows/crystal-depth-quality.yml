@@ -3,6 +3,8 @@ name: Crystal Depth contract QA
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'vecidya-crystal-depth/**'
   workflow_dispatch:
 
 permissions:
@@ -58,7 +60,7 @@ jobs:
         with:
           node-version-file: vecidya-platform/.node-version
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: vecidya-platform/pnpm-lock.yaml
       - name: Install frozen dependencies
         run: pnpm install --frozen-lockfile
       - name: Crystal R1 contract

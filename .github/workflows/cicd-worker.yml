@@ -34,7 +34,7 @@ jobs:
         with:
           node-version-file: vecidya-platform/.node-version
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: vecidya-platform/pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Apply migrations to isolated synthetic D1 only
