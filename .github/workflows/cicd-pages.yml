@@ -36,7 +36,7 @@ jobs:
         with:
           node-version-file: vecidya-platform/.node-version
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: vecidya-platform/pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Crystal R1 contract
@@ -94,7 +94,7 @@ jobs:
         with:
           node-version-file: vecidya-platform/.node-version
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: vecidya-platform/pnpm-lock.yaml
       - name: Install dependencies
         working-directory: vecidya-platform
         run: pnpm install --frozen-lockfile
@@ -125,7 +125,7 @@ jobs:
         with:
           node-version-file: vecidya-platform/.node-version
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: vecidya-platform/pnpm-lock.yaml
       - name: Install dependencies
         working-directory: vecidya-platform
         run: pnpm install --frozen-lockfile
