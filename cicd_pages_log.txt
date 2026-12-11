@@ -1,0 +1,729 @@
+Crystal Depth contract QA	Set up job	﻿2026-12-10T00:41:35.3488158Z Current runner version: '2.338.2'
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3510434Z ##[group]Runner Image Provisioner
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3511156Z Hosted Compute Agent
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3511728Z Version: 20261111.635
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3512254Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3512869Z Build Date: 2026-11-11T01:49:01Z
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3513503Z Worker ID: {4d98d924-2486-4cfc-994f-4b879a322a33}
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3514079Z Region: westus2
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3514565Z Cloud: Azure
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3515069Z ##[endgroup]
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3516321Z ##[group]Operating System
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3516933Z Ubuntu
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3517366Z 26.04.1
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3517817Z LTS
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3518254Z ##[endgroup]
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3518705Z ##[group]Runner Image
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3519260Z Image: ubuntu-26.04
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3519727Z Version: 20261129.15.1
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3520635Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3522009Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3522847Z ##[endgroup]
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3523751Z ##[group]GITHUB_TOKEN Permissions
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3525283Z Contents: read
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3526081Z Metadata: read
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3526640Z ##[endgroup]
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3528398Z Secret source: Actions
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3529132Z Cache mode: write
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3529800Z Prepare workflow directory
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3845555Z Prepare all required actions
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.3904808Z Getting action download info
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.8195936Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:35.9067699Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:36.1532382Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:36.2894952Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Crystal Depth contract QA	Set up job	2026-12-10T00:41:36.5717296Z Complete job name: Crystal Depth contract QA
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:41:36.6532827Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6534197Z with:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6534737Z   fetch-depth: 0
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6535303Z   repository: hola675/Vecidya
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6542891Z   token: ***
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6543636Z   ssh-strict: true
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6544232Z   ssh-user: git
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6544818Z   persist-credentials: true
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6545536Z   clean: true
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6546138Z   sparse-checkout-cone-mode: true
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6546882Z   fetch-tags: false
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6547524Z   show-progress: true
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6548137Z   lfs: false
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6548659Z   submodules: false
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6549266Z   set-safe-directory: true
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:36.6550219Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0000544Z Syncing repository: hola675/Vecidya
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0003686Z ##[group]Getting Git version info
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0005284Z Working directory is '/home/runner/work/Vecidya/Vecidya'
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0008159Z [command]/usr/bin/git version
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0009486Z git version 2.56.1
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0013411Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0020723Z Temporarily overriding HOME='/home/runner/work/_temp/9722547e-5cd2-44f9-aa43-4350bdb9f50a' before making global git config changes
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0024421Z Adding repository directory to the temporary git global config as a safe directory
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0027964Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0075631Z Deleting the contents of '/home/runner/work/Vecidya/Vecidya'
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0078898Z ##[group]Initializing the repository
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0082227Z [command]/usr/bin/git init /home/runner/work/Vecidya/Vecidya
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0156109Z hint: Using 'master' as the name for the initial branch. This default branch name
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0158410Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0160447Z hint: to use in all of your new repositories, which will suppress this warning,
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0162231Z hint: call:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0163467Z hint:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0164813Z hint: 	git config --global init.defaultBranch <name>
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0166798Z hint:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0168250Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0170284Z hint: 'development'. The just-created branch can be renamed via this command:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0247357Z hint:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0249176Z hint: 	git branch -m <name>
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0250890Z hint:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0252392Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0255147Z Initialized empty Git repository in /home/runner/work/Vecidya/Vecidya/.git/
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0258935Z [command]/usr/bin/git remote add origin https://github.com/hola675/Vecidya
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0558915Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0561098Z ##[group]Disabling automatic garbage collection
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0563289Z [command]/usr/bin/git config --local gc.auto 0
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0592013Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0594224Z ##[group]Setting up auth
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0598376Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.0631429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.4187202Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.4221796Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.4481116Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.4517604Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.4519041Z ##[group]Fetching the repository
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:37.4526771Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +9b5ef36abccde710ca378c5bcb2cfe085be763e7:refs/remotes/pull/281/merge
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7207393Z From https://github.com/hola675/Vecidya
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7208060Z  * [new branch]        docs/consolidacion-01                    -> origin/docs/consolidacion-01
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7208571Z  * [new branch]        feat/app-mini-cicd-01                    -> origin/feat/app-mini-cicd-01
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7209059Z  * [new branch]        main                                     -> origin/main
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7209418Z  * [new tag]           v0.4.1                                   -> v0.4.1
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7209830Z  * [new ref]           9b5ef36abccde710ca378c5bcb2cfe085be763e7 -> pull/281/merge
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7213192Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7213809Z ##[group]Determining the checkout info
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7214419Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7219768Z [command]/usr/bin/git sparse-checkout disable
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7267577Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7294921Z ##[group]Checking out the ref
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.7298691Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/281/merge
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9729580Z Note: switching to 'refs/remotes/pull/281/merge'.
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9730092Z 
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9730378Z You are in 'detached HEAD' state. You can look around, make experimental
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9731287Z changes and commit them, and you can discard any commits you make in this
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9731872Z state without impacting any branches by switching back to a branch.
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9732236Z 
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9732494Z If you want to create a new branch to retain commits you create, you may
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9733111Z do so (now or later) by using -c with the switch command. Example:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9733453Z 
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9733594Z   git switch -c <new-branch-name>
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9733847Z 
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9734015Z Or undo this operation with:
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9734234Z 
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9734348Z   git switch -
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9734522Z 
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9734824Z Turn off this advice by setting config variable advice.detachedHead to false
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9735468Z 
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:41.9735963Z HEAD is now at 9b5ef36a Merge b5568babab90c6340e27d540a10829a192b5c5da into aee8deded809886fd55be77f332798a723d12b7e
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:42.1205252Z ##[endgroup]
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:42.1209659Z [command]/usr/bin/git log -1 --format=%H
+Crystal Depth contract QA	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:41:42.1235102Z 9b5ef36abccde710ca378c5bcb2cfe085be763e7
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-10T00:41:42.1441169Z ##[group]Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1441508Z with:
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1441683Z   version: 11.21.0
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1441876Z   dest: ~/setup-pnpm
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1442059Z   run_install: null
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1442248Z   package_json_file: package.json
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1442463Z   standalone: false
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1442641Z ##[endgroup]
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.1944402Z ##[group]Running self-installer...
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.8423876Z (node:2188) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.8425216Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.9591402Z Progress: resolved 1, reused 0, downloaded 0, added 0
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.9658058Z Packages: +1
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:42.9658777Z +
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.4757538Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.6166880Z 
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.6167417Z dependencies:
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.6167769Z + pnpm 11.21.0 (12.28.0 is available)
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.6168019Z 
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.6186996Z Done in 1.2s
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.6415768Z ##[endgroup]
+Crystal Depth contract QA	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:41:43.6416123Z Installation Completed!
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-10T00:41:43.6566462Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6566792Z with:
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6567005Z   node-version-file: vecidya-platform/.node-version
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6567257Z   cache: pnpm
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6567492Z   cache-dependency-path: vecidya-platform/pnpm-lock.yaml
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6567767Z   always-auth: false
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6567950Z   check-latest: false
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6570084Z   token: ***
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6570262Z env:
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6570490Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.6570752Z ##[endgroup]
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.7773326Z Node version file is not JSON file
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.7774245Z Resolved vecidya-platform/.node-version as 22.22.0
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.8246504Z Attempting to download 22.22.0...
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.8335813Z (node:2202) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:43.8336720Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:44.5243568Z Acquiring 22.22.0 - x64 from https://github.com/actions/node-versions/releases/download/22.22.0-20981702931/node-22.22.0-linux-x64.tar.gz
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:44.9370922Z Extracting ...
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:44.9475815Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/69dd0f24-5ec9-4966-9c54-6e74bf61b9fe -f /home/runner/work/_temp/d057a941-0c1e-4201-81e0-40c32b61b992
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:45.5963323Z Adding to the cache ...
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:48.7053941Z ##[group]Environment details
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:48.9014584Z node: v22.22.0
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:48.9014958Z npm: 10.9.4
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:48.9017306Z yarn: 1.22.22
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:48.9017922Z ##[endgroup]
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:48.9031342Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:49.3610325Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:49.6140132Z Cache hit for: node-cache-Linux-x64-pnpm-b79ebbdc43d6d38352b5f83911e4934c50a5eb002e5997f9a866d8a6bfe3b4c7
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:49.6216367Z (node:2202) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:50.9069686Z Received 12582912 of 123841818 (10.2%), 12.0 MBs/sec
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:51.7270721Z Received 123841818 of 123841818 (100.0%), 64.9 MBs/sec
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:51.7271170Z Cache Size: ~118 MB (123841818 B)
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:51.7372481Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3a67835b-6db0-4630-b9f8-e6b859eb4662/cache.tzst -P -C /home/runner/work/Vecidya/Vecidya --use-compress-program unzstd
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:52.5543506Z Cache restored successfully
+Crystal Depth contract QA	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:41:52.5596450Z Cache restored from key: node-cache-Linux-x64-pnpm-b79ebbdc43d6d38352b5f83911e4934c50a5eb002e5997f9a866d8a6bfe3b4c7
+Crystal Depth contract QA	Install dependencies	﻿2026-12-10T00:41:52.5789008Z ##[group]Run pnpm install --frozen-lockfile
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:52.5789390Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:52.5823321Z shell: /usr/bin/bash -e {0}
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:52.5823579Z env:
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:52.5823812Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:52.5824087Z ##[endgroup]
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.0122066Z ? Verifying lockfile against supply-chain policies (406 entries)...
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.0708510Z Lockfile is up to date, resolution step is skipped
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.1476852Z Progress: resolved 1, reused 0, downloaded 0, added 0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.1926623Z Packages: +262
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.1956235Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.6307477Z Packages are hard linked from the content-addressable store to the virtual store.
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.6327058Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:53.6347202Z   Virtual store is at:             node_modules/.pnpm
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:54.1500764Z Progress: resolved 262, reused 262, downloaded 0, added 195
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:54.2764059Z Progress: resolved 262, reused 262, downloaded 0, added 262, done
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:58.5994689Z ✓ Lockfile passes supply-chain policies (406 entries in 5.5s)
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0907678Z 
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0908428Z dependencies:
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0928645Z + @react-router/node 8.5.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0929421Z + @react-router/serve 8.5.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0929844Z + better-auth 1.7.14
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0930172Z + drizzle-orm 0.45.4
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0930468Z + isbot 5.2.2
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0930737Z + react 19.3.1
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0931027Z + react-dom 19.3.1
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0931328Z + react-router 8.5.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0931514Z 
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0931648Z devDependencies:
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0932012Z + @cloudflare/vite-plugin 1.65.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0932387Z + @fontsource/arimo 5.3.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0932737Z + @react-router/dev 8.5.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0933103Z + @tailwindcss/vite 4.3.3
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0933416Z + @types/node 26.6.5
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0933805Z + @types/react 19.3.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0934144Z + @types/react-dom 19.3.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0934479Z + drizzle-kit 0.31.11
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0934786Z + esbuild 0.28.2
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0935051Z + pdfkit 0.20.2
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0935514Z + playwright 1.63.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0935825Z + tailwindcss 4.3.3
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0936459Z + typescript 7.0.2
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0936795Z + vite 8.3.5
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0937065Z + wrangler 4.152.0
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.0937225Z 
+Crystal Depth contract QA	Install dependencies	2026-12-10T00:41:59.2017771Z Done in 6.5s using pnpm v11.21.0
+Crystal Depth contract QA	Crystal R1 contract	﻿2026-12-10T00:41:59.3354250Z ##[group]Run node --test ../vecidya-crystal-depth/tests/r1-contract.test.mjs
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.3355005Z ^[[36;1mnode --test ../vecidya-crystal-depth/tests/r1-contract.test.mjs^[[0m
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.3385600Z shell: /usr/bin/bash -e {0}
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.3385824Z env:
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.3386049Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.3386326Z ##[endgroup]
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.3743266Z TAP version 13
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4220921Z # Subtest: tema oscuro inicial y alternancia accesible reversible
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4228106Z ok 1 - tema oscuro inicial y alternancia accesible reversible
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4245786Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4256153Z   duration_ms: 2.085888
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4256797Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4257145Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4257681Z # Subtest: enrutador de agentes: ocho intenciones, tres campos consistentes
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4258442Z ok 2 - enrutador de agentes: ocho intenciones, tres campos consistentes
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4258996Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4259274Z   duration_ms: 0.779849
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4259587Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4259854Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4260620Z # Subtest: patrones, capas, navegación y accesibilidad de R1
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4261391Z ok 3 - patrones, capas, navegación y accesibilidad de R1
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4261820Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4262086Z   duration_ms: 0.482181
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4262386Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4262664Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4263259Z # Subtest: tokens de texto sobre superficies sólidas >= 4.5:1
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4263949Z ok 4 - tokens de texto sobre superficies sólidas >= 4.5:1
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4264380Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4264648Z   duration_ms: 0.232126
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4264965Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4265241Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4266244Z # Subtest: catálogo oficial de activos y estado no productivo
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4266954Z ok 5 - catálogo oficial de activos y estado no productivo
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4267388Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4267800Z   duration_ms: 4.001062
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4268106Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4268370Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4268957Z # Subtest: movimiento R1.1: presets, controles, fallback y reducción
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4269725Z ok 6 - movimiento R1.1: presets, controles, fallback y reducción
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4270175Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4270452Z   duration_ms: 0.61792
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4270749Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4271010Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4271786Z # Subtest: composición de páginas R1.2: cuatro escenas oficiales y alternativa sin JavaScript
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4272805Z ok 7 - composición de páginas R1.2: cuatro escenas oficiales y alternativa sin JavaScript
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4273375Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4273652Z   duration_ms: 0.671783
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4273954Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4274224Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4274795Z # Subtest: enrutador enlaza cuatro escenas reales y explica los contextos sin vista
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4275823Z ok 8 - enrutador enlaza cuatro escenas reales y explica los contextos sin vista
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4276340Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4276604Z   duration_ms: 0.518597
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4276875Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4277107Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4277732Z # Subtest: estados R1.3: cinco patrones, accesibilidad y demostración no operativa
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4278494Z ok 9 - estados R1.3: cinco patrones, accesibilidad y demostración no operativa
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4278989Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4279248Z   duration_ms: 1.322253
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4279555Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4279840Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4280422Z # Subtest: R1.4: briefing especializado derivado del JSON y fallback sin promesas
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4281698Z ok 10 - R1.4: briefing especializado derivado del JSON y fallback sin promesas
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4282238Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4282505Z   duration_ms: 1.341613
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4282808Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4283339Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4284111Z # Subtest: R1.5: mapeo de materiales contra Card, superficies y CSS de la plataforma
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4285037Z ok 11 - R1.5: mapeo de materiales contra Card, superficies y CSS de la plataforma
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4286098Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4286409Z   duration_ms: 0.416591
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4286817Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4287131Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4287882Z # Subtest: R1.5: componentes exportados, navegación canónica y pendientes no inventados
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4288894Z ok 12 - R1.5: componentes exportados, navegación canónica y pendientes no inventados
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4289460Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4289769Z   duration_ms: 0.490034
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4290133Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4290386Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4290951Z # Subtest: R1.5: estado de acceso denegado documentado como brecha y no simulado
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4291726Z ok 13 - R1.5: estado de acceso denegado documentado como brecha y no simulado
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4292234Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4292504Z   duration_ms: 0.249384
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4292834Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4293098Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4293666Z # Subtest: R1.5: biblioteca muestra un puente procedente del registro, sin aplicar CSS productivo
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4294413Z ok 14 - R1.5: biblioteca muestra un puente procedente del registro, sin aplicar CSS productivo
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4294805Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4295068Z   duration_ms: 0.48745
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4295508Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4295814Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4296647Z # Subtest: Vico: diez personajes catalogados y una infografía separada y un único punto de entrada accesible
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4297471Z ok 15 - Vico: diez personajes catalogados y una infografía separada y un único punto de entrada accesible
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4297855Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4298036Z   duration_ms: 1.292878
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4298230Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4298419Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4298789Z # Subtest: R1.6: personalizador MiniWeb aislado, semántico y sin publicación
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4299282Z ok 16 - R1.6: personalizador MiniWeb aislado, semántico y sin publicación
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4299586Z   ---
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4299759Z   duration_ms: 1.037095
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4299957Z   type: 'test'
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4300134Z   ...
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4335998Z 1..16
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4336406Z # tests 16
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4336656Z # suites 0
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4336910Z # pass 16
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4337236Z # fail 0
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4337508Z # cancelled 0
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4337787Z # skipped 0
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4338073Z # todo 0
+Crystal Depth contract QA	Crystal R1 contract	2026-12-10T00:41:59.4338393Z # duration_ms 68.391017
+Crystal Depth contract QA	Crystal R2 real browser	﻿2026-12-10T00:41:59.4402146Z ##[group]Run node ../vecidya-crystal-depth/tests/r2-browser-qa.mjs
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:41:59.4402595Z ^[[36;1mnode ../vecidya-crystal-depth/tests/r2-browser-qa.mjs^[[0m
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:41:59.4432772Z shell: /usr/bin/bash -e {0}
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:41:59.4433000Z env:
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:41:59.4433224Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:41:59.4433492Z ##[endgroup]
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:42:33.0194668Z VICO_ALPHA_SUMMARY [{"file":"vico-addons.webp","alpha":{"transparent":47.3,"almostTransparent":2.5,"softEdges":2.2,"nearlyOpaque":48,"opaque":0},"border":{"band":"4% per side","visiblePercent":7.8,"opaquePercent":0},"box":[5,2,502,503]},{"file":"vico-aprende.webp","alpha":{"transparent":44.2,"almostTransparent":1.3,"softEdges":1.1,"nearlyOpaque":53.3,"opaque":0},"border":{"band":"4% per side","visiblePercent":4.7,"opaquePercent":0},"box":[6,2,503,459]},{"file":"vico-contacto.webp","alpha":{"transparent":44.7,"almostTransparent":1.6,"softEdges":2,"nearlyOpaque":51.7,"opaque":0},"border":{"band":"4% per side","visiblePercent":14.6,"opaquePercent":0},"box":[5,0,429,511]},{"file":"vico-diagnostico.webp","alpha":{"transparent":44.7,"almostTransparent":1.3,"softEdges":1.5,"nearlyOpaque":52.5,"opaque":0},"border":{"band":"4% per side","visiblePercent":7.3,"opaquePercent":0},"box":[6,2,338,503]},{"file":"vico-home.webp","alpha":{"transparent":44.8,"almostTransparent":1.4,"softEdges":1.5,"nearlyOpaque":52.3,"opaque":0},"border":{"band":"4% per side","visiblePercent":5.6,"opaquePercent":0},"box":[7,6,335,505]},{"file":"vico-licencias.webp","alpha":{"transparent":48.6,"almostTransparent":2.1,"softEdges":1.7,"nearlyOpaque":47.5,"opaque":0},"border":{"band":"4% per side","visiblePercent":10,"opaquePercent":0},"box":[2,0,507,458]},{"file":"vico-nosotros.webp","alpha":{"transparent":47.2,"almostTransparent":1.8,"softEdges":1.8,"nearlyOpaque":49.2,"opaque":0},"border":{"band":"4% per side","visiblePercent":7.3,"opaquePercent":0},"box":[10,3,376,502]},{"file":"vico-servicios.webp","alpha":{"transparent":45.5,"almostTransparent":2.8,"softEdges":3.4,"nearlyOpaque":48.3,"opaque":0},"border":{"band":"4% per side","visiblePercent":4,"opaquePercent":0},"box":[18,2,504,501]},{"file":"vico-unete.webp","alpha":{"transparent":47.8,"almostTransparent":2.6,"softEdges":2,"nearlyOpaque":47.6,"opaque":0},"border":{"band":"4% per side","visiblePercent":6.2,"opaquePercent":0},"box":[21,2,426,505]},{"file":"vico-vecindario.webp","alpha":{"transparent":49.5,"almostTransparent":1.7,"softEdges":1.5,"nearlyOpaque":47.3,"opaque":0},"border":{"band":"4% per side","visiblePercent":9.3,"opaquePercent":0},"box":[7,0,510,466]}]
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:42:34.9825881Z {
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:42:34.9826271Z   "passed": 93,
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:42:34.9826559Z   "failed": 0,
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:42:34.9826830Z   "failures": []
+Crystal Depth contract QA	Crystal R2 real browser	2026-12-10T00:42:34.9827108Z }
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	﻿2026-12-10T00:42:34.9964421Z ##[group]Run pnpm run build:desig
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:34.9964735Z ^[[36;1mpnpm run build:desig^[[0m
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:34.9964962Z ^[[36;1mpnpm run verify:desig^[[0m
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:34.9994805Z shell: /usr/bin/bash -e {0}
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:34.9995026Z env:
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:34.9995253Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:34.9995721Z ##[endgroup]
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:35.3951199Z $ node scripts/build-desig.mjs
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:36.1038449Z DESIG_BUILD_OK target=preview files=206 bytes=17495849 sha=9b5ef36abccde710ca378c5bcb2cfe085be763e7 publishable=false
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:36.4901794Z $ node scripts/verify-desig-package.mjs
+Crystal Depth contract QA	Build allowlisted preview and verify manifest	2026-12-10T00:42:36.5455673Z DESIG_PACKAGE_MANIFEST_PASS files=206 bytes=17495849 publishable=false status=PREPARED_NOT_PUBLISHABLE
+Crystal Depth contract QA	Wrangler dry-run, no publication	﻿2026-12-10T00:42:36.5643920Z ##[group]Run pnpm exec wrangler deploy --config wrangler.desig.jsonc --dry-run
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:36.5644407Z ^[[36;1mpnpm exec wrangler deploy --config wrangler.desig.jsonc --dry-run^[[0m
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:36.5674127Z shell: /usr/bin/bash -e {0}
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:36.5674351Z env:
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:36.5674573Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:36.5674854Z ##[endgroup]
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.7403190Z 
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.7404057Z  ⛅️ wrangler 4.152.0
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.7404527Z ────────────────────
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.8036074Z ✨ Read 219 files from the assets directory /home/runner/work/Vecidya/Vecidya/vecidya-platform/.build/desig/dist
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9252196Z Total Upload: 1.23 KiB / gzip: 0.52 KiB
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9277780Z Your Worker has access to the following bindings:
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9278860Z Binding                         Resource                     
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9280698Z env.ASSETS                      Assets                       
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9281408Z env.CF_VERSION_METADATA         Worker Version Metadata      
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9281740Z 
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9283266Z --dry-run: exiting now.
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9302664Z 
+Crystal Depth contract QA	Wrangler dry-run, no publication	2026-12-10T00:42:37.9303380Z Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+Crystal Depth contract QA	Start local assets Worker	﻿2026-12-10T00:42:38.1336919Z ##[group]Run pnpm exec wrangler dev --config wrangler.desig.jsonc --local --ip 127.0.0.1 --port 8791 > "$RUNNER_TEMP/desig-worker.log" 2>&1 &
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1337697Z ^[[36;1mpnpm exec wrangler dev --config wrangler.desig.jsonc --local --ip 127.0.0.1 --port 8791 > "$RUNNER_TEMP/desig-worker.log" 2>&1 &^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1338191Z ^[[36;1mecho $! > "$RUNNER_TEMP/desig-worker.pid"^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1338458Z ^[[36;1mfor attempt in $(seq 1 60); do^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1338835Z ^[[36;1m  if curl --fail --silent http://127.0.0.1:8791/__version >/dev/null; then exit 0; fi^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1339181Z ^[[36;1m  sleep 1^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1339364Z ^[[36;1mdone^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1339564Z ^[[36;1mcat "$RUNNER_TEMP/desig-worker.log"^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1339806Z ^[[36;1mexit 1^[[0m
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1370893Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1371190Z env:
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1371412Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Start local assets Worker	2026-12-10T00:42:38.1371738Z ##[endgroup]
+Crystal Depth contract QA	Chromium QA against packaged Worker	﻿2026-12-10T00:42:40.2041356Z ##[group]Run pnpm run test:e2e:desig-worker
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:40.2041688Z ^[[36;1mpnpm run test:e2e:desig-worker^[[0m
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:40.2071170Z shell: /usr/bin/bash -e {0}
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:40.2071396Z env:
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:40.2071621Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:40.2071924Z   DESIG_BASE_URL: http://127.0.0.1:8791
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:40.2072162Z ##[endgroup]
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:40.5835733Z $ node tests/e2e/desig-worker-qa.mjs
+Crystal Depth contract QA	Chromium QA against packaged Worker	2026-12-10T00:42:44.4928164Z DESIG_WORKER_LOCAL_QA_PASS catalogEntries=89 files=206 viewports=5 publishable=false
+Crystal Depth contract QA	Stop local Worker	﻿2026-12-10T00:42:44.5776709Z ##[group]Run if [ -f "$RUNNER_TEMP/desig-worker.pid" ]; then kill "$(cat "$RUNNER_TEMP/desig-worker.pid")" 2>/dev/null || true; fi
+Crystal Depth contract QA	Stop local Worker	2026-12-10T00:42:44.5777417Z ^[[36;1mif [ -f "$RUNNER_TEMP/desig-worker.pid" ]; then kill "$(cat "$RUNNER_TEMP/desig-worker.pid")" 2>/dev/null || true; fi^[[0m
+Crystal Depth contract QA	Stop local Worker	2026-12-10T00:42:44.5807795Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Crystal Depth contract QA	Stop local Worker	2026-12-10T00:42:44.5808126Z env:
+Crystal Depth contract QA	Stop local Worker	2026-12-10T00:42:44.5808363Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Stop local Worker	2026-12-10T00:42:44.5808624Z ##[endgroup]
+Crystal Depth contract QA	Preserve visual QA captures	﻿2026-12-10T00:42:44.5980641Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5981146Z with:
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5981403Z   name: crystal-depth-r2-captures
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5981902Z   path: vecidya-crystal-depth/qa-artifacts/
+Crystal Depth contract QA	Preserve visual QA captures	/home/runner/work/_temp/desig-worker.log
+Crystal Depth contract QA	Preserve visual QA captures	
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5982411Z   retention-days: 7
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5982697Z   if-no-files-found: warn
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5982973Z   compression-level: 6
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5983230Z   overwrite: false
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5983535Z   include-hidden-files: false
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5983866Z env:
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5984173Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.5984597Z ##[endgroup]
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.7423359Z (node:3097) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.7424475Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.7512684Z Multiple search paths detected. Calculating the least common ancestor of all paths
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.7514652Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.7515570Z With the provided path, there will be 29 files uploaded
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.7525868Z Artifact name is valid!
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:44.7526489Z Root directory input is valid!
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:45.0983186Z Beginning upload of artifact content to blob storage
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:45.3385212Z (node:3097) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:46.3568474Z Uploaded bytes 8388608
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:46.6072539Z Uploaded bytes 13689547
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:46.6886394Z Finished uploading artifact content to blob storage!
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:46.6887525Z SHA256 digest of uploaded artifact zip is 98e2f67a06a6a12da170ada693e6c927a77bf7840b2a110c0eae43bb38eeae01
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:46.6888593Z Finalizing artifact upload
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:47.0598350Z Artifact crystal-depth-r2-captures.zip successfully finalized. Artifact ID 16353325122
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:47.0599121Z Artifact crystal-depth-r2-captures has been successfully uploaded! Final size is 13689547 bytes. Artifact ID is 16353325122
+Crystal Depth contract QA	Preserve visual QA captures	2026-12-10T00:42:47.0603858Z Artifact download URL: https://github.com/hola675/Vecidya/actions/runs/48441974281/artifacts/16353325122
+Crystal Depth contract QA	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-10T00:42:47.0805169Z Post job cleanup.
+Crystal Depth contract QA	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:42:47.1815084Z (node:3110) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Crystal Depth contract QA	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:42:47.1816264Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Crystal Depth contract QA	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:42:47.1818052Z Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-b79ebbdc43d6d38352b5f83911e4934c50a5eb002e5997f9a866d8a6bfe3b4c7, not saving cache.
+Crystal Depth contract QA	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-10T00:42:47.1914074Z Post job cleanup.
+Crystal Depth contract QA	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:47.2400479Z Pruning is unnecessary.
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:42:47.2518826Z Post job cleanup.
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3259939Z [command]/usr/bin/git version
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3306223Z git version 2.56.1
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3331717Z Temporarily overriding HOME='/home/runner/work/_temp/ee9fafd9-34f4-462c-b330-c546372f1bb0' before making global git config changes
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3333203Z Adding repository directory to the temporary git global config as a safe directory
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3336838Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3385862Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3421066Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3728563Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3766599Z http.https://github.com/.extraheader
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3768971Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Crystal Depth contract QA	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:47.3802414Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Crystal Depth contract QA	Complete job	﻿2026-12-10T00:42:47.4219541Z Cleaning up orphan processes
+Crystal Depth contract QA	Complete job	2026-12-10T00:42:47.4532589Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Build Pages production	Set up job	﻿2026-12-10T00:42:53.8890867Z Current runner version: '2.338.2'
+Build Pages production	Set up job	2026-12-10T00:42:53.8909616Z ##[group]Runner Image Provisioner
+Build Pages production	Set up job	2026-12-10T00:42:53.8910195Z Hosted Compute Agent
+Build Pages production	Set up job	2026-12-10T00:42:53.8910632Z Version: 20261111.635
+Build Pages production	Set up job	2026-12-10T00:42:53.8911027Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Pages production	Set up job	2026-12-10T00:42:53.8911464Z Build Date: 2026-11-11T01:49:01Z
+Build Pages production	Set up job	2026-12-10T00:42:53.8911964Z Worker ID: {f55136de-c65e-4501-96e0-eec458ca6946}
+Build Pages production	Set up job	2026-12-10T00:42:53.8912394Z Region: westus2
+Build Pages production	Set up job	2026-12-10T00:42:53.8912770Z Cloud: Azure
+Build Pages production	Set up job	2026-12-10T00:42:53.8913230Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:42:53.8914295Z ##[group]Operating System
+Build Pages production	Set up job	2026-12-10T00:42:53.8914777Z Ubuntu
+Build Pages production	Set up job	2026-12-10T00:42:53.8915101Z 26.04.1
+Build Pages production	Set up job	2026-12-10T00:42:53.8915451Z LTS
+Build Pages production	Set up job	2026-12-10T00:42:53.8915787Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:42:53.8916137Z ##[group]Runner Image
+Build Pages production	Set up job	2026-12-10T00:42:53.8916587Z Image: ubuntu-26.04
+Build Pages production	Set up job	2026-12-10T00:42:53.8916939Z Version: 20261129.15.1
+Build Pages production	Set up job	2026-12-10T00:42:53.8917558Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Build Pages production	Set up job	2026-12-10T00:42:53.8918843Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Build Pages production	Set up job	2026-12-10T00:42:53.8919453Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:42:53.8920144Z ##[group]GITHUB_TOKEN Permissions
+Build Pages production	Set up job	2026-12-10T00:42:53.8921421Z Contents: read
+Build Pages production	Set up job	2026-12-10T00:42:53.8921778Z Metadata: read
+Build Pages production	Set up job	2026-12-10T00:42:53.8922226Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:42:53.8923598Z Secret source: Actions
+Build Pages production	Set up job	2026-12-10T00:42:53.8924136Z Cache mode: write
+Build Pages production	Set up job	2026-12-10T00:42:53.8924636Z Prepare workflow directory
+Build Pages production	Set up job	2026-12-10T00:42:53.9141157Z Prepare all required actions
+Build Pages production	Set up job	2026-12-10T00:42:53.9187694Z Getting action download info
+Build Pages production	Set up job	2026-12-10T00:42:54.3881914Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+Build Pages production	Set up job	2026-12-10T00:42:54.4776104Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+Build Pages production	Set up job	2026-12-10T00:42:54.7163695Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Build Pages production	Set up job	2026-12-10T00:42:54.8253096Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Build Pages production	Set up job	2026-12-10T00:42:54.9967756Z Complete job name: Build Pages production
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:42:55.0513617Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0514298Z with:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0514742Z   fetch-depth: 0
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0515128Z   repository: hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0517484Z   token: ***
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0517829Z   ssh-strict: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0518317Z   ssh-user: git
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0518739Z   persist-credentials: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0519112Z   clean: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0519503Z   sparse-checkout-cone-mode: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0519914Z   fetch-tags: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0520306Z   show-progress: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0520705Z   lfs: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0521042Z   submodules: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0521382Z   set-safe-directory: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.0521892Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2749122Z Syncing repository: hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2751213Z ##[group]Getting Git version info
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2752046Z Working directory is '/home/runner/work/Vecidya/Vecidya'
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2753395Z [command]/usr/bin/git version
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2761900Z git version 2.56.1
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2774342Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2785085Z Temporarily overriding HOME='/home/runner/work/_temp/b1ed96c9-a392-4820-9194-5ab42dfd1710' before making global git config changes
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2786748Z Adding repository directory to the temporary git global config as a safe directory
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2788446Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2852751Z Deleting the contents of '/home/runner/work/Vecidya/Vecidya'
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2854901Z ##[group]Initializing the repository
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2857835Z [command]/usr/bin/git init /home/runner/work/Vecidya/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2944968Z hint: Using 'master' as the name for the initial branch. This default branch name
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2946514Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2947578Z hint: to use in all of your new repositories, which will suppress this warning,
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2948732Z hint: call:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2949326Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2950013Z hint: 	git config --global init.defaultBranch <name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2950813Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2951565Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2952621Z hint: 'development'. The just-created branch can be renamed via this command:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2953556Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2954218Z hint: 	git branch -m <name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2954885Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2955687Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2957017Z Initialized empty Git repository in /home/runner/work/Vecidya/Vecidya/.git/
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.2965974Z [command]/usr/bin/git remote add origin https://github.com/hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3015773Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3016494Z ##[group]Disabling automatic garbage collection
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3026948Z [command]/usr/bin/git config --local gc.auto 0
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3058691Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3059450Z ##[group]Setting up auth
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3064416Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3106146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3527213Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3556777Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3792429Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3831358Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3832082Z ##[group]Fetching the repository
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:55.3838872Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +9b5ef36abccde710ca378c5bcb2cfe085be763e7:refs/remotes/pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7712636Z From https://github.com/hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7713441Z  * [new branch]        docs/consolidacion-01                    -> origin/docs/consolidacion-01
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7714047Z  * [new branch]        feat/app-mini-cicd-01                    -> origin/feat/app-mini-cicd-01
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7714640Z  * [new branch]        main                                     -> origin/main
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7715057Z  * [new tag]           v0.4.1                                   -> v0.4.1
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7715540Z  * [new ref]           9b5ef36abccde710ca378c5bcb2cfe085be763e7 -> pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7718120Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7718627Z ##[group]Determining the checkout info
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7719354Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7723512Z [command]/usr/bin/git sparse-checkout disable
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7773359Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7798829Z ##[group]Checking out the ref
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.7802138Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9932700Z Note: switching to 'refs/remotes/pull/281/merge'.
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9933158Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9933459Z You are in 'detached HEAD' state. You can look around, make experimental
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9934435Z changes and commit them, and you can discard any commits you make in this
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9934948Z state without impacting any branches by switching back to a branch.
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9935234Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9935435Z If you want to create a new branch to retain commits you create, you may
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9935948Z do so (now or later) by using -c with the switch command. Example:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9936239Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9936376Z   git switch -c <new-branch-name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9936587Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9936720Z Or undo this operation with:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9936885Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9936994Z   git switch -
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9937154Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9937391Z Turn off this advice by setting config variable advice.detachedHead to false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9937753Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9938323Z HEAD is now at 9b5ef36a Merge b5568babab90c6340e27d540a10829a192b5c5da into aee8deded809886fd55be77f332798a723d12b7e
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:58.9958328Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:59.0003511Z [command]/usr/bin/git log -1 --format=%H
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:42:59.0027118Z 9b5ef36abccde710ca378c5bcb2cfe085be763e7
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-10T00:42:59.0211072Z ##[group]Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0211355Z with:
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0211515Z   version: 11.21.0
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0211703Z   dest: ~/setup-pnpm
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0211867Z   run_install: null
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0212037Z   package_json_file: package.json
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0212224Z   standalone: false
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0212384Z ##[endgroup]
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.0654768Z ##[group]Running self-installer...
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.3259436Z (node:2172) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.3260182Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.4570661Z Progress: resolved 1, reused 0, downloaded 0, added 0
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.4648562Z Packages: +1
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.4649079Z +
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.7846319Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.8113733Z 
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.8114208Z dependencies:
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.8114418Z + pnpm 11.21.0 (12.28.0 is available)
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.8114625Z 
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:42:59.8131262Z Done in 633ms
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:43:00.0380333Z ##[endgroup]
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:43:00.0434007Z Installation Completed!
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-10T00:43:00.0504725Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0504967Z with:
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0505121Z   node-version-file: vecidya-platform/.node-version
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0505308Z   cache: pnpm
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0505473Z   cache-dependency-path: vecidya-platform/pnpm-lock.yaml
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0505667Z   always-auth: false
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0505802Z   check-latest: false
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0507169Z   token: ***
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0507289Z env:
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0507446Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.0507630Z ##[endgroup]
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.1404573Z Node version file is not JSON file
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.1405175Z Resolved vecidya-platform/.node-version as 22.22.0
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.1416825Z Attempting to download 22.22.0...
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.1485898Z (node:2187) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.1486406Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:00.5930397Z Acquiring 22.22.0 - x64 from https://github.com/actions/node-versions/releases/download/22.22.0-20981702931/node-22.22.0-linux-x64.tar.gz
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:01.2376182Z Extracting ...
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:01.2485319Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/ab8d033d-cdc8-4ab5-9014-93e15d27a26d -f /home/runner/work/_temp/04458058-2dcc-41f7-babc-f22db34213af
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:01.8589621Z Adding to the cache ...
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:04.4524138Z ##[group]Environment details
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:04.6197805Z node: v22.22.0
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:04.6198352Z npm: 10.9.4
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:04.6198550Z yarn: 1.22.22
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:04.6199065Z ##[endgroup]
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:04.6211148Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:04.9829648Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:05.2513229Z Cache hit for: node-cache-Linux-x64-pnpm-b79ebbdc43d6d38352b5f83911e4934c50a5eb002e5997f9a866d8a6bfe3b4c7
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:05.2585123Z (node:2187) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:06.5603722Z Received 25165824 of 123841818 (20.3%), 24.0 MBs/sec
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:07.5000451Z Received 123841818 of 123841818 (100.0%), 60.9 MBs/sec
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:07.5000825Z Cache Size: ~118 MB (123841818 B)
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:07.5094484Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6bc85639-fb9a-43cb-9c93-79f6164b9fad/cache.tzst -P -C /home/runner/work/Vecidya/Vecidya --use-compress-program unzstd
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:08.2211674Z Cache restored successfully
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:43:08.2273186Z Cache restored from key: node-cache-Linux-x64-pnpm-b79ebbdc43d6d38352b5f83911e4934c50a5eb002e5997f9a866d8a6bfe3b4c7
+Build Pages production	Install dependencies	﻿2026-12-10T00:43:08.2462797Z ##[group]Run pnpm install --frozen-lockfile
+Build Pages production	Install dependencies	2026-12-10T00:43:08.2463103Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+Build Pages production	Install dependencies	2026-12-10T00:43:08.2496971Z shell: /usr/bin/bash -e {0}
+Build Pages production	Install dependencies	2026-12-10T00:43:08.2497158Z env:
+Build Pages production	Install dependencies	2026-12-10T00:43:08.2497339Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Build Pages production	Install dependencies	2026-12-10T00:43:08.2497555Z ##[endgroup]
+Build Pages production	Install dependencies	2026-12-10T00:43:08.6233685Z ? Verifying lockfile against supply-chain policies (406 entries)...
+Build Pages production	Install dependencies	2026-12-10T00:43:08.6754671Z Lockfile is up to date, resolution step is skipped
+Build Pages production	Install dependencies	2026-12-10T00:43:08.7119607Z Progress: resolved 1, reused 0, downloaded 0, added 0
+Build Pages production	Install dependencies	2026-12-10T00:43:08.7390993Z Packages: +262
+Build Pages production	Install dependencies	2026-12-10T00:43:08.7419055Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Build Pages production	Install dependencies	2026-12-10T00:43:09.1160631Z Packages are hard linked from the content-addressable store to the virtual store.
+Build Pages production	Install dependencies	2026-12-10T00:43:09.1189382Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+Build Pages production	Install dependencies	2026-12-10T00:43:09.1190262Z   Virtual store is at:             node_modules/.pnpm
+Build Pages production	Install dependencies	2026-12-10T00:43:09.6922534Z Progress: resolved 262, reused 262, downloaded 0, added 262, done
+Build Pages production	Install dependencies	2026-12-10T00:43:13.5605214Z ✓ Lockfile passes supply-chain policies (406 entries in 4.9s)
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8191458Z 
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8192556Z dependencies:
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8193358Z + @react-router/node 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8199283Z + @react-router/serve 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8199881Z + better-auth 1.7.14
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8200725Z + drizzle-orm 0.45.4
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8214506Z + isbot 5.2.2
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8214991Z + react 19.3.1
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8215390Z + react-dom 19.3.1
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8215786Z + react-router 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8216082Z 
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8216333Z devDependencies:
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8216773Z + @cloudflare/vite-plugin 1.65.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8217215Z + @fontsource/arimo 5.3.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8217625Z + @react-router/dev 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8218205Z + @tailwindcss/vite 4.3.3
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8218607Z + @types/node 26.6.5
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8219020Z + @types/react 19.3.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8219540Z + @types/react-dom 19.3.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8219983Z + drizzle-kit 0.31.11
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8242618Z + esbuild 0.28.2
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8243189Z + pdfkit 0.20.2
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8243628Z + playwright 1.63.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8247847Z + tailwindcss 4.3.3
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8248455Z + typescript 7.0.2
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8249175Z + vite 8.3.5
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8249660Z + wrangler 4.152.0
+Build Pages production	Install dependencies	2026-12-10T00:43:13.8249990Z 
+Build Pages production	Install dependencies	2026-12-10T00:43:13.9252949Z Done in 5.6s using pnpm v11.21.0
+Build Pages production	Build Pages production	﻿2026-12-10T00:43:14.0650505Z ##[group]Run node scripts/build-pages.mjs production
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0650808Z ^[[36;1mnode scripts/build-pages.mjs production^[[0m
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0679975Z shell: /usr/bin/bash -e {0}
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0680145Z env:
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0680314Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0680516Z ##[endgroup]
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0924188Z node:internal/modules/cjs/loader:1386
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0924590Z   throw err;
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0924826Z   ^
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0924937Z 
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0925404Z Error: Cannot find module '/home/runner/work/Vecidya/Vecidya/vecidya-crystal-depth/scripts/build-pages.mjs'
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0926090Z     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0926612Z     at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0927146Z     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0927618Z     at Function._load (node:internal/modules/cjs/loader:1192:37)
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0928244Z     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0928603Z     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0928938Z     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0929242Z     at node:internal/main/run_main_module:36:49 {
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0929447Z   code: 'MODULE_NOT_FOUND',
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0929615Z   requireStack: []
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0929762Z }
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0929835Z 
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0929897Z Node.js v22.22.0
+Build Pages production	Build Pages production	2026-12-10T00:43:14.0966860Z ##[error]Process completed with exit code 1.
+Build Pages production	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-10T00:43:14.1038567Z Post job cleanup.
+Build Pages production	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:43:14.1468801Z Pruning is unnecessary.
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:43:14.1563109Z Post job cleanup.
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2169673Z [command]/usr/bin/git version
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2205682Z git version 2.56.1
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2231521Z Temporarily overriding HOME='/home/runner/work/_temp/cc94b424-0ce8-4f5f-8b34-7e0c65f9a95a' before making global git config changes
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2232411Z Adding repository directory to the temporary git global config as a safe directory
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2235223Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2270681Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2301359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2599303Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2641754Z http.https://github.com/.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2652954Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:43:14.2691479Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Pages production	Complete job	﻿2026-12-10T00:43:14.3125120Z Cleaning up orphan processes
+Build Pages production	Complete job	2026-12-10T00:43:14.3389394Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

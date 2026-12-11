@@ -1,0 +1,117 @@
+Build Pages production	Set up job	﻿2026-12-10T00:10:10.2090343Z Current runner version: '2.338.2'
+Build Pages production	Set up job	2026-12-10T00:10:10.2119147Z ##[group]Runner Image Provisioner
+Build Pages production	Set up job	2026-12-10T00:10:10.2120102Z Hosted Compute Agent
+Build Pages production	Set up job	2026-12-10T00:10:10.2120868Z Version: 20261111.635
+Build Pages production	Set up job	2026-12-10T00:10:10.2121670Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Pages production	Set up job	2026-12-10T00:10:10.2122713Z Build Date: 2026-11-11T01:49:01Z
+Build Pages production	Set up job	2026-12-10T00:10:10.2123573Z Worker ID: {3e82b825-68da-4ec2-87d0-3a1520486427}
+Build Pages production	Set up job	2026-12-10T00:10:10.2124466Z Region: eastus
+Build Pages production	Set up job	2026-12-10T00:10:10.2125126Z Cloud: Azure
+Build Pages production	Set up job	2026-12-10T00:10:10.2125741Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:10:10.2127476Z ##[group]Operating System
+Build Pages production	Set up job	2026-12-10T00:10:10.2128460Z Ubuntu
+Build Pages production	Set up job	2026-12-10T00:10:10.2129167Z 26.04.1
+Build Pages production	Set up job	2026-12-10T00:10:10.2129783Z LTS
+Build Pages production	Set up job	2026-12-10T00:10:10.2130506Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:10:10.2131162Z ##[group]Runner Image
+Build Pages production	Set up job	2026-12-10T00:10:10.2131878Z Image: ubuntu-26.04
+Build Pages production	Set up job	2026-12-10T00:10:10.2132634Z Version: 20261129.15.1
+Build Pages production	Set up job	2026-12-10T00:10:10.2133947Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Build Pages production	Set up job	2026-12-10T00:10:10.2136187Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Build Pages production	Set up job	2026-12-10T00:10:10.2137446Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:10:10.2138898Z ##[group]GITHUB_TOKEN Permissions
+Build Pages production	Set up job	2026-12-10T00:10:10.2140977Z Contents: read
+Build Pages production	Set up job	2026-12-10T00:10:10.2141676Z Metadata: read
+Build Pages production	Set up job	2026-12-10T00:10:10.2142494Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:10:10.2145051Z Secret source: Actions
+Build Pages production	Set up job	2026-12-10T00:10:10.2146212Z Cache mode: write
+Build Pages production	Set up job	2026-12-10T00:10:10.2147268Z Prepare workflow directory
+Build Pages production	Set up job	2026-12-10T00:10:10.2518321Z Prepare all required actions
+Build Pages production	Set up job	2026-12-10T00:10:10.2598323Z Getting action download info
+Build Pages production	Set up job	2026-12-10T00:10:10.5425959Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+Build Pages production	Set up job	2026-12-10T00:10:10.6657722Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+Build Pages production	Set up job	2026-12-10T00:10:10.8346246Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Build Pages production	Set up job	2026-12-10T00:10:10.9275093Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Build Pages production	Set up job	2026-12-10T00:10:11.1305463Z Complete job name: Build Pages production
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:10:11.2140012Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2141710Z with:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2142800Z   sparse-checkout: vecidya-platform/**
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	vecidya-crystal-depth/**
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2144158Z   repository: hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2152117Z   token: ***
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2152923Z   ssh-strict: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2153757Z   ssh-user: git
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2154571Z   persist-credentials: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2155627Z   clean: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2156437Z   sparse-checkout-cone-mode: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2157398Z   fetch-depth: 1
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2158321Z   fetch-tags: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2159166Z   show-progress: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2160016Z   lfs: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2160797Z   submodules: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2161627Z   set-safe-directory: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.2162804Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4135447Z Syncing repository: hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4138164Z ##[group]Getting Git version info
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4139576Z Working directory is '/home/runner/work/Vecidya/Vecidya'
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4141469Z [command]/usr/bin/git version
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4142415Z git version 2.56.1
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4153224Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4167747Z Temporarily overriding HOME='/home/runner/work/_temp/2ad9a588-0005-4234-8f1c-6686bb2d3ce7' before making global git config changes
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4171358Z Adding repository directory to the temporary git global config as a safe directory
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4173940Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4225610Z Deleting the contents of '/home/runner/work/Vecidya/Vecidya'
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4229072Z ##[group]Initializing the repository
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4233948Z [command]/usr/bin/git init /home/runner/work/Vecidya/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4312306Z hint: Using 'master' as the name for the initial branch. This default branch name
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4314997Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4317306Z hint: to use in all of your new repositories, which will suppress this warning,
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4319198Z hint: call:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4320457Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4321927Z hint: 	git config --global init.defaultBranch <name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4323535Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4325149Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4327225Z hint: 'development'. The just-created branch can be renamed via this command:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4329460Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4330710Z hint: 	git branch -m <name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4332078Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4333939Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4336285Z Initialized empty Git repository in /home/runner/work/Vecidya/Vecidya/.git/
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4340633Z [command]/usr/bin/git remote add origin https://github.com/hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4381414Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4384478Z ##[group]Disabling automatic garbage collection
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4385933Z [command]/usr/bin/git config --local gc.auto 0
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4423989Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4426181Z ##[group]Setting up auth
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4428041Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4469876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4961238Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.4969608Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.5205197Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.5240124Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.5241320Z ##[group]Fetching the repository
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.5248508Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +aa5d8bc2b253e7d9f13220c95355938c27551bff:refs/remotes/pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7315108Z From https://github.com/hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7316270Z  * [new ref]         aa5d8bc2b253e7d9f13220c95355938c27551bff -> pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7319645Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7320248Z ##[group]Determining the checkout info
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7322212Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7322783Z ##[group]Setting up sparse checkout
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7327360Z [command]/usr/bin/git sparse-checkout set vecidya-platform/** vecidya-crystal-depth/**
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7380850Z ##[error]fatal: specify directories rather than patterns.  If your directory really has any of '*?[]\' in it, pass --skip-checks
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.7410427Z ##[error]The process '/usr/bin/git' failed with exit code 128
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:10:11.7648672Z Post job cleanup.
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8361575Z [command]/usr/bin/git version
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8398330Z git version 2.56.1
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8429224Z Temporarily overriding HOME='/home/runner/work/_temp/336a61fe-8bfa-4017-8e9b-c219f13ba34e' before making global git config changes
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8430647Z Adding repository directory to the temporary git global config as a safe directory
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8432778Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8470597Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8510472Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8800081Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8822160Z http.https://github.com/.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8839311Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:10:11.8872274Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Pages production	Complete job	﻿2026-12-10T00:10:11.9266430Z Cleaning up orphan processes
+Build Pages production	Complete job	2026-12-10T00:10:11.9563455Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

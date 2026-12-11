@@ -1,0 +1,61 @@
+## Resumen
+
+Implementacion completa de CI/CD para Vecidya platform (Worker) y Crystal World library (Pages).
+
+### Componentes
+- **Platform Worker** (vecidya-platform): D1, R2, secrets, custom domain vecidya.com/*
+- **Biblioteca Pages** (vecidya-biblioteca): vecidya-crystal-depth -> https://desig.vecidya.com/biblioteca
+- **Desig Worker** (vecidya-desig): config de referencia en wrangler.desig.jsonc (no usado en Pages)
+
+### Workflows (8, SHA-pinned, Node 22.22.0, pnpm 11.21.0)
+1. main-quality.yml - Typecheck + build + unit regression
+2. crystal-depth-contract-qa.yml - Contract QA + visual diff
+3. aprende-quality.yml - Aprende quality gate
+4. aprende-public-qa.yml - Aprende public QA gate
+5. ux-r2-public-browser-qa.yml - UX R2 public browser QA
+6. diagnostic-v9.yml - Diagnostic V9 scoring + correlation (SKIPPED)
+7. cicd-worker.yml - Worker CI (path filter: vecidya-platform/**)
+8. cicd-pages.yml - Pages CI (path filter: vecidya-crystal-depth/**)
+
+### Release Gates (11 scripts)
+- Platform: verify-platform-release.mjs, verify-d1-release.mjs, deploy-platform.mjs
+- Desig: build-desig.mjs, verify-desig-package.mjs, verify-desig-release.mjs
+- Pages: build-pages.mjs, verify-pages-package.mjs, verify-pages-release.mjs
+- D1 negative tests: 5/5 PASS
+
+### Crystal World Certification
+- 140 recursos totales -> 89 publicables (selected/ + preview), 51 internos/excluidos
+- publishable: false bloquea release gate (comportamiento correcto)
+
+### Validacion local completa
+- pnpm typecheck - PASS
+- pnpm build - PASS (5.5s, 5MB worker)
+- pnpm build:desig - PASS (206 archivos, 17.5MB)
+- verify:d1-release - PASS (47 migraciones, local test DB)
+- verify:release staging - PASS
+- verify:release production - PASS
+- verify:desig:release - BLOCKED (approval gate: correcto)
+- verify:pages:release - BLOCKED (approval gate: correcto)
+
+### Documentacion reconciliada (10 archivos)
+- README.md, ARCHITECTURE.md, CHANGELOG.md, ENVIRONMENTS.md, DATABASE.md, PROJECT_STATE.md, ROADMAP.md, STATUS.md, TESTING.md, GOVERNANCE.md
+
+### E2E
+- product-evolution-001-b-multi-organization-check.mjs integrado
+
+### Gates de auto-deploy
+CERRADOS - requieren intervencion humana en panel Cloudflare:
+- VECIDYA_PRODUCTION_AUTO_DEPLOY_ENABLED=false
+- VECIDYA_STAGING_AUTO_DEPLOY_ENABLED=false
+- VECIDYA_DESIG_AUTO_DEPLOY_ENABLED=false
+
+### PR #280 integrado en main@aee8deded809886fd55be77f332798a723d12b7e
+Version app: 0.9.2 (sin incrementar). No deploy manual, no migraciones remotas, no HTTP publica fechada.
+
+### Requiere configuracion externa (post-merge)
+1. GitHub -> Cloudflare Workers Builds connection
+2. Cloudflare Pages project vecidya-biblioteca (root vecidya-crystal-depth, build node scripts/build-pages.mjs production, output dist)
+3. Secrets produccion (Better Auth, Gmail OAuth) en Cloudflare
+4. Migraciones remotas D1 staging/prod (procedimiento controlado documentado)
+5. Main branch protection + required checks
+6. Aprobacion editorial/visual Crystal World (desig-publication-approval.json)
