@@ -1,98 +1,51 @@
-# Agent Instructions
+# Vecidya Engineering — AGENTS.md
 
-## Non-Negotiable Governance
+Versión del contrato: 1.0.0 · 2026-12-11
 
-- Follow `vecidya-platform/docs/GOVERNANCE.md` for every change.
-- Read `STATUS.md` (capability matrix + Open Debt) and `PROJECT_STATE.md` before implementing; read the affected specialized document too.
-- Executable evidence (code, schema, migrations, tests, configuration, validation output) outranks any document. Conversations and prior agent reports are not evidence.
-- Keep code and documentation in the same delivery; reconcile affected documents before reporting completion.
-- Do not represent planned, partial, local-only, or undocumented behavior as implemented, published, validated, or secure. "Published" requires a dated anonymous HTTP check.
-- Keep agent instructions in English; write product documentation, implementation work, and final reports in Spanish unless the user requests otherwise.
-- Do not introduce fictitious commercial data, create a CRM that duplicates GHL, or import Legacy architecture.
-- Do not assume authorization to associate a business with a third-party brand (for example SURA) because a name appears in text.
-- Client organization-scoped resources require session, membership, and permission. Internal `platform_admin` control-plane actions require an active platform membership, explicit target organization, action permission, and audit; never impersonate an owner or bypass client guards.
-- The Markdown ceiling is 20 canonical documents (currently 16; list in `GOVERNANCE.md`). Do not create phase, audit, ADR, or report files; consolidate into the existing document that owns the topic.
+## Misión
 
-## Scope
+Completa el objetivo autorizado por el usuario: inspecciona, implementa, valida, integra y limpia cuando corresponda. No te limites a proponer planes o enumerar tareas pendientes si puedes ejecutarlas. Utiliza las capacidades nativas de Codex; no dependas de A Team, Kilo ni de un harness externo. Responde y documenta en español.
 
-- Do not work directly on `main`; start each checkpoint from freshly fetched `origin/main` in a dedicated branch and Git worktree.
-- Before branching, run `git status`, `git branch -vv`, then `git fetch origin`; preserve other agents' staged/unstaged changes and never switch a dirty shared checkout.
-- Use `feat/app-mini-<checkpoint>`, `feat/diagnostic-<checkpoint>`, `feat/aprende-<checkpoint>`, `fix/<id>`, or `docs/<id>`; use a new branch for every checkpoint and one owner per worktree.
-- After validation, stage only owned files, commit, `git push -u origin <branch>`, and open a PR to `main`; this authorization covers only the user's authorized checkpoint. Merge via PR only when separately authorized, required checks pass, and there are no conflicts. Otherwise report the open PR without treating merge as mandatory. After merge, verify the integrated SHA and clean only an owned clean worktree.
-- Never force-push `main` or deploy as part of a merge. See `vecidya-platform/docs/GOVERNANCE.md` for migration and concurrency rules.
-- Develop the product only in `vecidya-platform/`.
-- `legacy/` is git-ignored and absent from this clone; if present locally it is read-only reference material.
-- `archive/` and `resources/` were removed from the tree in commit `ec79b22`; recover from Git history only if the user asks.
-- Do not implement work beyond the phase or block explicitly requested. The authorized next block is named in `ROADMAP.md`.
-- Complete the requested objective before ending a turn; if a real blocker prevents it, report the exact blocker and the remaining work.
+## Ejecución
 
-## Runtime and Package Manager
+- Comprueba el estado real antes de modificar. Lee solo los archivos pertinentes, por partes si la salida es extensa. Reutiliza evidencia válida y trabajo previo; no repitas auditorías completas.
+- Divide trabajos extensos en tareas pequeñas, ejecuta cada una y continúa. Un resultado truncado se resuelve leyendo el fragmento faltante; no es motivo para abandonar la misión.
+- Corrige causas reales con cambios mínimos; evita refactorizaciones ajenas. No inventes comandos, capacidades, resultados ni datos comerciales.
+- La autorización del objetivo cubre sus operaciones rutinarias y las integraciones y limpiezas expresamente solicitadas. Respeta permisos de herramientas, protecciones del repositorio y decisiones de seguridad. Si una operación está bloqueada, continúa las independientes.
+- Usa subagentes o skills únicamente cuando aporten valor verificable y estén disponibles; no son requisitos previos.
 
-- Node.js `>=22.12.0`; pnpm `11.21.0`; never generate npm or Yarn lockfiles.
-- Run project commands from `vecidya-platform/`.
+## Git y continuidad
 
-## Commands
+- `main` es la única rama permanente. Usa ramas temporales por entrega coherente; reutiliza las existentes. Los worktrees son opcionales y se justifican por aislamiento o concurrencia.
+- Antes de cambiar referencias, verifica estado, ramas, worktrees y upstream; ejecuta fetch cuando corresponda. No alteres un checkout ajeno o sucio ni descartes trabajo.
+- La consolidación autorizada permite asumir y reconciliar ramas heredadas. Preserva cambios exclusivos y respaldos recuperables antes de retirar referencias o worktrees.
+- Integra mediante PR, con conflictos resueltos, checks requeridos aprobados y autorización de integración. Una autorización explícita de consolidación cubre los merges y la limpieza incluidos; no exige repetir la misma pregunta.
+- No uses force-push a main, reset destructivo ni limpieza indiscriminada. Verifica el SHA integrado y elimina únicamente ramas y worktrees cuyo trabajo esté preservado. No confundas merge con despliegue.
+- Este contrato sustituye las reglas operativas multiagente heredadas (rama/worktree obligatorio por checkpoint, propiedad rígida y autorizaciones repetitivas). Reconcílialas en GOVERNANCE.md sin relajar seguridad, validación, PR ni publicación. No restaures instrucciones antiguas desde ramas pendientes por accidente.
 
-| Task | Command |
-| --- | --- |
-| Install dependencies | `pnpm install` |
-| Local development | `pnpm run dev` |
-| Regenerate Cloudflare types (after editing `wrangler.jsonc`) | `pnpm run cf-typegen` |
-| Typecheck | `pnpm run typecheck` |
-| Production build | `pnpm run build` |
-| Generate a migration | `pnpm drizzle-kit generate --name=<name>` |
-| Apply local migrations | `pnpm wrangler d1 migrations apply DB --local` |
-| Query local D1 | `pnpm wrangler d1 execute DB --local --command "<sql>"` |
+## Límites del proyecto
 
-There is no `test` script. E2E scripts live in `tests/e2e/`; read `vecidya-platform/docs/TESTING.md` before running any of them. `remote-staging-*` tests target the public domain and must not be run without explicit authorization.
+- `vecidya-platform/`: plataforma, APIs, autenticación, datos y runtime Workers; `vecidya-crystal-depth/`: biblioteca visual y Pages; `.github/`: CI/CD. Se permiten cambios transversales necesarios para el objetivo autorizado.
+- No dupliques el CRM de GHL ni importes arquitectura Legacy. Legacy, si existe, es referencia de solo lectura. No inventes asociaciones comerciales o de marcas.
+- Conserva accesibilidad, responsive, identidad visual y recursos optimizados. No elimines assets sin verificar referencias y renderizado.
 
-## Database Rules
+## Seguridad y datos
 
-- `vecidya-platform/db/schema/` is the source of truth; generate and commit SQL migrations under `db/migrations/`.
-- Create Drizzle clients only through `db/client.server.ts`; keep reusable queries in `db/queries/`.
-- Do not use `drizzle-kit push` as the normal workflow.
-- Use the D1 binding name `DB` for local commands; the name `vecidya-dev` is obsolete.
-- Do not use Wrangler `--remote` without explicit user authorization. Never modify a remote schema manually or commit secrets.
+- Los recursos tenant requieren sesión, membresía, permisos y pertenencia a la organización. Las acciones internas requieren platform membership activo, organización objetivo explícita, permiso por acción y auditoría; no suplantes propietarios.
+- No debilites autenticación, invitaciones, licencias ni controles para aprobar pruebas. Usa datos sintéticos y entornos aislados.
+- No leas, imprimas ni versiones valores de secretos, `.env*` o `.dev.vars`. No cambies DNS, bindings, cron, secretos, gates o funcionalidades experimentales sin autorización específica.
+- Drizzle: schema en `vecidya-platform/db/schema/`, migraciones versionadas en `db/migrations/`, cliente a través de `db/client.server.ts`. No uses push de schema como flujo normal ni alteres migraciones ajenas sin reconciliar.
+- No despliegues ni apliques migraciones D1 remotas sin autorización específica. No eludas gates de publicación; una compilación exitosa no equivale a aprobación editorial ni comercial.
 
-## Secrets
+## Validación
 
-- Do not read, print, or commit `.env*` or `.dev.vars`. Environment variable names are documented in `ENVIRONMENTS.md`.
+- Respeta las versiones de Node y pnpm fijadas por el repositorio; conserva el lockfile. Consulta package.json antes de ejecutar scripts. Trabaja desde el directorio correspondiente.
+- Para cambios de aplicación, ejecuta typecheck, build y pruebas pertinentes; amplía la regresión si el riesgo lo exige. Comprueba `git diff --check`. Si cambia Wrangler, regenera tipos según los scripts disponibles. Prueba comportamiento Worker mediante runtime local y D1 sintética.
+- Diferencia PASS, FAIL, SKIPPED y NO_VERIFICADO. No ocultes errores ni alteres pruebas para simular éxito. Verifica los checks del SHA que realmente se integrará.
+- No publiques un piloto, biblioteca o versión sin su autorización. Conserva la versión única del paquete y el footer compartido cuando corresponda. Solo declara publicado con despliegue y comprobación HTTP anónima fechada.
 
-## Validation
+## Documentación y cierre
 
-- Prefer focused tests and certification only for changes and implementations made in the active checkpoint; run broader suites only when that checkpoint's scope or cross-cutting regression risk justifies them.
-- After changing `wrangler.jsonc`, run `pnpm run cf-typegen`.
-- Before committing application changes, run `pnpm run typecheck` and `pnpm run build`; run `git diff --check`.
-- Validate Worker-facing behavior through the real local Cloudflare runtime.
-- Do not deploy unless the user explicitly requests it: `wrangler deploy` publishes directly to `vecidya.com`.
+Consulta `vecidya-platform/docs/STATUS.md`, `PROJECT_STATE.md` y el documento especializado pertinente. `ROADMAP.md` orienta trabajo futuro, no invalida una misión explícita del usuario. Actualiza documentación canónica afectada junto con el código. Respeta el límite documental y evita informes permanentes redundantes.
 
-## Visual assets
-
-- Add photographic or complex raster assets in an optimized modern format (prefer WebP when suitable); keep SVG for vector artwork.
-- Avoid oversized originals and unnecessary duplicates; preserve transparency, dimensions, and visual quality required by the layout.
-- Before removing an original, verify references, build output, asset responses, and visual rendering.
-
-## Versioning and publication policy
-
-- The application version is the `version` field in `vecidya-platform/package.json`; do not duplicate or hard-code release versions in layouts.
-- Public pages, `/app`, and `/app/internal` must render the shared version footer from `app/components/platform-footer.tsx`, including `© 2026 Vecidya`.
-- A version is **published** only after the requested deploy completes and a dated anonymous HTTP check confirms the public domain; code or Git state alone is not publication evidence.
-- Record version, deploy status, migration status, and HTTP evidence in `vecidya-platform/docs/ENVIRONMENTS.md` and the relevant entry in `vecidya-platform/docs/CHANGELOG.md`.
-- Never publish a pilot profile automatically; follow the readiness and authorization gates in `vecidya-platform/docs/ROADMAP.md` and `STATUS.md`.
-
-## References
-
-| Need | File |
-| --- | --- |
-| Repository boundaries | `README.md` |
-| Platform setup and document index | `vecidya-platform/README.md` |
-| Governance, status vocabulary, baseline procedure | `vecidya-platform/docs/GOVERNANCE.md` |
-| Capability matrix and Open Debt | `vecidya-platform/docs/STATUS.md` |
-| Full technical snapshot | `vecidya-platform/docs/PROJECT_STATE.md` |
-| Architecture and boundaries (incl. Vecidya ↔ GHL) | `vecidya-platform/docs/ARCHITECTURE.md` |
-| Repository map and route inventory | `vecidya-platform/docs/STRUCTURE.md` |
-| Data model and migrations | `vecidya-platform/docs/DATABASE.md` |
-| Environments and what is published | `vecidya-platform/docs/ENVIRONMENTS.md` |
-| Tests: inventory, coverage, how to run | `vecidya-platform/docs/TESTING.md` |
-| Future work only | `vecidya-platform/docs/ROADMAP.md` |
-| History | `vecidya-platform/docs/CHANGELOG.md` |
+Cierra todas las operaciones autorizadas posibles. Informa brevemente: cambios, pruebas ejecutadas, commit/PR, estado Git y pendientes reales. Si existe un bloqueo, indica comando u operación, error exacto, solución intentada e intervención mínima necesaria. No declares completado, integrado, desplegado o seguro lo que no hayas comprobado.

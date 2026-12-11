@@ -1,0 +1,370 @@
+Build Pages production	Set up job	﻿2026-12-10T00:26:21.7430136Z Current runner version: '2.338.2'
+Build Pages production	Set up job	2026-12-10T00:26:21.7456204Z ##[group]Runner Image Provisioner
+Build Pages production	Set up job	2026-12-10T00:26:21.7457098Z Hosted Compute Agent
+Build Pages production	Set up job	2026-12-10T00:26:21.7457937Z Version: 20261111.635
+Build Pages production	Set up job	2026-12-10T00:26:21.7458562Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Pages production	Set up job	2026-12-10T00:26:21.7459245Z Build Date: 2026-11-11T01:49:01Z
+Build Pages production	Set up job	2026-12-10T00:26:21.7459950Z Worker ID: {e304564e-7ed6-48a9-a9b2-7a26bf44d15f}
+Build Pages production	Set up job	2026-12-10T00:26:21.7460525Z Region: eastus2
+Build Pages production	Set up job	2026-12-10T00:26:21.7461032Z Cloud: Azure
+Build Pages production	Set up job	2026-12-10T00:26:21.7461533Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:26:21.7464513Z ##[group]Operating System
+Build Pages production	Set up job	2026-12-10T00:26:21.7465426Z Ubuntu
+Build Pages production	Set up job	2026-12-10T00:26:21.7466009Z 26.04.1
+Build Pages production	Set up job	2026-12-10T00:26:21.7466625Z LTS
+Build Pages production	Set up job	2026-12-10T00:26:21.7467266Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:26:21.7468076Z ##[group]Runner Image
+Build Pages production	Set up job	2026-12-10T00:26:21.7468810Z Image: ubuntu-26.04
+Build Pages production	Set up job	2026-12-10T00:26:21.7469271Z Version: 20261129.15.1
+Build Pages production	Set up job	2026-12-10T00:26:21.7470157Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Build Pages production	Set up job	2026-12-10T00:26:21.7471684Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Build Pages production	Set up job	2026-12-10T00:26:21.7472531Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:26:21.7473467Z ##[group]GITHUB_TOKEN Permissions
+Build Pages production	Set up job	2026-12-10T00:26:21.7475994Z Contents: read
+Build Pages production	Set up job	2026-12-10T00:26:21.7476500Z Metadata: read
+Build Pages production	Set up job	2026-12-10T00:26:21.7477027Z ##[endgroup]
+Build Pages production	Set up job	2026-12-10T00:26:21.7479914Z Secret source: Actions
+Build Pages production	Set up job	2026-12-10T00:26:21.7480837Z Cache mode: write
+Build Pages production	Set up job	2026-12-10T00:26:21.7481495Z Prepare workflow directory
+Build Pages production	Set up job	2026-12-10T00:26:21.7760494Z Prepare all required actions
+Build Pages production	Set up job	2026-12-10T00:26:21.7819368Z Getting action download info
+Build Pages production	Set up job	2026-12-10T00:26:22.0823473Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+Build Pages production	Set up job	2026-12-10T00:26:22.1821797Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+Build Pages production	Set up job	2026-12-10T00:26:22.4630035Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Build Pages production	Set up job	2026-12-10T00:26:22.5751207Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Build Pages production	Set up job	2026-12-10T00:26:22.7970709Z Complete job name: Build Pages production
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:26:22.8738976Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8740099Z with:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8740699Z   sparse-checkout: vecidya-platform
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	vecidya-crystal-depth
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8741478Z   repository: hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8744862Z   token: ***
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8745413Z   ssh-strict: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8745912Z   ssh-user: git
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8746404Z   persist-credentials: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8747007Z   clean: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8747791Z   sparse-checkout-cone-mode: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8748464Z   fetch-depth: 1
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8748962Z   fetch-tags: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8749477Z   show-progress: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8749997Z   lfs: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8750479Z   submodules: false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8750979Z   set-safe-directory: true
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:22.8751811Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0732686Z Syncing repository: hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0734881Z ##[group]Getting Git version info
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0735925Z Working directory is '/home/runner/work/Vecidya/Vecidya'
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0737337Z [command]/usr/bin/git version
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0866819Z git version 2.56.1
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0885981Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0899571Z Temporarily overriding HOME='/home/runner/work/_temp/7297c185-0e55-41df-938f-68bcbb609d89' before making global git config changes
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0902711Z Adding repository directory to the temporary git global config as a safe directory
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0905354Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0962474Z Deleting the contents of '/home/runner/work/Vecidya/Vecidya'
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0965527Z ##[group]Initializing the repository
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.0969922Z [command]/usr/bin/git init /home/runner/work/Vecidya/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1046822Z hint: Using 'master' as the name for the initial branch. This default branch name
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1049638Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1051791Z hint: to use in all of your new repositories, which will suppress this warning,
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1053728Z hint: call:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1054955Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1056429Z hint: 	git config --global init.defaultBranch <name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1058063Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1059542Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1061490Z hint: 'development'. The just-created branch can be renamed via this command:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1063238Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1064200Z hint: 	git branch -m <name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1065469Z hint:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1066893Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1069351Z Initialized empty Git repository in /home/runner/work/Vecidya/Vecidya/.git/
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1073269Z [command]/usr/bin/git remote add origin https://github.com/hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1118571Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1120479Z ##[group]Disabling automatic garbage collection
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1122090Z [command]/usr/bin/git config --local gc.auto 0
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1165774Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1168289Z ##[group]Setting up auth
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1170345Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1211641Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1831029Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.1881253Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.2126123Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.2166347Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.2168110Z ##[group]Fetching the repository
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.2175995Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +978b325d58d0ae2a09f49903876d3d04a4b99272:refs/remotes/pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4172352Z From https://github.com/hola675/Vecidya
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4174651Z  * [new ref]         978b325d58d0ae2a09f49903876d3d04a4b99272 -> pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4242435Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4244286Z ##[group]Determining the checkout info
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4245713Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4246924Z ##[group]Setting up sparse checkout
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4249766Z [command]/usr/bin/git sparse-checkout set vecidya-platform vecidya-crystal-depth
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4254409Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4256066Z ##[group]Checking out the ref
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:23.4258087Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/281/merge
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8128445Z Updating files:   0% (1/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8209135Z Updating files:   1% (18/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8214341Z Updating files:   2% (36/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8220945Z Updating files:   3% (53/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8227410Z Updating files:   4% (71/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8234638Z Updating files:   5% (88/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8243463Z Updating files:   6% (106/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8251622Z Updating files:   7% (123/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8259350Z Updating files:   8% (141/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8269867Z Updating files:   9% (158/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8314174Z Updating files:  10% (176/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8357457Z Updating files:  11% (194/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8421376Z Updating files:  12% (211/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8489280Z Updating files:  13% (229/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8519241Z Updating files:  14% (246/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8534385Z Updating files:  15% (264/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8595410Z Updating files:  16% (281/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8674327Z Updating files:  17% (299/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8746523Z Updating files:  18% (316/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8806636Z Updating files:  19% (334/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8833654Z Updating files:  20% (351/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8853083Z Updating files:  21% (369/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8864413Z Updating files:  22% (387/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8928272Z Updating files:  23% (404/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8936598Z Updating files:  24% (422/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8946889Z Updating files:  25% (439/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8955411Z Updating files:  26% (457/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8966573Z Updating files:  27% (474/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8986635Z Updating files:  28% (492/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.8997119Z Updating files:  29% (509/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9005341Z Updating files:  30% (527/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9016952Z Updating files:  31% (545/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9027977Z Updating files:  32% (562/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9036929Z Updating files:  33% (580/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9048374Z Updating files:  34% (597/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9064632Z Updating files:  35% (615/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9074921Z Updating files:  36% (632/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9089708Z Updating files:  37% (650/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9097417Z Updating files:  38% (667/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9105668Z Updating files:  39% (685/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9113846Z Updating files:  40% (702/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9120886Z Updating files:  41% (720/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9129021Z Updating files:  42% (738/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9136289Z Updating files:  43% (755/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9145925Z Updating files:  44% (773/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9155448Z Updating files:  45% (790/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9166386Z Updating files:  46% (808/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9177942Z Updating files:  47% (825/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9201662Z Updating files:  48% (843/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9208049Z Updating files:  49% (860/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9213175Z Updating files:  50% (878/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9218694Z Updating files:  51% (896/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9231755Z Updating files:  52% (913/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9248662Z Updating files:  53% (931/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9264930Z Updating files:  54% (948/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9273156Z Updating files:  55% (966/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9322426Z Updating files:  56% (983/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9570857Z Updating files:  57% (1001/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9577732Z Updating files:  58% (1018/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9585172Z Updating files:  59% (1036/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9600004Z Updating files:  60% (1053/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9607848Z Updating files:  61% (1071/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9615359Z Updating files:  62% (1089/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9626224Z Updating files:  63% (1106/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9660584Z Updating files:  64% (1124/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9670592Z Updating files:  65% (1141/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9679288Z Updating files:  66% (1159/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9725118Z Updating files:  67% (1176/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9779715Z Updating files:  68% (1194/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9804012Z Updating files:  69% (1211/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9820405Z Updating files:  70% (1229/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9870713Z Updating files:  71% (1247/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:26.9954471Z Updating files:  72% (1264/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0022550Z Updating files:  73% (1282/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0085109Z Updating files:  74% (1299/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0129635Z Updating files:  75% (1317/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0137168Z Updating files:  76% (1334/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0144849Z Updating files:  77% (1352/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0156118Z Updating files:  78% (1369/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0168346Z Updating files:  79% (1387/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0184671Z Updating files:  80% (1404/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0198864Z Updating files:  81% (1422/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0208359Z Updating files:  82% (1440/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0216639Z Updating files:  83% (1457/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0227257Z Updating files:  84% (1475/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0235968Z Updating files:  85% (1492/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0244921Z Updating files:  86% (1510/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0253050Z Updating files:  87% (1527/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0262818Z Updating files:  88% (1545/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0273834Z Updating files:  89% (1562/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0284014Z Updating files:  90% (1580/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0301383Z Updating files:  91% (1598/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0315758Z Updating files:  92% (1615/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0328348Z Updating files:  93% (1633/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0346016Z Updating files:  94% (1650/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0358705Z Updating files:  95% (1668/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0371716Z Updating files:  96% (1685/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0379095Z Updating files:  97% (1703/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0385837Z Updating files:  98% (1720/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0407270Z Updating files:  99% (1738/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0407740Z Updating files: 100% (1755/1755)
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0408107Z Updating files: 100% (1755/1755), done.
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0426788Z Note: switching to 'refs/remotes/pull/281/merge'.
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0427072Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0427345Z You are in 'detached HEAD' state. You can look around, make experimental
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0427980Z changes and commit them, and you can discard any commits you make in this
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0428403Z state without impacting any branches by switching back to a branch.
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0428691Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0428874Z If you want to create a new branch to retain commits you create, you may
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0429290Z do so (now or later) by using -c with the switch command. Example:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0429520Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0429632Z   git switch -c <new-branch-name>
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0429797Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0430188Z Or undo this operation with:
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0430346Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0430439Z   git switch -
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0430566Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0430769Z Turn off this advice by setting config variable advice.detachedHead to false
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0431034Z 
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0431542Z HEAD is now at 978b325 Merge 9c461bfbc4e9ced54a26d49adb50ecca8c57546f into aee8deded809886fd55be77f332798a723d12b7e
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0449745Z ##[endgroup]
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0493214Z [command]/usr/bin/git log -1 --format=%H
+Build Pages production	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:27.0516920Z 978b325d58d0ae2a09f49903876d3d04a4b99272
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-10T00:26:27.0744526Z ##[group]Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.0744937Z with:
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.0745151Z   version: 11.21.0
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.0745366Z   dest: ~/setup-pnpm
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.0745587Z   run_install: null
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.0745817Z   package_json_file: package.json
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.0746069Z   standalone: false
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.0746281Z ##[endgroup]
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.1250517Z ##[group]Running self-installer...
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.4544697Z (node:2186) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.4545899Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.5866407Z Progress: resolved 1, reused 0, downloaded 0, added 0
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.5951628Z Packages: +1
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.5952234Z +
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:27.9923131Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:28.1326685Z 
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:28.1327627Z dependencies:
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:28.1328346Z + pnpm 11.21.0 (12.28.0 is available)
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:28.1328844Z 
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:28.2415047Z Done in 973ms
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:28.2633642Z ##[endgroup]
+Build Pages production	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:28.2633921Z Installation Completed!
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-10T00:26:28.3038643Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3038976Z with:
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3039182Z   node-version-file: vecidya-platform/.node-version
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3039425Z   cache: pnpm
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3039647Z   cache-dependency-path: vecidya-platform/pnpm-lock.yaml
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3039905Z   always-auth: false
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3040088Z   check-latest: false
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3041944Z   token: ***
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3042112Z env:
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3042330Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.3042591Z ##[endgroup]
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.4228179Z Node version file is not JSON file
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.4229396Z Resolved vecidya-platform/.node-version as 22.22.0
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.4243194Z Attempting to download 22.22.0...
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.4333630Z (node:2200) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:28.4334663Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:29.2309701Z Acquiring 22.22.0 - x64 from https://github.com/actions/node-versions/releases/download/22.22.0-20981702931/node-22.22.0-linux-x64.tar.gz
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:29.5879517Z Extracting ...
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:29.6000077Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/4afb7a0c-2b84-4f32-a87d-5eb62489d866 -f /home/runner/work/_temp/54884668-dad0-4eaf-90bf-cb0844e4aabf
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:30.2798059Z Adding to the cache ...
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:32.3793659Z ##[group]Environment details
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:32.5771157Z node: v22.22.0
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:32.5771503Z npm: 10.9.4
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:32.5771733Z yarn: 1.22.22
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:32.5772426Z ##[endgroup]
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:32.5788850Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:33.0483635Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:33.1375034Z Cache hit for: node-cache-Linux-x64-pnpm-b79ebbdc43d6d38352b5f83911e4934c50a5eb002e5997f9a866d8a6bfe3b4c7
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:33.1465790Z (node:2200) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:33.6826000Z Received 123841818 of 123841818 (100.0%), 233.9 MBs/sec
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:33.6826532Z Cache Size: ~118 MB (123841818 B)
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:33.6849156Z [command]/usr/bin/tar -xf /home/runner/work/_temp/1ba6ffae-da20-49ef-8102-c3b56031b43a/cache.tzst -P -C /home/runner/work/Vecidya/Vecidya --use-compress-program unzstd
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:34.4986598Z Cache restored successfully
+Build Pages production	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-10T00:26:34.5041918Z Cache restored from key: node-cache-Linux-x64-pnpm-b79ebbdc43d6d38352b5f83911e4934c50a5eb002e5997f9a866d8a6bfe3b4c7
+Build Pages production	Install dependencies	﻿2026-12-10T00:26:34.5315877Z ##[group]Run pnpm install --frozen-lockfile
+Build Pages production	Install dependencies	2026-12-10T00:26:34.5316268Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+Build Pages production	Install dependencies	2026-12-10T00:26:34.5350860Z shell: /usr/bin/bash -e {0}
+Build Pages production	Install dependencies	2026-12-10T00:26:34.5351113Z env:
+Build Pages production	Install dependencies	2026-12-10T00:26:34.5351336Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Build Pages production	Install dependencies	2026-12-10T00:26:34.5351601Z ##[endgroup]
+Build Pages production	Install dependencies	2026-12-10T00:26:34.9852403Z ? Verifying lockfile against supply-chain policies (406 entries)...
+Build Pages production	Install dependencies	2026-12-10T00:26:35.0449438Z Lockfile is up to date, resolution step is skipped
+Build Pages production	Install dependencies	2026-12-10T00:26:35.0987879Z Progress: resolved 1, reused 0, downloaded 0, added 0
+Build Pages production	Install dependencies	2026-12-10T00:26:35.1399009Z Packages: +262
+Build Pages production	Install dependencies	2026-12-10T00:26:35.1415127Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Build Pages production	Install dependencies	2026-12-10T00:26:35.6383226Z Packages are hard linked from the content-addressable store to the virtual store.
+Build Pages production	Install dependencies	2026-12-10T00:26:35.6384848Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+Build Pages production	Install dependencies	2026-12-10T00:26:35.6385806Z   Virtual store is at:             node_modules/.pnpm
+Build Pages production	Install dependencies	2026-12-10T00:26:36.1012781Z Progress: resolved 262, reused 262, downloaded 0, added 175
+Build Pages production	Install dependencies	2026-12-10T00:26:36.3004585Z Progress: resolved 262, reused 262, downloaded 0, added 262, done
+Build Pages production	Install dependencies	2026-12-10T00:26:40.7555071Z ✓ Lockfile passes supply-chain policies (406 entries in 5.7s)
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0741612Z 
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0742555Z dependencies:
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0743211Z + @react-router/node 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0743726Z + @react-router/serve 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0744303Z + better-auth 1.7.14
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0744757Z + drizzle-orm 0.45.4
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0745154Z + isbot 5.2.2
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0745532Z + react 19.3.1
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0745958Z + react-dom 19.3.1
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0746437Z + react-router 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0746748Z 
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0746993Z devDependencies:
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0747705Z + @cloudflare/vite-plugin 1.65.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0749058Z + @fontsource/arimo 5.3.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0749541Z + @react-router/dev 8.5.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0750029Z + @tailwindcss/vite 4.3.3
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0750474Z + @types/node 26.6.5
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0750970Z + @types/react 19.3.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0752339Z + @types/react-dom 19.3.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0752808Z + drizzle-kit 0.31.11
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0753220Z + esbuild 0.28.2
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0753632Z + pdfkit 0.20.2
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0754055Z + playwright 1.63.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0754456Z + tailwindcss 4.3.3
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0754836Z + typescript 7.0.2
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0756025Z + vite 8.3.5
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0757063Z + wrangler 4.152.0
+Build Pages production	Install dependencies	2026-12-10T00:26:41.0757354Z 
+Build Pages production	Install dependencies	2026-12-10T00:26:41.1967019Z Done in 6.6s using pnpm v11.21.0
+Build Pages production	Build Pages production	﻿2026-12-10T00:26:41.3496389Z ##[group]Run node scripts/build-pages.mjs production
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3496772Z ^[[36;1mnode scripts/build-pages.mjs production^[[0m
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3526804Z shell: /usr/bin/bash -e {0}
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3527028Z env:
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3527250Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3527697Z ##[endgroup]
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3749323Z node:internal/modules/cjs/loader:1386
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3750184Z   throw err;
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3750508Z   ^
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3750634Z 
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3751078Z Error: Cannot find module '/home/runner/work/Vecidya/Vecidya/vecidya-crystal-depth/scripts/build-pages.mjs'
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3751642Z     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3752075Z     at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3752478Z     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3752867Z     at Function._load (node:internal/modules/cjs/loader:1192:37)
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3753361Z     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3753717Z     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3754151Z     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3754549Z     at node:internal/main/run_main_module:36:49 {
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3754804Z   code: 'MODULE_NOT_FOUND',
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3755018Z   requireStack: []
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3755198Z }
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3755294Z 
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3755368Z Node.js v22.22.0
+Build Pages production	Build Pages production	2026-12-10T00:26:41.3783498Z ##[error]Process completed with exit code 1.
+Build Pages production	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-10T00:26:41.3865148Z Post job cleanup.
+Build Pages production	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-10T00:26:41.4402493Z Pruning is unnecessary.
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-10T00:26:41.4540489Z Post job cleanup.
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5381972Z [command]/usr/bin/git version
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5405379Z git version 2.56.1
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5448279Z Temporarily overriding HOME='/home/runner/work/_temp/d9c3bcd8-9253-415d-b1e2-de669fc3b883' before making global git config changes
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5450000Z Adding repository directory to the temporary git global config as a safe directory
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5451251Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5491284Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5544521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.5989456Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.6023371Z http.https://github.com/.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.6033717Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Build Pages production	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-10T00:26:41.6073037Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build Pages production	Complete job	﻿2026-12-10T00:26:41.6534897Z Cleaning up orphan processes
+Build Pages production	Complete job	2026-12-10T00:26:41.6892655Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,202 @@
+Typecheck, build and unit regression	Set up job	﻿2026-12-09T23:37:45.9653130Z Current runner version: '2.338.2'
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9683495Z ##[group]Runner Image Provisioner
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9684316Z Hosted Compute Agent
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9684846Z Version: 20261111.635
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9685349Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9686021Z Build Date: 2026-11-11T01:49:01Z
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9686635Z Worker ID: {f0ac2e86-570f-4466-9e6b-846dcd438280}
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9687266Z Region: westus2
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9687722Z Cloud: Azure
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9688189Z ##[endgroup]
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9689715Z ##[group]Operating System
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9690281Z Ubuntu
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9691435Z 26.04.1
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9691914Z LTS
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9692374Z ##[endgroup]
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9692909Z ##[group]Runner Image
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9693485Z Image: ubuntu-26.04
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9694067Z Version: 20261129.15.1
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9694943Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9696429Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9697285Z ##[endgroup]
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9698224Z ##[group]GITHUB_TOKEN Permissions
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9700984Z Contents: read
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9701630Z Metadata: read
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9702104Z ##[endgroup]
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9704037Z Secret source: Actions
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9704893Z Cache mode: write
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:45.9705471Z Prepare workflow directory
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:46.0105189Z Prepare all required actions
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:46.0192786Z Getting action download info
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:46.4765863Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:46.6018277Z Download action repository 'pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda' (SHA:a7487c7e89a18df4991f7f222e4898a00d66ddda)
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:46.8593706Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:46.9607140Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Typecheck, build and unit regression	Set up job	2026-12-09T23:37:47.1735270Z Complete job name: Typecheck, build and unit regression
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-09T23:37:47.2613977Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2615772Z with:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2616569Z   repository: hola675/Vecidya
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2623720Z   token: ***
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2624516Z   ssh-strict: true
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2625337Z   ssh-user: git
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2626203Z   persist-credentials: true
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2627074Z   clean: true
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2627848Z   sparse-checkout-cone-mode: true
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2628829Z   fetch-depth: 1
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2629691Z   fetch-tags: false
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2630531Z   show-progress: true
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2631512Z   lfs: false
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2632243Z   submodules: false
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2633112Z   set-safe-directory: true
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.2634334Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4943410Z Syncing repository: hola675/Vecidya
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4946398Z ##[group]Getting Git version info
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4947928Z Working directory is '/home/runner/work/Vecidya/Vecidya'
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4950250Z [command]/usr/bin/git version
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4951654Z git version 2.56.1
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4955272Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4961011Z Temporarily overriding HOME='/home/runner/work/_temp/11d8367f-3b0b-4b6f-bdbb-c47e26e9134c' before making global git config changes
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4964470Z Adding repository directory to the temporary git global config as a safe directory
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4967341Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4971586Z Deleting the contents of '/home/runner/work/Vecidya/Vecidya'
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4974394Z ##[group]Initializing the repository
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.4976530Z [command]/usr/bin/git init /home/runner/work/Vecidya/Vecidya
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5047235Z hint: Using 'master' as the name for the initial branch. This default branch name
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5049310Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5051236Z hint: to use in all of your new repositories, which will suppress this warning,
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5053046Z hint: call:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5054268Z hint:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5055757Z hint: 	git config --global init.defaultBranch <name>
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5057511Z hint:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5059373Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5063125Z hint: 'development'. The just-created branch can be renamed via this command:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5065418Z hint:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5067095Z hint: 	git branch -m <name>
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5068585Z hint:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5070440Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5073719Z Initialized empty Git repository in /home/runner/work/Vecidya/Vecidya/.git/
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5078141Z [command]/usr/bin/git remote add origin https://github.com/hola675/Vecidya
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5115985Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5118100Z ##[group]Disabling automatic garbage collection
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5121314Z [command]/usr/bin/git config --local gc.auto 0
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5157247Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5159245Z ##[group]Setting up auth
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5161723Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5201517Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5627729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5663864Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5894707Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5929542Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5931299Z ##[group]Fetching the repository
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:47.5938294Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +704b03bdd774cbf5cc2ddb394cc0066275c639cd:refs/remotes/pull/281/merge
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8212182Z From https://github.com/hola675/Vecidya
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8212844Z  * [new ref]         704b03bdd774cbf5cc2ddb394cc0066275c639cd -> pull/281/merge
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8215827Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8216309Z ##[group]Determining the checkout info
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8218715Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8224760Z [command]/usr/bin/git sparse-checkout disable
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8267176Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8292234Z ##[group]Checking out the ref
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:49.8295496Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/281/merge
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0625037Z Note: switching to 'refs/remotes/pull/281/merge'.
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0625595Z 
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0625859Z You are in 'detached HEAD' state. You can look around, make experimental
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0626490Z changes and commit them, and you can discard any commits you make in this
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0627137Z state without impacting any branches by switching back to a branch.
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0627523Z 
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0627868Z If you want to create a new branch to retain commits you create, you may
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0628531Z do so (now or later) by using -c with the switch command. Example:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0629262Z 
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0629434Z   git switch -c <new-branch-name>
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0629723Z 
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0629886Z Or undo this operation with:
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0630137Z 
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0630289Z   git switch -
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0630472Z 
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0630883Z Turn off this advice by setting config variable advice.detachedHead to false
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0631191Z 
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0631519Z HEAD is now at 704b03b Merge 38da66e745d4ff3ae4037ea9a2a230ce8ab14a2f into aee8deded809886fd55be77f332798a723d12b7e
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0644492Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0796739Z [command]/usr/bin/git log -1 --format=%H
+Typecheck, build and unit regression	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:50.0819145Z 704b03bdd774cbf5cc2ddb394cc0066275c639cd
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-09T23:37:50.1030560Z ##[group]Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1031111Z with:
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1031345Z   version: 11.21.0
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1031570Z   dest: ~/setup-pnpm
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1031801Z   run_install: null
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1032056Z   package_json_file: package.json
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1032313Z   standalone: false
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1032553Z ##[endgroup]
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.1535248Z ##[group]Running self-installer...
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.4688059Z (node:2185) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.4689273Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.5901623Z Progress: resolved 1, reused 0, downloaded 0, added 0
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.5975350Z Packages: +1
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.9697096Z +
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:50.9697575Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:51.0082290Z 
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:51.0082635Z dependencies:
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:51.0082958Z + pnpm 11.21.0 (12.28.0 is available)
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:51.0083160Z 
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:51.0102661Z Done in 712ms
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:51.1813853Z ##[endgroup]
+Typecheck, build and unit regression	Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:51.1814251Z Installation Completed!
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-09T23:37:51.1956544Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1956867Z with:
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1957083Z   node-version-file: vecidya-platform/.node-version
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1957337Z   cache: pnpm
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1957535Z   cache-dependency-path: pnpm-lock.yaml
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1957763Z   always-auth: false
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1957944Z   check-latest: false
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1959735Z   token: ***
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1959910Z env:
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1960132Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.1960395Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.3060403Z Node version file is not JSON file
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.3061649Z Resolved vecidya-platform/.node-version as 22.22.0
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.3091787Z Attempting to download 22.22.0...
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.3174724Z (node:2199) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.3175488Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:51.7869436Z Acquiring 22.22.0 - x64 from https://github.com/actions/node-versions/releases/download/22.22.0-20981702931/node-22.22.0-linux-x64.tar.gz
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:52.1676276Z Extracting ...
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:52.1779625Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/d4e275a3-977f-4482-a7d2-506535b84db5 -f /home/runner/work/_temp/d144f6fb-7c0a-4c60-b179-bab575a8cd34
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:52.8227778Z Adding to the cache ...
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:54.8733194Z ##[group]Environment details
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:55.0600202Z node: v22.22.0
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:55.0600585Z npm: 10.9.4
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:55.0611539Z yarn: 1.22.22
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:55.0612202Z ##[endgroup]
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:55.0617702Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:55.5094103Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+Typecheck, build and unit regression	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-09T23:37:55.5260986Z ##[error]Some specified paths were not resolved, unable to cache dependencies.
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	﻿2026-12-09T23:37:55.5505709Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5506042Z with:
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5506249Z   name: production-isolation-local-worker-log
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5506581Z   path: vecidya-platform/test-results/production-isolation/worker.log
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5506877Z   retention-days: 7
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5507072Z   if-no-files-found: warn
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5507272Z   compression-level: 6
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5507459Z   overwrite: false
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5507648Z   include-hidden-files: false
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5507846Z env:
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5508045Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.5508297Z ##[endgroup]
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.6821017Z (node:2250) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.6822003Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Typecheck, build and unit regression	Preserve local production-isolation Worker log	2026-12-09T23:37:55.6865766Z ##[warning]No files were found with the provided path: vecidya-platform/test-results/production-isolation/worker.log. No artifacts will be uploaded.
+Typecheck, build and unit regression	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	﻿2026-12-09T23:37:55.7016365Z Post job cleanup.
+Typecheck, build and unit regression	Post Run pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda	2026-12-09T23:37:55.7546208Z Pruning is unnecessary.
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-09T23:37:55.7646828Z Post job cleanup.
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8375681Z [command]/usr/bin/git version
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8417236Z git version 2.56.1
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8451599Z Temporarily overriding HOME='/home/runner/work/_temp/a51bbd7a-4ef7-41e9-8b58-c241bf917479' before making global git config changes
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8462176Z Adding repository directory to the temporary git global config as a safe directory
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8463196Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Vecidya/Vecidya
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8506231Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8545652Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8878525Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8914695Z http.https://github.com/.extraheader
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8926002Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Typecheck, build and unit regression	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-09T23:37:55.8971935Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Typecheck, build and unit regression	Complete job	﻿2026-12-09T23:37:55.9447222Z Cleaning up orphan processes
+Typecheck, build and unit regression	Complete job	2026-12-09T23:37:55.9757844Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
