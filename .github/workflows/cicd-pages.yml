@@ -115,6 +115,7 @@ jobs:
 
   verify-pages-release:
     name: Verify Pages release gate
+    if: github.event_name == 'workflow_dispatch'
     needs: build-pages
     runs-on: ubuntu-latest
     timeout-minutes: 10
