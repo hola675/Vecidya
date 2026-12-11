@@ -12,6 +12,10 @@
 
 Comandos principales desde `vecidya-platform/`: `pnpm run build:release:staging`, `pnpm run build:release:production`, `pnpm run verify:release -- <target>`, `pnpm run deploy:dry-run:<target>`, `pnpm run build:desig`, `pnpm run verify:desig`, `pnpm run deploy:dry-run:desig`. Para D1 local: aplicar `wrangler.cicd-test.jsonc` a `.wrangler/cicd-d1-test` y ejecutar `node scripts/verify-d1-release.mjs --target staging --local --persist-to .wrangler/cicd-d1-test`. Ninguno de estos comandos de build/dry-run conecta Workers Builds o publica.
 
+## PRODUCT-EVOLUTION-001-B — E2E multiempresa con invitación (RAN local, 2026-12-08)
+
+`product-evolution-001-b-multi-organization-check.mjs` pasó en Worker Wrangler con D1 local aislada y datos de autenticación sintéticos. El arnés crea una invitación válida, crea la primera organización por el flujo autorizado y usa la segunda organización/membresía solo como fixture local porque la creación real requiere licencia activa. Guarda borradores, cambia y restaura la organización activa, y comprueba perfiles y tarjetas de servicios en ambas direcciones. El cleanup verificó cero usuarios, invitadores, organizaciones e invitaciones de los fixtures. No se inventó licencia, no se debilitó ningún guard y no hubo D1 remota ni despliegue. El contenido del test queda preservado idénticamente en la rama reconciliada.
+
 ## APP-MINI-ROUTE-01 — editor canónico y conversión V2 (RAN local, 2026-11-22)
 
 Sobre `feat/app-mini-vecindario-v2-route-01`, sincronizada con `main@ed44ede5` antes del cambio. `/app/miniweb` registra el editor V2; `/app/miniweb-v2` redirige preservando `site`; el editor usa la ruta canónica para seleccionar sitio y recuperar conflictos. `/vecindario/:slug` sirve el snapshot V2 tras conversión/publicación explícita y preserva V1 como fallback para perfiles aún no convertidos.
