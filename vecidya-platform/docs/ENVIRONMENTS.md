@@ -36,6 +36,10 @@ La infraestructura confirmada por el responsable es:
 - Cloudflare Workers Builds GitHub linkage, instalación de GitHub App, proyectos Pages, production branch, root paths reales, include/exclude patterns, previews, build/deploy/preview commands, Deploy Hooks, toggles automáticos y deployments/Version IDs activos: **NO VERIFICADOS**. Debe validarlos el responsable en el panel sin compartir secrets/URLs de Hook. Los docs oficiales indican que estos campos se almacenan en Cloudflare, no en Wrangler config; Builds recientes no prueban cuál Version ID sirve tráfico.
 - El ledger D1 staging/producción, `0046` y backfill sobre datos V2 preexistentes, R2 operacional en staging, bookmarks, secretos runtime, correo y resolución de dominios actuales siguen **NO VERIFICADOS**. El script gate consulta el ledger solo desde Deploy command; no lo ejecuta ni migra automáticamente. No hubo `wrangler deploy`, `--remote`, HTTP productiva ni modificación de recursos externos.
 
+## CONSOLIDACIÓN REPOSITORIO — PR #280 mergeado, PR #278 integrado (2026-12-07)
+
+PR #280 (`feat/app-mini-consolidation-01`) mergeado en `main@aee8dede` mediante merge commit; PR #278 reconocido como integrado. Rama remota reducida a solo `main`; ramas secundarias y worktrees de consolidación retirados; cero stashes; working tree limpio. typecheck, build y suite unitaria PASS sobre `main`; CI GitHub SUCCESS. Migración `0046` aplicada solo en D1 local; sin D1/R2 remotas, sin deploy, sin HTTP pública nueva, sin secrets reales. Commit `427f8725` permanece en worktree separado, no integrado en `main`.
+
 ## DIAG-V9-F05.1 — certificación local, no publicada (2026-11-30)
 
 La rama existente `feat/diagnostic-f05-01` integra `origin/main@fac67f90` por `cbae5cc2`; no se publicó ni se abrió PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP público fechado. F05-01/F06-01/F06-02 no generan migración de aplicación ni modifican `wrangler.jsonc`.
