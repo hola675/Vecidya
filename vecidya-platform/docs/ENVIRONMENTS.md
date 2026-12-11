@@ -1,3 +1,45 @@
+## VEC-CONSOLIDATION-01 — merge Git y validación local, no publicación (2026-12-08)
+
+PR #280 se integró en `main@aee8deded809886fd55be77f332798a723d12b7e`; PR #278 también quedó integrada. La versión de aplicación no se incrementó. No se ejecutó deploy manual, no se aplicó ninguna migración remota ni se hizo HTTP pública fechada; por tanto, estos cambios no se declaran publicados. Los workflows, deployments y webhooks de GitHub consultados no muestran una ruta de despliegue, pero no se pudo consultar Workers Builds en Cloudflare por falta de autenticación de solo lectura; no se afirma que un auto-deploy externo esté descartado.
+
+Las pruebas Worker de aislamiento productivo y multiempresa usaron Wrangler local, bindings/persistencia D1 local y secretos/datos exclusivamente sintéticos. La cadena local llegó a `0046`; el estado del ledger remoto, los datos V2 preexistentes y cualquier backfill remoto siguen **NO VERIFICADOS**. Diagnóstico V9 continúa desactivado, sin claves operativas; merge y CI no alteran su estado de activación.
+
+La CI del PR #280 tuvo cuatro workflows SUCCESS y Diagnostic V9 W5/F04 scoring + correlation SKIPPED. Estos resultados certifican solo los checks enumerados sobre el candidato, no despliegue, release, estado remoto de Cloudflare ni readiness integral.
+
+## VEC-CICD-01 — estado de preparación GitHub → Cloudflare (2026-12-09)
+
+**Estado: PREPARADO Y VALIDADO LOCALMENTE; Workers Builds / Pages NO CONECTADO/NO VERIFICADO; NO DESPLEGADO.** Versión de aplicación continúa `0.9.2`. La main de referencia es `aee8deded809886fd55be77f332798a723d12b7e`. La preparación incluye scripts CI/CD, package.json de crystal-depth, y configuración de Pages para la biblioteca.
+
+### Configuración versionada y comandos certificados para Cloudflare
+
+La infraestructura confirmada por el responsable es:
+
+| Objeto | Tipo | Proyecto | Rama | Root directory | Build command | Build output / Deploy command | Watch paths | Preview / Auto-deploy |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Biblioteca (`vecidya-biblioteca`) | **Pages** | `hola675/Vecidya` | `main` | `vecidya-crystal-depth` | `node scripts/build-pages.mjs production` | `dist` (Pages output) | `vecidya-crystal-depth/**` | Preview builds: **desactivado**; auto-deploy producción: **desactivado** |
+| Plataforma (`vecidya-platform`) | **Workers** | `hola675/Vecidya` | `main` | `vecidya-platform` | `pnpm run build:release:production` | `node scripts/deploy-platform.mjs --target production` (wrapper protegido) | `vecidya-platform/**` | Preview builds: **desactivado**; Disable builds: **activado** |
+
+**Detalles críticos:**
+
+- **Biblioteca (Pages):** usa `build-pages.mjs` que ejecuta verificación de paquete (`verify:pages`), manifest SHA, y gate de publicación (`verify:pages:release`) que exige `desig-publication-approval.json` con `status=approved`, hash coincidente, aprobaciones editorial/visual `true`, árbol limpio y `target=production`. El script bloquea publicación si no hay aprobación humana. `wrangler.desig.jsonc` se mantiene como referencia para Worker alternativo pero **no se usa** en Pages.
+- **Plataforma (Workers):** `deploy-platform.mjs` ejecuta `verify-platform-release.mjs`, `verify-d1-release.mjs` (preflight D1 fail-closed) y exige `VECIDYA_PRODUCTION_AUTO_DEPLOY_ENABLED=true` en el entorno Cloudflare Build. El comando de deploy es `wrangler deploy build/server/index.js --config wrangler.jsonc` (producción) o `--env staging` (staging). **No** se usa `wrangler deploy` directamente como comando del panel; el wrapper Node protege los gates.
+- **Root directory de biblioteca:** `vecidya-crystal-depth` (independiente de `vecidya-platform`). El script `build-pages.mjs` lee la fuente Crystal desde su propio árbol; no requiere `vecidya-platform` para compilar.
+- **Watch paths:** Pages vigila `vecidya-crystal-depth/**`; Workers vigila `vecidya-platform/**`. Cambios compartidos en lockfile/runtime no disparan builds cruzados.
+- **Dominio biblioteca:** `https://desig.vecidya.com/biblioteca` (configurado en Pages custom domains).
+- **Disable builds / Preview builds:** ambos **desactivados** hasta aprobación humana y verificación de CI.
+
+### Controles y verificaciones aún externas
+
+- `vecidya-platform/wrangler.jsonc` declara producción `vecidya-platform`/D1 `vecidya-prod` (`8edc3f04-258e-4c29-9f33-76fec3d25042`)/R2 `vecidya-business-media-prod`, rutas `vecidya.com/*` y `www.vecidya.com/*`, Cron `17 3 * * *`, Gmail, funnel y purga activos. Staging declara `vecidya-platform-staging`/D1 `vecidya-staging` (`d4af6ebc-97c5-42f6-ad3a-51551021e591`)/R2 `vecidya-business-media-staging`, sin routes/Cron, email fake y switches cerrados. Son valores del repo; existencia/configuración efectiva remota **NO VERIFICADAS**. El binding R2 de staging contradice el último registro remoto del 2026-10-26.
+- La API de GitHub no muestra protección clásica de `main` ni rulesets (`Branch not protected`, lista vacía). No se configuraron reglas remotas. Los checks estables candidatos son `Main integration quality / Typecheck, build and unit regression`, `Crystal Depth contract QA / Crystal Depth contract QA gate`, `Aprende quality / Aprende quality gate`, `Aprende public QA / Aprende public QA gate` y `Vecidya UX R2 public browser QA / Vecidya UX R2 gate`; deben observarse en GitHub y hacerse obligatorios antes de activar Builds.
+- Los archivos de workflow locales fijan Node `.node-version=22.22.0`, pnpm `11.21.0` y SHA de acciones; no se empujaron, por tanto no se atribuye un run CI a este candidato. Un registro histórico de ENVIRONMENTS que decía “no hay CI GitHub Actions” (2026-10-19) queda como foto histórica y no describe el árbol actual, donde hay ocho workflows versionados.
+- Cloudflare Workers Builds GitHub linkage, instalación de GitHub App, proyectos Pages, production branch, root paths reales, include/exclude patterns, previews, build/deploy/preview commands, Deploy Hooks, toggles automáticos y deployments/Version IDs activos: **NO VERIFICADOS**. Debe validarlos el responsable en el panel sin compartir secrets/URLs de Hook. Los docs oficiales indican que estos campos se almacenan en Cloudflare, no en Wrangler config; Builds recientes no prueban cuál Version ID sirve tráfico.
+- El ledger D1 staging/producción, `0046` y backfill sobre datos V2 preexistentes, R2 operacional en staging, bookmarks, secretos runtime, correo y resolución de dominios actuales siguen **NO VERIFICADOS**. El script gate consulta el ledger solo desde Deploy command; no lo ejecuta ni migra automáticamente. No hubo `wrangler deploy`, `--remote`, HTTP productiva ni modificación de recursos externos.
+
+## CONSOLIDACIÓN REPOSITORIO — PR #280 mergeado, PR #278 integrado (2026-12-07)
+
+PR #280 (`feat/app-mini-consolidation-01`) mergeado en `main@aee8dede` mediante merge commit; PR #278 reconocido como integrado. Rama remota reducida a solo `main`; ramas secundarias y worktrees de consolidación retirados; cero stashes; working tree limpio. typecheck, build y suite unitaria PASS sobre `main`; CI GitHub SUCCESS. Migración `0046` aplicada solo en D1 local; sin D1/R2 remotas, sin deploy, sin HTTP pública nueva, sin secrets reales. Commit `427f8725` permanece en worktree separado, no integrado en `main`.
+
 ## DIAG-V9-F05.1 — certificación local, no publicada (2026-11-30)
 
 La rama existente `feat/diagnostic-f05-01` integra `origin/main@fac67f90` por `cbae5cc2`; no se publicó ni se abrió PR. Versión de aplicación `0.9.2`, no publicada: sin deploy ni HTTP público fechado. F05-01/F06-01/F06-02 no generan migración de aplicación ni modifican `wrangler.jsonc`.

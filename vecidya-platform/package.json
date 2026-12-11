@@ -11,16 +11,34 @@
     }
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "build": "react-router build",
+    "build:release:staging": "pnpm run build && node scripts/write-release-manifest.mjs staging",
+    "build:release:production": "pnpm run build && node scripts/write-release-manifest.mjs production",
     "dev": "react-router dev",
     "dev:local-demo": "node scripts/local-demo-env.mjs dev",
     "seed:local-demo": "node scripts/local-demo-seed.mjs",
     "status:local-demo": "node scripts/local-demo-env.mjs status",
     "review:local-demo": "node scripts/ux-r4-local-review.mjs",
     "ux:verify-http": "node scripts/ux-verify-http.mjs",
+    "verify:release": "node scripts/verify-platform-release.mjs",
+    "verify:d1-release": "node scripts/verify-d1-release.mjs",
+    "verify:deployment": "node scripts/verify-deployment.mjs",
+    "deploy:staging": "node scripts/deploy-platform.mjs --target staging",
+    "deploy:production": "node scripts/deploy-platform.mjs --target production",
+    "deploy:dry-run": "node scripts/deploy-platform.mjs --dry-run",
+    "deploy:dry-run:staging": "pnpm run build:release:staging && node scripts/deploy-platform.mjs --target staging --dry-run",
+    "deploy:dry-run:production": "pnpm run build:release:production && node scripts/deploy-platform.mjs --target production --dry-run",
+    "build:desig": "node scripts/build-desig.mjs",
+    "build:desig:production": "node scripts/build-desig.mjs production",
+    "verify:desig": "node scripts/verify-desig-package.mjs",
+    "verify:desig:release": "node scripts/verify-desig-release.mjs",
+    "deploy:desig": "node scripts/deploy-desig.mjs",
+    "deploy:dry-run:desig": "pnpm run build:desig && node scripts/deploy-desig.mjs --dry-run",
+    "test:e2e:desig-worker": "node tests/e2e/desig-worker-qa.mjs",
+    "test:release-gates": "node --test tests/scripts/release-gates.test.mjs",
     "start": "react-router-serve ./build/server/index.js",
     "test:e2e": "node tests/e2e/run-local-e2e.mjs",
     "test:e2e:aprende-public": "node --experimental-strip-types --import ./tests/unit/register-ts.mjs tests/e2e/aprende-public-qa-check.mjs",
@@ -66,6 +84,6 @@
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "wrangler": "^4.152.0"
+    "wrangler": "4.152.0"
   }
 }

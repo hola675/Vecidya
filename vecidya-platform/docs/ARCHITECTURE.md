@@ -1,5 +1,15 @@
 # Arquitectura de Vecidya
 
+## VEC-CICD-01 — fronteras de build/deploy (candidato local, 2026-12-08)
+
+- El repositorio contiene dos artefactos con ciclo de release separado: `vecidya-platform` (React Router SSR en Worker `vecidya-platform`, D1/R2 por entorno) y la fuente estática `vecidya-crystal-depth` empaquetada como Worker `vecidya-desig`. CRM Portal queda fuera. Los nombres/targets de Wrangler son contratos versionados, no evidencia de Workers existentes o desplegados.
+- Para conservar la política del repositorio de desarrollar dentro de `vecidya-platform/` y un único PNPM lockfile, el comando de Workers Builds de `vecidya-desig` usa root `vecidya-platform` y el empaquetador lee su fuente hermana `../vecidya-crystal-depth`; watch paths deben incluir ambos árboles y el manifiesto/lockfile. No se modificó la fuente Crystal ni su build antiguo (que copia `docs/` y todo `assets/`); el empaquetador candidato evita ejecutarlo.
+- CI GitHub solo valida. Workers Builds es el mecanismo CD objetivo pero la conexión y sus disparadores son externos y **NO VERIFICADOS**. Los scripts deploy están separados y fail-closed; no se configuran dominios, bindings, secrets ni migraciones en el build.
+- La plataforma sirve `/__version` desde Worker para relacionar `sourceSha`, target y `CF_VERSION_METADATA` (`Version ID`). El cliente contiene solo `__release.json` con digest de assets. La biblioteca usa su manifest SHA independiente. Los smoke scripts comparan el SHA esperado; un build reciente no demuestra qué Version ID sirve tráfico.
+- La precondición D1 se ejecuta dentro del deploy command, con `--remote` explícito de solo lectura; build/typecheck no consultan Cloudflare. La publicación está además separada de la aplicación de migraciones y del rollback de datos.
+
+Estado: la revisión local ejecutó typecheck/build, gates unitarios y Wrangler/Worker locales; no ejecutó GitHub Actions en el nuevo commit, no conectó Workers Builds, no consultó recursos remotos ni publicó.
+
 ## Diagnostic V9 — resultado anónimo y attestation (F07-L3-ADR, 2026-11-03)
 
 **Contrato e implementación integrados por PR #236 (`main@4ead64a0`); configuración operativa pendiente.** El servidor vuelve a ejecutar autoritativamente el replay transitorio de F07-L2 y produce un resultado canónico sin persistir respuestas individuales anónimas en D1. El resultado firmado se conserva solo localmente por un máximo de 24 horas; el borrador local se elimina después de guardar el resultado. Guardar un informe autenticado se mantiene fuera de este gate y no recalcula el scoring.

@@ -18,6 +18,22 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (url.pathname === "/__version") {
+      const releaseUrl = new URL("/__release.json", url);
+      const releaseResponse = await env.ASSETS.fetch(releaseUrl);
+      if (!releaseResponse.ok) {
+        return Response.json({ error: "release_metadata_unavailable" }, { status: 503, headers: { "cache-control": "no-store" } });
+      }
+
+      const release = await releaseResponse.json() as Record<string, unknown>;
+      return Response.json({
+        ...release,
+        versionId: env.CF_VERSION_METADATA.id,
+        versionTag: env.CF_VERSION_METADATA.tag,
+        versionTimestamp: env.CF_VERSION_METADATA.timestamp,
+      }, { headers: { "cache-control": "no-store" } });
+    }
+
     const routerContext = new RouterContextProvider();
     routerContext.set(cloudflareContext, { env, ctx });
 

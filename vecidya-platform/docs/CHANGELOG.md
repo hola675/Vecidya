@@ -1,3 +1,27 @@
+## 2026-12-08 — VEC-CONSOLIDATION-01 integrada en Git, no publicada
+
+- PR #280 se integró con merge commit `aee8deded809886fd55be77f332798a723d12b7e`; PR #278 quedó también reconocida como integrada (merge commit `146e8152048f47b37e151d1337334232ead7603f`). Las ramas de consolidación y secundarias reconciliadas se retiraron; `main` es la única rama local/remota efectiva y conserva la ascendencia original.
+- En el candidato de PR #280 pasaron typecheck, build, unitarias, MiniWeb V2 conversion, Privacy Gate y aislamiento productivo Worker Wrangler local. En el cierre local también pasó `product-evolution-001-b-multi-organization-check.mjs` con invitación sintética, D1 aislada y sólo borradores; no se inventó licencia ni se debilitó autorización. Los detalles y límites están en `docs/TESTING.md`.
+- GitHub Actions del PR #280: Main integration quality, Crystal Depth contract QA, Aprende public QA y Vecidya UX R2 public browser QA **SUCCESS**. Diagnostic V9 W5/F04 scoring + correlation **SKIPPED**, no PASS.
+- No se ejecutó deploy manual ni migración remota; no hubo cambio de versión ni activación de Diagnóstico V9. GitHub Actions, la API de deployments de GitHub y los webhooks consultados no muestran una ruta de deploy; el historial de Workers Builds de Cloudflare no pudo verificarse por falta de autenticación de solo lectura. No se declara publicación ni se afirma que un auto-deploy externo esté descartado.
+
+## 2026-12-08 — VEC-CICD-01 preparado localmente, no conectado
+
+- Preparó scripts target-specific de build/manifest/dry-run/deploy/verify para staging y production de `vecidya-platform`, incluyendo `__version` con SHA/Cloudflare Version Metadata y preflight D1 de solo lectura fail-closed. Las migraciones no se aplican automáticamente.
+- Preparó el paquete estático candidato `vecidya-desig`, un manifest SHA, allowlist sin docs/QA/candidatos y un guard de publicación; el contenido actual sigue `PREPARED_NOT_PUBLISHABLE`. Se conservó la ruta de fuente Crystal sin modificar.
+- Reforzó GitHub Actions con Node/PNPM/acciones fijados, job general no omitido en ramas V9 y gates de aplicaciones estables. Solo validación local; no push, PR, runs GitHub, conexión Workers Builds ni deploy.
+- Evidencia local: cf-typegen/typecheck/build, 2138 unitarias, 5 tests de gate, R1 16/16, R2 fuente 93/93, R2 Worker Chromium y aislamiento local PASS; D1 `0000–0046` sintética, sin remoto. Versión `0.9.2` sin incremento.
+- La conexión/trigger Cloudflare, protection de main, existencia de Workers/Pages, ledger y Version IDs activos siguen sin verificar. Diagnóstico V9 permanece desactivado; flags productivos y Cron conservados.
+
+## 2026-12-07 — CONSOLIDACIÓN REPOSITORIO — PR #280 mergeado, PR #278 integrado
+
+- PR #280 (`feat/app-mini-consolidation-01`) mergeado en `main@aee8dede` mediante merge commit; PR #278 (editor MiniWeb V2 canónico `/app/miniweb`, `/vecindario/:slug`) reconocido como integrado y sus commits `392eaffe`, `146e8152`, `8243b932`, `7bfc0276` son ancestros de `main`.
+- Rama remota reducida a solo `main`; ramas secundarias y worktrees de consolidación retirados; cero stashes; working tree limpio.
+- typecheck, build y suite unitaria PASS sobre `main`; CI GitHub (main integration quality, Crystal Depth, Aprende public, Vecidya UX R2) SUCCESS; Diagnostic V9 SKIPPED.
+- Migración `0046_miniweb-v2-public-slugs.sql` aplicada solo en D1 local; sin D1/R2 remotas, sin deploy, sin HTTP pública nueva, sin secrets reales.
+- Commit `427f8725` (`fix/product-evolution-001b-invitation-fixture`) permanece en worktree separado, no integrado en `main`.
+- 3 imágenes candidatas S3 en `vecidya-crystal-depth/docs/ROADMAP-SUSTITUCION-ASSETS.md` preservadas, sin publicar.
+
 ## 2026-12-01 — Estándar documental de contratación inicial V1.0.0
 
 - Consolidación en el catálogo comercial del paquete de cotización, anexo y proforma con identidad Vecidya/Crystal Depth.

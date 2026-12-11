@@ -1,6 +1,16 @@
 ## MiniWeb V2 IMP-02 — persistencia aislada (checkpoint local)
 
 Migraciones `0034`–`0035` crean `miniweb_v2_site`, `miniweb_v2_draft` y `miniweb_v2_publication`, separadas de V1. El borrador tiene revisión CAS; publicación copia un documento inmutable y actualiza el puntero activo mediante batch D1. Las tablas están tenant-scoped por `organization_id`; las consultas reciben la organización explícita y no resuelven membresía por sí mismas, por lo que solo deben llamarse tras guard server-side. Las familias repetibles no tienen índice único. Verificación local: ambas migraciones aplicadas a D1 local limpia; typecheck/build pendientes de registrar al cierre. Sin remoto.
+## VEC-CICD-01 — gate de esquema D1 para releases (preparación local, 2026-12-08)
+
+`scripts/verify-d1-release.mjs` es un preflight **fail-closed** invocado por `deploy:staging`/`deploy:production`, no por el build. El target se selecciona explícitamente y el script coteja nombre/ID/binding `DB`, directorio `db/migrations`, R2 esperado, flags/correo/Cron y nombres requeridos de secretos contra el contrato versionado. Después usa Wrangler con `--remote` para listar migraciones y leer `d1_migrations`; exige igualdad exacta entre ledger y SQL versionados, sin pendientes.
+
+Postflight SQL de solo lectura exige `public_slug`, el índice único efectivo, cero slugs nulos/vacíos/duplicados y cero discrepancias del backfill de sitios V2 provenientes de una publicación. Si el CLI, identidad, tabla/ledger, esquema o parseo no coincide, el deploy se detiene. El script no aplica migraciones, no crea bookmarks ni restaura D1. El deploy no ejecuta `migrations apply`.
+
+**VALIDADO LOCALMENTE:** config separada `wrangler.cicd-test.jsonc` usa nombre/ID sintéticos y persistencia `.wrangler/cicd-d1-test`. Se aplicaron solo ahí las 47 migraciones `0000–0046`; se insertaron organización, usuario, snapshot y dos sitios sintéticos, el gate pasó con slug histórico y fallback determinista, detectó un slug alterado y volvió a pasar al restaurar el fixture. Las unitarias comprueban ledger incompleto/inesperado, pending parser y errores de columna/índice/slugs/backfill. No se consultó ni migró `vecidya-staging` o `vecidya-prod`; sus ledgers, bookmarks/Time Travel, backfill preexistente y R2 staging siguen **NO VERIFICADOS**.
+
+Para una aplicación futura, el responsable debe autorizar/registrar por separado plan, identidad/ledger, backup/bookmark, ensayo, staging, validación, producción y postflight. Rollback de Worker no revierte D1; Time Travel no se restaura automáticamente.
+
 # Base de datos
 
 ## Migración productiva 0029 — release 0.8.2 (2026-10-26)
